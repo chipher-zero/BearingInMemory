@@ -64,6 +64,50 @@ energy, layout/signoff and a fabricated system remain outside the demonstrated
 scope. Saved operation energies retain their original measurement windows and
 must not be treated as total acoustic-inference energy.
 
+## Operational energy and low-voltage readout
+
+The [operational energy pilot](results/spice/sky130_8x16/inference_energy_20261201/README.md)
+combines native 3.3 V analogue work with a pre-route SKY130B HD 1.8 V ASIC
+estimate: **116.96 nJ per complete 6.02 us slot**, including **10.08 nJ above
+matching biased idle**. The digital window contribution is allocated from
+workload-average Liberty/VCD power. This is a synthetic 200 us pilot, not
+energy per acoustic localisation.
+
+The separate [retuned 1.8 V read-only comparison](results/spice/sky130_8x16/readout_1v8_20261201/README.md)
+keeps transistor dimensions and row timing, replaces the amplifier device
+family/supply and reduces compensation from 500 to 50 fF:
+
+| Eight-row scan, common 48 us window | Original 3.3 V | Retuned 1.8 V |
+| --- | ---: | ---: |
+| Sixteen-amplifier rail energy | 272.61 nJ | 46.98 nJ |
+| Total analogue-rail energy | 405.46 nJ | 179.83 nJ |
+| Worst all-column readiness | 668.56 ns | 647.89 ns |
+| Correct decisions | 128/128 | 128/128 |
+
+Amplifier energy falls by **82.77%**, while all-column readiness improves by
+**3.09%** with the existing 1 us driver filters. These rail-only scan energies
+exclude ideal-driver output work and digital logic. Full-array evidence is
+nominal TT; isolated TT/SS/FF tests and timestep refinement are also retained.
+The reference production schematic remains 3.3 V. The read-only variant still
+requires mismatch/noise, programming-isolation and full low-voltage feedback
+validation before physical adoption.
+
+Compressed waveform columns, source snapshots, hashes and
+[portable runners](verification/spice/readout_low_voltage/README.md) are included.
+Recheck decisions, voltage apertures, readiness and exact-boundary energies
+without EDA tools:
+
+```sh
+python3 verification/spice/readout_low_voltage/check_saved.py
+```
+
+Non-volatile connectivity also permits retention of the programmed pattern
+without a retention supply. It can enable event-triggered power gating
+between independent sensing episodes and potentially extend mission lifetime,
+subject to wake-detector cost, wake energy and volatile-state management.
+Power-gated wake-up is an architectural opportunity, not a measured result
+of the continuously biased implementation.
+
 ## Quick start
 
 Run commands from the repository root. Start with the integrity check, which

@@ -1,0 +1,34 @@
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/read_path_tb.vhd:208:9:@2100ns:(report note): PASS read path case 0: samples=3 completed=3
+simulation stopped @2100ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/read_path_tb.vhd:208:9:@2100ns:(report note): PASS read path case 1: samples=0 completed=1
+simulation stopped @2100ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/read_path_tb.vhd:208:9:@2100ns:(report note): PASS read path case 2: samples=0 completed=1
+simulation stopped @2100ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/read_path_tb.vhd:208:9:@2100ns:(report note): PASS read path case 3: samples=0 completed=0
+simulation stopped @2100ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/read_path_tb.vhd:208:9:@2100ns:(report note): PASS read path case 4: samples=3 completed=3
+simulation stopped @2100ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/read_path_tb.vhd:208:9:@2100ns:(report note): PASS read path case 5: samples=1 completed=1
+simulation stopped @2100ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/read_path_tb.vhd:208:9:@2100ns:(report note): PASS read path case 6: samples=3 completed=3
+simulation stopped @2100ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/read_path_tb.vhd:208:9:@2100ns:(report note): PASS read path case 7: samples=0 completed=0
+simulation stopped @2100ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/read_path_tb.vhd:208:9:@2100ns:(report note): PASS read path case 8: samples=1 completed=0
+simulation stopped @2100ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/read_path_tb.vhd:208:9:@2100ns:(report note): PASS read path case 9: samples=0 completed=1
+simulation stopped @2100ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/read_path_tb.vhd:208:9:@1340ns:(report note): PASS read path case 0: samples=3 completed=3
+simulation stopped @1340ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/read_path_tb.vhd:208:9:@1900ns:(report note): PASS read path case 0: samples=3 completed=3
+simulation stopped @1900ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/read_path_tb.vhd:208:9:@25020ns:(report note): PASS read path case 0: samples=3 completed=3
+simulation stopped @25020ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/array_trace_tb.vhd:83:9:@102220ns:(report note): PASS 16-read control trace (two full row scans)
+simulation stopped @102220ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_crossbar/tb/crossbar_top_tb.vhd:67:9:@1520ns:(report note): PASS complete wrapper: auditory -> queued read -> live E/I -> neuron spike
+simulation stopped @1520ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_inference/diana_inference_controller.vhd:48:12:note: found RAM "group_memory", width: 8 bits, depth: 256
+    signal group_memory : group_memory_t;
+           ^
+PASS digital read checks and synthesis. Evidence: /home/chipher/Desktop/GitHub_Projects/EDF/build/energy_asic_20261201/read_path

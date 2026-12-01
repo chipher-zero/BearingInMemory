@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-01",
+  "purpose": "Read-only 1.8 V comparison promoted for manuscript and public-repository publication; original production schematic remains 3.3 V.",
+  "files": [
+    {
+      "source": "build/readout_1v8_20261201/README.md",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/execution_sources/README.original.md",
+      "sha256": "079ce5fe1c67f0509221cf1eea3462f716d17c88e107fa0e7928d31c569b624d"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_compare.py",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_compare.py",
+      "sha256": "ec4494411ec79a23b25df84cf25c40e5dbde19eafcc3529c2c4501b5e1b10814"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_hv33/array_step2.5.log",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_hv33/array_step2.5.log",
+      "sha256": "3f293a915341049e6b1a1ba8e754f09f3e06fded10f7442fa42b59fcae9858cd"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_hv33/array_step2.5.spice",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_hv33/array_step2.5.spice",
+      "sha256": "5b74cfec4362337d03f89ab56e4bf14218c363e0f25b3f741cf6af56295a2e63"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_hv33/array_step5.log",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_hv33/array_step5.log",
+      "sha256": "1b08558dd946bb3c661acfd4a1890abb39250e5f2ab35d7fea34ba09880341d1"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_hv33/array_step5.spice",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_hv33/array_step5.spice",
+      "sha256": "aa1726c2efacef05c36f31e4623f6410865f633478d26096874f92756ea28de2"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_hv33/model_2cd0341aadddd2e2.spice",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_hv33/model_2cd0341aadddd2e2.spice",
+      "sha256": "2cd0341aadddd2e29de07fb0e5b32b8247d1ed8dad899df4aa15f4e2043aa41e"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_hv33/results_step2.5.json",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_hv33/results_step2.5.json",
+      "sha256": "5f2de7745145c271b301301639139442b3a50173abcd0b394ea474a603c12954"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_hv33/results_step5.json",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_hv33/results_step5.json",
+      "sha256": "298f5163eadd38d1f322904b7726d1cf8b5daa48a34aca311a8e1bc1d09fb1e9"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_lv18_cc50/array_step2.5.log",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_lv18_cc50/array_step2.5.log",
+      "sha256": "770049784d436905ff9588f79990eda4756466a4e59ccf98c8e38d425c14cc60"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_lv18_cc50/array_step2.5.spice",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_lv18_cc50/array_step2.5.spice",
+      "sha256": "26a5dc7576116c5a49f330e61a561a32a5261ef372158cb6f38590c7fae237e6"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_lv18_cc50/array_step5.log",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_lv18_cc50/array_step5.log",
+      "sha256": "59b5c6d8be94c3067ad93dd736475c0ed5d725ec6689d9a27c41527acfcc993e"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_lv18_cc50/array_step5.spice",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_lv18_cc50/array_step5.spice",
+      "sha256": "91fbba272367cfbbb679417921ebaa1c6c05fc5516788b754a3fd26b33bb106c"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_lv18_cc50/model_2cd0341aadddd2e2.spice",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_lv18_cc50/model_2cd0341aadddd2e2.spice",
+      "sha256": "2cd0341aadddd2e29de07fb0e5b32b8247d1ed8dad899df4aa15f4e2043aa41e"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_lv18_cc50/results_step2.5.json",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_lv18_cc50/results_step2.5.json",
+      "sha256": "4f0c554413e9defcef8518b9655aaf1a6aafb4f2b9c0ceafa2a07c353bf99851"
+    },
+    {
+      "source": "build/readout_1v8_20261201/array_lv18_cc50/results_step5.json",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/array_lv18_cc50/results_step5.json",
+      "sha256": "3f5c238adc6b70b770447e7fdbddce98dfc7e3fa258ab6ab8851b02f2fa195b4"
+    },
+    {
+      "source": "build/readout_1v8_20261201/compare.py",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/compare.py",
+      "sha256": "9706e00f0b8cd88c0ba4d09b3f86fc9d4658790ce11a7243f7cdd830ed7f1e63"
+    },
+    {
+      "source": "build/readout_1v8_20261201/energy_windows.json",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/energy_windows.json",
+      "sha256": "c5ff43abdae94e13f14f00a620c2e6fffa236dac1b0e40a7f379483ed8262f88"
+    },
+    {
+      "source": "build/readout_1v8_20261201/ff/comparison_step0.5.spice",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/ff/comparison_step0.5.spice",
+      "sha256": "6fa39fdab159d63c161b4df6a6ff1cf164dd399bb19f844809ebf1de05ed00ad"
+    },
+    {
+      "source": "build/readout_1v8_20261201/ff/summary_step0.5.json",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/ff/summary_step0.5.json",
+      "sha256": "d7de5f0d02637049575b45b37d088a5c5f7d520bfb140ac3993391058839764a"
+    },
+    {
+      "source": "build/readout_1v8_20261201/source_manifest.json",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/source_manifest.json",
+      "sha256": "9d7df348e4dc0245b45d77402f0936e24044238e2f98d6d948687f4cdf2a5688"
+    },
+    {
+      "source": "build/readout_1v8_20261201/ss/comparison_step0.5.spice",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/ss/comparison_step0.5.spice",
+      "sha256": "16cbeeba0d8617f3ae3691c0214a6884b52d123fe711cd749764accfa16f1e70"
+    },
+    {
+      "source": "build/readout_1v8_20261201/ss/summary_step0.5.json",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/ss/summary_step0.5.json",
+      "sha256": "fd558601220acd60a5ddb7b90b586d76126a3df804371a6fdaa60dfbf2362fb0"
+    },
+    {
+      "source": "build/readout_1v8_20261201/summarise.py",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/summarise.py",
+      "sha256": "e0235c386cb24e20eb62a1e1be47cd6e0dec1280610a611520b1cf471ee9cb4e"
+    },
+    {
+      "source": "build/readout_1v8_20261201/summary.json",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/summary.json",
+      "sha256": "a21e6e2ccbb3488d5c2e0c42812fb83209bafc9678e072220212f27f2fdab2d7"
+    },
+    {
+      "source": "build/readout_1v8_20261201/tt/comparison_step0.5.spice",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/tt/comparison_step0.5.spice",
+      "sha256": "4f473ed8d03805575133cbdee39cc9f4090a9f8a3086128c4a2b2c325bff3a1f"
+    },
+    {
+      "source": "build/readout_1v8_20261201/tt/summary_step0.25.json",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/tt/summary_step0.25.json",
+      "sha256": "7f93d5c2b4378e56420345b90c6fdbfa35cc0e62178f4bf49e40ed3559b0fb08"
+    },
+    {
+      "source": "build/readout_1v8_20261201/tt/summary_step0.5.json",
+      "retained": "results/spice/sky130_8x16/readout_1v8_20261201/tt/summary_step0.5.json",
+      "sha256": "d98b095446802bf0b479b741a60950521472b3265ac4b77fb5d56f84ab629e10"
+    }
+  ]
+}

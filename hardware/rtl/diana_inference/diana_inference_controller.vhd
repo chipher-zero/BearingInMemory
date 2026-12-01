@@ -68,14 +68,23 @@ architecture rtl of diana_inference_controller is
         end loop;
         return result;
     end function;
-    function choose_row(mask : std_logic_vector(7 downto 0); start : natural) return natural is
-        variable row : natural range 0 to 7;
+    function choose_mask(mask : std_logic_vector(7 downto 0); start : natural)
+        return std_logic_vector is
+        variable eligible, winner : std_logic_vector(7 downto 0) := (others=>'0');
+        variable found : boolean := false;
     begin
-        for offset in 0 to 7 loop
-            row := (start+offset) mod 8;
-            if mask(row)='1' then return row; end if;
+        -- Search at/above the round-robin pointer, wrapping only if empty.
+        -- Fixed-index priority logic avoids eight variable-index mask reads
+        -- and the subsequent encoded-index bit-clear multiplexer cascade.
+        for row in 0 to 7 loop
+            if row>=start then eligible(row):=mask(row); end if;
         end loop;
-        return 0; -- Called only with a nonempty head mask.
+        if eligible=x"00" then eligible:=mask; end if;
+        for row in 0 to 7 loop
+            if eligible(row)='1' and not found then winner(row):='1'; end if;
+            found:=found or eligible(row)='1';
+        end loop;
+        return winner;
     end function;
 begin
     row_address <= active_row;
@@ -104,6 +113,8 @@ begin
         variable groups, events, incoming : natural range 0 to CAPACITY+8;
         variable failed, can_launch : boolean;
         variable selected : natural range 0 to 7;
+        variable winner : std_logic_vector(7 downto 0);
+        variable selected_bits : unsigned(2 downto 0);
     begin
         if rising_edge(clk) then
             if rst='1' then
@@ -183,10 +194,14 @@ begin
                 end case;
 
                 if can_launch and service_enable='1' and not failed and head/=x"00" then
-                    selected:=choose_row(head,round_robin);
-                    active_row<=to_unsigned(selected,3);
+                    winner:=choose_mask(head,round_robin);
+                    selected_bits(0):=winner(1) or winner(3) or winner(5) or winner(7);
+                    selected_bits(1):=winner(2) or winner(3) or winner(6) or winner(7);
+                    selected_bits(2):=winner(4) or winner(5) or winner(6) or winner(7);
+                    selected:=to_integer(selected_bits);
+                    active_row<=selected_bits;
                     round_robin<=(selected+1) mod 8;
-                    head(selected):='0'; events:=events-1;
+                    head:=head and not winner; events:=events-1;
                     if head=x"00" and groups/=0 then
                         -- Forward a just-written group instead of reading old
                         -- RAM contents when the tail FIFO was previously empty.

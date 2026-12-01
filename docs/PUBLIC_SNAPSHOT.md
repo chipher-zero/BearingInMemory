@@ -53,3 +53,7 @@ matches its saved export byte-for-byte. A fresh 220 Hz run with one trial,
 four conditions and 19 angles (76 evaluations) reproduces the retained counts
 and traffic exactly. The complete acoustic simulation was not rerun. Snapshot
 checksums and repository links pass.
+
+## Published energy update — 1 December 2026
+
+Published the bounded operational-read energy evidence and the retuned 1.8 V read-only comparison in chipher-zero/BearingInMemory. Added original source/deck/log snapshots, nominal array scans, isolated TT/SS/FF summaries, timestep refinement, exact-boundary rail-energy summaries, compact waveform columns, transfer hashes and portable runners. The selected columns preserve original saved numerical values; full original trace hashes identify the archived runs. The production controller includes the timing-path repair used by the ASIC estimate, with original source and regression logs preserved in the operational bundle. Production analogue schematics and previously accepted measurements remain unchanged. No private manuscript, reference library, personal note or PDK model file was exported. New tests write to ignored build/. The snapshot checksum index records every added/changed file.

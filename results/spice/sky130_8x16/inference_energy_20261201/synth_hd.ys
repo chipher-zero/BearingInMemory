@@ -1,0 +1,12 @@
+ghdl --std=08 /foss/designs/hardware/rtl/diana_event/diana_event_neuron.vhd /foss/designs/hardware/rtl/diana_event/diana_leak_timer.vhd /foss/designs/hardware/rtl/diana_event/diana_localisation_bank.vhd /foss/designs/hardware/rtl/diana_inference/diana_inference_controller.vhd /foss/designs/hardware/rtl/diana_inference/diana_localisation_inference.vhd /foss/designs/hardware/rtl/diana_crossbar/crossbar_read_sequencer.vhd /foss/designs/hardware/rtl/diana_crossbar/diana_crossbar_inference.vhd -e diana_crossbar_inference
+hierarchy -check -top diana_crossbar_inference
+synth -top diana_crossbar_inference -flatten -noabc
+read_liberty -lib /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+dfflibmap -liberty /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib -D 10000
+hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+clean
+check -assert
+stat -liberty /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr -noexpr /foss/designs/build/energy_asic_20261201/hd_mapped.v
+write_json /foss/designs/build/energy_asic_20261201/hd_mapped.json

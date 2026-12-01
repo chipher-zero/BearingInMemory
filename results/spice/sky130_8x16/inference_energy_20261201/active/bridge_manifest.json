@@ -1,0 +1,7 @@
+{
+  "/foss/tools/ngspice/share/ngspice/scripts/src/verilator_shim.cpp": "ddf28192068013b402f1481be2530407036c62a6ac0bf9093fce59f90174c77e",
+  "/foss/tools/ngspice/share/ngspice/scripts/src/verilator_main.cpp": "56e82412e91fb36e0a43e159ab19b66b3fbcaf8ce4020ce8764d073ad1904705",
+  "/foss/tools/ngspice/share/ngspice/scripts/src/ngspice/cosim.h": "1fdf5e534cdc4a6f77b5d8177152107722f192a2b9e3e7a7fa007d093e13a425",
+  "/foss/designs/build/energy_asic_20261201/build_bridge.py": "9c9f9a37b726f989c139facac59417eef6c25df1d46a98da572ce61f29a129d1",
+  "/foss/designs/build/energy_asic_20261201/active/verilator_shim.cpp": "b5e82c0c1d3183a86c15a2fd8f3c4555e81b7c2285d702915593ee569573edcf"
+}

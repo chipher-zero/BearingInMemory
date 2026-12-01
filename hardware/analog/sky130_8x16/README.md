@@ -335,3 +335,7 @@ capacitors need physical PDK implementations. Full-array PVT, mismatch,
 noise, endurance/read-disturb qualification, parasitic extraction and layout
 DRC/LVS are not established by this checkpoint. No tapeout-ready claim is made.
 The SkyWater-derived ReRAM equations retain the Apache-2.0 license in LICENSE.
+
+## Operational energy and read-only 1.8 V comparison — 1 December 2026
+
+The [operational inference pilot](../../../results/spice/sky130_8x16/inference_energy_20261201/README.md) retains the original 3.3 V analogue circuit plus an explicit pre-route 1.8 V ASIC estimate. The separate [retuned 1.8 V readout comparison](../../../results/spice/sky130_8x16/readout_1v8_20261201/README.md) retains both native scans, exact-boundary rail energies, compact traces and source hashes. Its [portable runners](../../../verification/spice/readout_low_voltage/README.md) construct test-only variants without changing these reference schematics. Amplifiers remain continuously powered, decisions remain live and no output latch is introduced. Programming-voltage isolation and physical yield are not established by the read-only comparison.

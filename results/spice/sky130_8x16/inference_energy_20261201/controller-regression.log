@@ -1,0 +1,22 @@
+Controller reference (16-event capacity): 10507 cycles, 1006 dispatches, 4899 explicitly rejected events across fault tests.
+Controller reference (256-event capacity): 14437 cycles, 2452 dispatches, 1167 explicitly rejected events across fault tests.
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_inference/tb/controller_tb.vhd:62:9:@105076ns:(report note): PASS controller vectors: 10507
+simulation stopped @105076ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_inference/tb/controller_tb.vhd:62:9:@144376ns:(report note): PASS controller vectors: 14437
+simulation stopped @144376ns
+Python reference low_white, +0 deg: 126 raw encoder events, 189 row reads, peak queue 29.
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_inference/tb/inference_tb.vhd:120:9:@6000016ns:(report note): PASS Python inference trace: dispatches=189 samples=189 spike groups=124 peak queue=29
+simulation stopped @6000016ns
+Python reference full_white, +30 deg: 172 raw encoder events, 259 row reads, peak queue 28.
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_inference/tb/inference_tb.vhd:120:9:@6000016ns:(report note): PASS Python inference trace: dispatches=259 samples=259 spike groups=229 peak queue=28
+simulation stopped @6000016ns
+Python reference snr0, -60 deg: 203 raw encoder events, 304 row reads, peak queue 32.
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_inference/tb/inference_tb.vhd:120:9:@6000016ns:(report note): PASS Python inference trace: dispatches=304 samples=304 spike groups=291 peak queue=32
+simulation stopped @6000016ns
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_inference/diana_inference_controller.vhd:48:12:note: found RAM "group_memory", width: 8 bits, depth: 256
+    signal group_memory : group_memory_t;
+           ^
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_inference/diana_inference_controller.vhd:48:12:note: found RAM "group_memory", width: 8 bits, depth: 256
+    signal group_memory : group_memory_t;
+           ^
+PASS: standalone controller and complete inference wrapper synthesize.

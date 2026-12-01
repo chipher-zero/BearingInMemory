@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-01",
+  "purpose": "Explicit compact evidence promotion for the authorised operational-read energy manuscript addition; original accepted operation data are unchanged.",
+  "files": [
+    {
+      "source": "build/energy_asic_20261201/results.json",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/results.json",
+      "sha256": "6945009b97eba85bb454dd2ffe5579ee681afae1134d75119cc913ba23847654"
+    },
+    {
+      "source": "build/energy_asic_20261201/row_energy.csv",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/row_energy.csv",
+      "sha256": "407d1631b227d4bdd99b504b820046de67a0f0e5e702c3a89e317edaa9bda41d"
+    },
+    {
+      "source": "build/energy_asic_20261201/final_manifest.json",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/final_manifest.json",
+      "sha256": "f255796053587eca77a91078024db19625a3c8773a1ac2ee1a9e782702bf781e"
+    },
+    {
+      "source": "build/energy_asic_20261201/source_manifest.json",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/source_manifest.json",
+      "sha256": "8a0795c8e93385bfa00033a3e93194648657d305c383676edccb63068ca6fcfb"
+    },
+    {
+      "source": "build/energy_asic_20261201/place_hd.log",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/place_hd.log",
+      "sha256": "82a9a1f1e0e9d0ca2a6104940e63fb37ea550f53109ca3f9aa0409dfe3ca6b91"
+    },
+    {
+      "source": "build/energy_asic_20261201/power_placed_active.log",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/power_placed_active.log",
+      "sha256": "78125c4419abf63b1ac2fa2864fad441f7c836ec45b1ad97011780f1d40498d8"
+    },
+    {
+      "source": "build/energy_asic_20261201/power_placed_idle.log",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/power_placed_idle.log",
+      "sha256": "f791ee6dce0e01435871ad962eff259c3080bc94d57433e04f94427370e393e6"
+    },
+    {
+      "source": "build/energy_asic_20261201/controller-regression.log",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/controller-regression.log",
+      "sha256": "fc26809e5124c3d0d27033a121502f09cc43ae8da5d2eaf0a03ec641b7e86023"
+    },
+    {
+      "source": "build/energy_asic_20261201/read-regression.log",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/read-regression.log",
+      "sha256": "a8b76140d367973507ccb979b55d9b075346546dc5c6292160028b311bc81e84"
+    },
+    {
+      "source": "build/energy_asic_20261201/acoustic-regression.log",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/acoustic-regression.log",
+      "sha256": "9d48a22a774dc9927febeef8b1ef2c2935cd669dede3551642a60c29ea6cbcc1"
+    },
+    {
+      "source": "build/energy_asic_20261201/refinement.log",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/refinement.log",
+      "sha256": "2a1b6d2e4779a7219d8b0fb2f5799570237eb79cb6b08dd1b331654d73da9cd2"
+    },
+    {
+      "source": "build/energy_asic_20261201/active/trace.csv",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/active/trace.csv",
+      "sha256": "aa155432942f4e4046e431f76dd09929537527b533e96cde2e1ecbf7ef09332d"
+    },
+    {
+      "source": "build/energy_asic_20261201/controller.before.vhd",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/controller.before.vhd",
+      "sha256": "458781f77dcf2822ec03ff8a96c4a65344af344fbadba0bd1c82a377f3791ff1"
+    },
+    {
+      "source": "build/energy_asic_20261201/analogue.inc",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/analogue.inc",
+      "sha256": "f0d548c252e9d876cd145b13b20141a6622dc037c8332d680140f2ad4514fdfe"
+    },
+    {
+      "source": "build/energy_asic_20261201/model.spice",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/model.spice",
+      "sha256": "2cd0341aadddd2e29de07fb0e5b32b8247d1ed8dad899df4aa15f4e2043aa41e"
+    },
+    {
+      "source": "build/energy_asic_20261201/probes.json",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/probes.json",
+      "sha256": "02185a4d8e50e37660b56cacffdbfe05953723487b0a5a5d8f3073e071344050"
+    },
+    {
+      "source": "build/energy_asic_20261201/cosim_top.v",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/cosim_top.v",
+      "sha256": "b1033216e40e3fea85800d35328c09052b1cb51cf0580a4d4e81343646ba21a9"
+    },
+    {
+      "source": "build/energy_asic_20261201/reference_tb.vhd",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/reference_tb.vhd",
+      "sha256": "cf3ad829c37a1a399e2510282ec7d1e29ea86c8ce340639973d78cd72edba46d"
+    },
+    {
+      "source": "build/energy_asic_20261201/test_matrix_pkg.vhd",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/test_matrix_pkg.vhd",
+      "sha256": "be9f6019af90bd7c51e94b4f349ac215b64dfbe3657fd75b3c39d3853671d889"
+    },
+    {
+      "source": "build/energy_asic_20261201/prepare.py",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/prepare.py",
+      "sha256": "c10a5ddff10c04a9eaed1538e86be96001d9240b59ec5a77c67c10c1fe41377f"
+    },
+    {
+      "source": "build/energy_asic_20261201/build_bridge.py",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/build_bridge.py",
+      "sha256": "de7fe9d2bb25c3cb62f3d896072bfc362548aa613fdf449bb4afdcf46bfc4029"
+    },
+    {
+      "source": "build/energy_asic_20261201/replay_power.py",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/replay_power.py",
+      "sha256": "5decb85ca3cfebdbf92460b3bdc1e9115d7d85a86e02d2eaf37c13c8d77976e3"
+    },
+    {
+      "source": "build/energy_asic_20261201/analyse.py",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/analyse.py",
+      "sha256": "ce5ddbcb912e5c83f424386364f103c12e97fb9d1cab93718e78a34173b7acf4"
+    },
+    {
+      "source": "build/energy_asic_20261201/refine_analogue.py",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/refine_analogue.py",
+      "sha256": "758ddd9a7dedfeee03599e543e86cfed39e2930371090f33d48d771d11a3951c"
+    },
+    {
+      "source": "build/energy_asic_20261201/place_hd.tcl",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/place_hd.tcl",
+      "sha256": "68e1fd5ac096ef169f36aaf5950e3683fbea7594cdc1c73b404cbc5a7b135090"
+    },
+    {
+      "source": "build/energy_asic_20261201/power_placed_active.tcl",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/power_placed_active.tcl",
+      "sha256": "29a0546dbcf5075be7c2c2070d863218dbe333c23cc02d9dd077cbd7000026b5"
+    },
+    {
+      "source": "build/energy_asic_20261201/power_placed_idle.tcl",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/power_placed_idle.tcl",
+      "sha256": "a748fa67b0ab91edb88529a6f65ef4787e4e0ea64cd262e7b1da0f1b1d482f92"
+    },
+    {
+      "source": "build/energy_asic_20261201/synth_hd.ys",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/synth_hd.ys",
+      "sha256": "e3ea9f2774752be9c69556adabdd2c356cfac90b5a21f832f03bc3353bd86437"
+    },
+    {
+      "source": "build/energy_asic_20261201/active/bridge_manifest.json",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/active/bridge_manifest.json",
+      "sha256": "142573008691786c9c9f1e33656f4c6cd0779af4dd0efeab1ddf6de6573cf733"
+    },
+    {
+      "source": "build/energy_asic_20261201/idle/bridge_manifest.json",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/idle/bridge_manifest.json",
+      "sha256": "f570b01e70b88eee07e54b4ef553fdd9b6dbbb8e04b1348ab08f1b4186feebbf"
+    },
+    {
+      "source": "build/energy_asic_20261201/active/verilator_shim.cpp",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/active/verilator_shim.cpp",
+      "sha256": "b5e82c0c1d3183a86c15a2fd8f3c4555e81b7c2285d702915593ee569573edcf"
+    },
+    {
+      "source": "build/energy_asic_20261201/idle/verilator_shim.cpp",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/idle/verilator_shim.cpp",
+      "sha256": "b5e82c0c1d3183a86c15a2fd8f3c4555e81b7c2285d702915593ee569573edcf"
+    },
+    {
+      "source": "hardware/rtl/diana_inference/diana_localisation_inference.vhd",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/rtl_snapshot/diana_inference/diana_localisation_inference.vhd",
+      "sha256": "2d977c96660bc3100dde64643e909f45bf214449dbee94c4c1c7771a2353661e"
+    },
+    {
+      "source": "hardware/rtl/diana_inference/diana_inference_controller.vhd",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/rtl_snapshot/diana_inference/diana_inference_controller.vhd",
+      "sha256": "020815239545284f4f6e75cfcf05d520dbbb3db929b22be7236ccb4e31ba87ce"
+    },
+    {
+      "source": "hardware/rtl/diana_event/diana_localisation_bank.vhd",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/rtl_snapshot/diana_event/diana_localisation_bank.vhd",
+      "sha256": "9004c519593a3513c311cb1ca2a1348d283a3e76c8ac327461466ca532bbbe19"
+    },
+    {
+      "source": "hardware/rtl/diana_event/diana_event_neuron.vhd",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/rtl_snapshot/diana_event/diana_event_neuron.vhd",
+      "sha256": "d08d959141516a292dcf52647d5d9f2059db5401befe937e0c14d5ba6dd76bb6"
+    },
+    {
+      "source": "hardware/rtl/diana_event/diana_leak_timer.vhd",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/rtl_snapshot/diana_event/diana_leak_timer.vhd",
+      "sha256": "d1a849650f27f74e3ff57c6772d05cabf496445943a5f822bce78d2ba6e728bd"
+    },
+    {
+      "source": "hardware/rtl/diana_crossbar/diana_crossbar_inference.vhd",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/rtl_snapshot/diana_crossbar/diana_crossbar_inference.vhd",
+      "sha256": "ad30214cc68da4e5990650ec26acf4754b0cf9b2729d3f5585665c210f5ce6b0"
+    },
+    {
+      "source": "hardware/rtl/diana_crossbar/crossbar_read_sequencer.vhd",
+      "retained": "results/spice/sky130_8x16/inference_energy_20261201/rtl_snapshot/diana_crossbar/crossbar_read_sequencer.vhd",
+      "sha256": "012d0247f9f253aee936a0056b2fb5cc733cf1c8e8ee7d08dd839a919de87434"
+    }
+  ]
+}

@@ -21,3 +21,7 @@ ASIC total power, yield and tapeout readiness need additional evidence.
 The paper presents the raw nonlinear response and variability. It does not
 report a straight-line decoder's angle-error score. A one-degree input sweep
 is sampling density, not a demonstrated one-degree resolution.
+
+## Energy and low-voltage extension — 1 December 2026
+
+The [200 us operational pilot](../results/spice/sky130_8x16/inference_energy_20261201/README.md) supports 116.96 nJ per complete slot, with a 10.08 nJ increment above matching idle, under its stated analogue-plus-pre-route-ASIC boundary. The [separate 48 us scan](../results/spice/sky130_8x16/readout_1v8_20261201/README.md) supports 82.77% lower amplifier rail energy for the retuned 1.8 V read-only variant, with all 128 decisions passing and 3.09% earlier worst all-column readiness. Rail-only scan energies exclude driver output work and digital ASIC power. Neither result measures complete acoustic-inference energy, mismatch/noise yield or event-triggered wake-up. Non-volatile weights can support future normally-off operation between independent episodes, with wake detection and volatile-state reset/retention required.

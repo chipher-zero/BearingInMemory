@@ -1,0 +1,24 @@
+{
+  "hv33": {
+    "window_start_s": 4e-06,
+    "window_end_s": 5.2e-05,
+    "amplifier_energy_nJ": 272.610388233595,
+    "analogue_rail_energy_nJ": 405.4621169768632,
+    "amplifier_mean_power_mW": 5.679383088199897,
+    "analogue_rail_mean_power_mW": 8.447127437017983,
+    "worst_ready_ns": 668.5639771330002,
+    "source": "build/readout_1v8_20261201/array_hv33/array_step2.5.csv",
+    "source_sha256": "d61e64cd809c48ed18376bcaa44877567535f797a5302e75ba163c04a31eacdc"
+  },
+  "lv18_cc50": {
+    "window_start_s": 4e-06,
+    "window_end_s": 5.2e-05,
+    "amplifier_energy_nJ": 46.97781674210555,
+    "analogue_rail_energy_nJ": 179.82952219636346,
+    "amplifier_mean_power_mW": 0.9787045154605325,
+    "analogue_rail_mean_power_mW": 3.746448379090906,
+    "worst_ready_ns": 647.8939235299955,
+    "source": "build/readout_1v8_20261201/array_lv18_cc50/array_step2.5.csv",
+    "source_sha256": "194a8308e97b60cc4cdfdee5a9b224c0e82ec75e0ca8a11a1b35cb14e48f11ab"
+  }
+}

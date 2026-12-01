@@ -22,3 +22,16 @@ Full decks/logs/large traces remain in local build/.
 
 [Source and reproduction](../../../hardware/analog/sky130_8x16/README.md) ·
 [Standalone report with schematics/energy](../../../reports/SKY130_8x16_SPICE_Verification.pdf)
+
+## Operational-read extension — 1 December 2026
+
+The separately promoted [inference energy pilot](inference_energy_20261201/README.md)
+uses the operational 4 us row / 6.02 us slot schedule and combines native
+analogue work with a pre-route SKY130B HD 1.8 V ASIC estimate. It preserves
+the earlier operation-characterisation results above unchanged.
+
+The [1.8 V read-only comparison](readout_1v8_20261201/README.md) retains the
+native eight-row scans, exact-boundary rail energies, timestep refinement,
+isolated TT/SS/FF checks and compact waveform data. With retuned compensation,
+amplifier energy falls by 82.77%; all 128 decisions pass. This is separate
+from both the reference 3.3 V schematic and the 200 us inference pilot.

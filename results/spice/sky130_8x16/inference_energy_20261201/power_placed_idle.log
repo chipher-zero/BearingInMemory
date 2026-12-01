@@ -1,0 +1,24 @@
+OpenROAD 26Q2-2270-g4c26918f5 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef, created 14 layers, 25 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0227] LEF file: /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef, created 437 library cells
+Annotated 26486 pin activities.
+vcd         26486
+unannotated     0
+Group                        Internal        Switching          Leakage            Total
+                                Power            Power            Power            Power (Watts)
+----------------------------------------------------------------------------------------
+Sequential           1.0786492378e-02 3.1969636893e-06 2.6456934421e-08 1.0789715685e-02 100.0%
+Combinational        2.2014912702e-06 1.9877720661e-06 7.4513035742e-09 4.1967150537e-06   0.0%
+Clock                0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00   0.0%
+Macro                0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00   0.0%
+Pad                  0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00   0.0%
+----------------------------------------------------------------------------------------
+Total                1.0788694024e-02 5.1847350733e-06 3.3909149266e-08 1.0793912224e-02 100.0%
+                               100.0%             0.0%             0.0%
+Design area 95676 um^2 41% utilization.

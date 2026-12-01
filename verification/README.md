@@ -61,3 +61,7 @@ Its PDK stays external and read-only in the EDA launcher.
 ## Gaussian-band frequency sweep
 
 See the [protocol and reproduction commands](../results/inference/logical_frequency_gaussian/README.md). The runnable sources are `cosim/check_frequency_gaussian.py` and `cosim/summarise_frequency_gaussian.py`; the saved run can be reanalysed without repeating the simulation.
+
+## Native low-voltage readout comparison
+
+The [portable runners and saved-data checker](spice/readout_low_voltage/README.md) reproduce the read-only 1.8 V comparison. Retained compressed traces support exact rail-energy integration and all voltage/readiness checks without SPICE. The [operational ASIC/analogue pilot](../results/spice/sky130_8x16/inference_energy_20261201/README.md) has a separate workload and power boundary.
