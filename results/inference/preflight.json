@@ -1,0 +1,8 @@
+{
+  "matlab_release": "2025b",
+  "simulink": 1,
+  "simscape": 1,
+  "simscape_electrical": 1,
+  "hdl_verifier": 1,
+  "vivado_on_path": true
+}

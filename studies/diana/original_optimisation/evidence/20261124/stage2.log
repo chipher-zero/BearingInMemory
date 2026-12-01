@@ -1,0 +1,25 @@
+Coarse 64/1024 best loss 53.826; 3.1s
+Coarse 128/1024 best loss 53.826; 4.5s
+Coarse 192/1024 best loss 53.826; 6.4s
+Coarse 256/1024 best loss 53.826; 9.0s
+Coarse 320/1024 best loss 53.826; 10.6s
+Coarse 384/1024 best loss 53.826; 11.8s
+Coarse 448/1024 best loss 53.826; 13.5s
+Coarse 512/1024 best loss 51.125; 15.0s
+Coarse 576/1024 best loss 51.125; 16.5s
+Coarse 640/1024 best loss 51.125; 18.2s
+Coarse 704/1024 best loss 51.125; 20.3s
+Coarse 768/1024 best loss 51.125; 21.6s
+Coarse 832/1024 best loss 51.125; 23.4s
+Coarse 896/1024 best loss 51.125; 25.1s
+Coarse 960/1024 best loss 51.125; 27.6s
+Coarse 1024/1024 best loss 51.125; 28.8s
+Local 64/245 best loss 36.253; 32.3s
+Local 128/245 best loss 36.253; 34.8s
+Local 192/245 best loss 36.253; 37.0s
+Local 245/245 best loss 36.253; 39.1s
+Development 32/32 best loss 39.680; 63.9s
+SELECTED {"auditory_threshold": 3, "hidden_threshold": 7, "output_threshold": 2, "synaptic_gain": 2, "leak_period_ns": 312000, "leak_prob": 57344, "leak_step": 1}
+DETERMINISTIC {"loss": 60.3226260848472, "slope": 1.6948083362968231, "flat": false, "feasible": false, "global_rmse_deg": 24.7338618178953, "global_mae_deg": 20.896691524140014, "worst_frequency_rmse_deg": 33.79792551313878, "per_frequency_rmse_deg": [30.594962422664, 23.205285401025854, 33.79792551313878, 19.79314632446682, 27.604579765725084, 18.648807489505028, 26.161038298197102, 9.5558980295188], "per_frequency_mae_deg": [28.41576931850292, 20.90597304250138, 30.027285565217213, 17.89631109547474, 25.535202045880254, 16.246309625615464, 20.863939322196956, 7.28274217773113], "mirror_rmse_deg": 1.817622344926352, "reversal_penalty_deg": 29.239110074403808, "dominance_penalty_deg": 0.0, "mean_curve_reversals": [41, 84, 103, 72, 33, 29, 46, 21], "mean_curve_dominance_fraction": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "trial_dominance_fraction": [1.0, 1.0, 1.0, 1.0, 0.9998183139534884, 0.9962754360465116, 0.970203488372093, 0.9991824127906976], "five_degree_mean_reversals": [6, 20, 24, 16, 5, 2, 7, 4], "five_degree_feasible": false}
+STOCHASTIC {"loss": 40.3918578333497, "slope": 8.434090504978663, "flat": false, "feasible": false, "global_rmse_deg": 16.784903866931156, "global_mae_deg": 14.302835504142124, "worst_frequency_rmse_deg": 23.235689129058912, "per_frequency_rmse_deg": [18.331205573832804, 15.034632061409026, 19.553878396291953, 13.723345788933027, 17.231071708061492, 12.817426942279203, 23.235689129058912, 10.955036679719939], "per_frequency_mae_deg": [17.232507393291716, 13.415093361305292, 16.094687438496134, 12.777392152693869, 16.01267076913908, 11.369693383403796, 18.585880892752897, 8.934758642054218], "mirror_rmse_deg": 0.8667311763894178, "reversal_penalty_deg": 19.514830158965243, "dominance_penalty_deg": 0.0, "mean_curve_reversals": [45, 57, 57, 52, 9, 9, 19, 12], "mean_curve_dominance_fraction": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "trial_dominance_fraction": [1.0, 1.0, 1.0, 1.0, 1.0, 0.999000726744186, 0.9801962209302325, 1.0], "five_degree_mean_reversals": [0, 14, 16, 11, 1, 0, 0, 0], "five_degree_feasible": false}
+COMPLETE

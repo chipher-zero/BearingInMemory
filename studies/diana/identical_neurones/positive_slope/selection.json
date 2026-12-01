@@ -1,0 +1,30 @@
+{
+  "chosen": {
+    "candidate": 10186,
+    "threshold": 48,
+    "synaptic_gain": 16,
+    "leak_period_ns": 25000,
+    "leak_prob": 32768,
+    "leak_step": 1,
+    "score": 0.5031570552484669,
+    "orientation": 1,
+    "worse_side_mean_5deg": 0.5449280518659076,
+    "worst_interval_5deg": 0.42439516129032256,
+    "worse_side_quintile_5deg": 0.49143145161290325,
+    "worse_side_mean_10deg": 0.5833625525946705,
+    "positive_mean_5deg": 0.5479324794433903,
+    "negative_mean_5deg": 0.5449280518659076,
+    "fraction_5deg_pairs_at_95": 0.0,
+    "negative_slope": 0.040230903964456596,
+    "negative_slope_se": 0.007594709081125457,
+    "negative_slope_minus_2se": 0.025041485802205683,
+    "positive_slope": 0.05197902426520848,
+    "positive_slope_se": 0.00794810160129983,
+    "positive_slope_minus_2se": 0.03608282106260882,
+    "both_fitted_slopes_positive": true,
+    "feasible": true,
+    "constraint_margin": 0.025041485802205683
+  },
+  "training_constraint_met": true,
+  "frozen_before_validation": true
+}

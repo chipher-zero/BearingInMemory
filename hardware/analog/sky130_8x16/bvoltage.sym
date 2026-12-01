@@ -1,0 +1,20 @@
+v {xschem version=3.4.8 file_version=1.2}
+G {}
+K {type=primitive
+format="@name @pinlist V=@value"
+template="name=B1 value=0"}
+V {}
+S {}
+E {}
+L 4 -90 -30.0 90 -30.0 {}
+L 4 90 -30.0 90 30.0 {}
+L 4 90 30.0 -90 30.0 {}
+L 4 -90 30.0 -90 -30.0 {}
+L 4 -110 0.0 -90 0.0 {}
+B 5 -112.5 -2.5 -107.5 2.5 {name=P dir=inout pinnumber=1}
+T {P} -83 -7.0 0 0 0.20 0.20 {}
+L 4 110 0.0 90 0.0 {}
+B 5 107.5 -2.5 112.5 2.5 {name=N dir=inout pinnumber=2}
+T {N} 83 -7.0 0 1 0.20 0.20 {}
+T {bvoltage} 0 -56.0 0 0 0.24 0.24 {hcenter=true}
+T {@name} 0 40.0 0 0 0.24 0.24 {hcenter=true}

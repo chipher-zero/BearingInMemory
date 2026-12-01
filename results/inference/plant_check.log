@@ -1,0 +1,30 @@
+### Building the Accelerator target for model: sky130_fast_array_read
+### Successfully built the Accelerator target for model: sky130_fast_array_read
+
+Build Summary
+
+Top model accelerator targets:
+
+Model                   Build Reason                          Status                        Build Duration
+==========================================================================================================
+sky130_fast_array_read  Accelerator MEX file is out of date.  Code generated and compiled.  0h 0m 29.241s 
+
+1 of 1 models built (0 models already up to date)
+Build duration: 0h 0m 29.517s
+[Warning: Ignoring shape preservation setting because solver ode23t does not
+support this option for implicit systems.] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In check_sky130_inference_ready (line 47)
+In edf_sky130_cosim (line 25)] 
+Plant progress: 52.160000 us in 259.30 wall seconds.
+          WallClockTimestampStart: '2026-11-02 14:40:23'
+           WallClockTimestampStop: '2026-11-02 14:44:42'
+    InitializationElapsedWallTime: 66.6230
+         ExecutionElapsedWallTime: 191.9494
+       TerminationElapsedWallTime: 0.4163
+             TotalElapsedWallTime: 258.9887
+                     ProfilerData: 'Profiler is not enabled'
+
+{"passed":true,"scope":"Simscape plant-only read regression; not closed-loop RTL co-simulation","simulated_s":5.216E-5,"wall_s":259.295513,"read_bits":128,"observed":[[true,false,false,true,false,false,true,false,true,false,true,false,false,false,false,false],[false,true,false,true,false,false,false,true,false,false,true,false,false,true,false,false],[false,true,false,true,true,false,false,false,false,true,false,false,true,false,false,false],[false,true,false,false,false,false,true,false,true,false,false,true,false,false,false,false],[false,false,false,false,false,true,true,false,true,false,false,false,false,false,false,true],[false,false,true,false,false,false,false,true,false,false,true,false,false,true,false,true],[false,false,false,true,true,false,false,false,false,true,false,false,false,true,false,true],[false,false,false,false,true,false,true,false,true,false,false,false,false,true,true,false]],"mapping_pass":[true,true,true,true,true,true,true,true],"read_bias_V":0.5,"row_active_s":4E-6,"consume_after_row_s":3E-6,"row_break_s":2E-6,"decision_allowance_s":1E-6}

@@ -1,0 +1,10 @@
+Each pair: Exc,Inh; 10 excitation, 01 inhibition, 00 disconnected.
+Destinations: N1 N2 N3 N4 N5 N6 OL OR
+aL  01 00 10 00 10 10 10 00
+aR  00 10 10 01 00 10 00 10
+N1  01 00 01 01 10 00 01 00
+N2  01 10 00 10 00 01 01 00
+N3  00 00 10 00 01 10 01 00
+N4  01 10 00 01 00 01 00 01
+N5  10 00 01 01 10 00 00 01
+N6  00 01 10 00 00 10 00 01

@@ -1,0 +1,4 @@
+source /headless/pdk/share/pdk/sky130B/libs.tech/xschem/xschemrc
+append XSCHEM_LIBRARY_PATH :[file dirname [file normalize [info script]]]
+set netlist_dir [file join [file dirname [file normalize [info script]]] netlist]
+set simulator ngspice

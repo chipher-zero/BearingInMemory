@@ -1,0 +1,4 @@
+.subckt cell_1t1r WL SL BL VSS Linit=3.3 Tinit=300 Tamb=300
+XMEM WL D VSS reram_slx_continuous Linit={Linit} Tinit={Tinit} Tamb={Tamb}
+XSEL D SL BL VSS sky130_fd_pr__nfet_g5v0d10v5 w=10 l=0.5 m=1 ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0
+.ends cell_1t1r

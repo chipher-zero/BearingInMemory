@@ -1,0 +1,29 @@
+v {xschem version=3.4.8 file_version=1.2}
+G {}
+K {type=primitive
+format="@name @pinlist logic_bridge"
+template="name=X1"}
+V {}
+S {}
+E {}
+L 4 -90 -60.0 90 -60.0 {}
+L 4 90 -60.0 90 60.0 {}
+L 4 90 60.0 -90 60.0 {}
+L 4 -90 60.0 -90 -60.0 {}
+L 4 -110 -30.0 -90 -30.0 {}
+B 5 -112.5 -32.5 -107.5 -27.5 {name=SENSE dir=inout pinnumber=1}
+T {SENSE} -83 -37.0 0 0 0.20 0.20 {}
+L 4 -110 0.0 -90 0.0 {}
+B 5 -112.5 -2.5 -107.5 2.5 {name=ENABLE dir=inout pinnumber=2}
+T {ENABLE} -83 -7.0 0 0 0.20 0.20 {}
+L 4 -110 30.0 -90 30.0 {}
+B 5 -112.5 27.5 -107.5 32.5 {name=BIT dir=inout pinnumber=3}
+T {BIT} -83 23.0 0 0 0.20 0.20 {}
+L 4 110 -30.0 90 -30.0 {}
+B 5 107.5 -32.5 112.5 -27.5 {name=VDD dir=inout pinnumber=4}
+T {VDD} 83 -37.0 0 1 0.20 0.20 {}
+L 4 110 0.0 90 0.0 {}
+B 5 107.5 -2.5 112.5 2.5 {name=VSS dir=inout pinnumber=5}
+T {VSS} 83 -7.0 0 1 0.20 0.20 {}
+T {Behavioural logic bridge} 0 -86.0 0 0 0.24 0.24 {hcenter=true}
+T {@name} 0 70.0 0 0 0.24 0.24 {hcenter=true}

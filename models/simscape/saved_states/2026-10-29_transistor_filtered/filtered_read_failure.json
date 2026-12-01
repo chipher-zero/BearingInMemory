@@ -1,0 +1,6 @@
+{
+  "name": "LRS_selected",
+  "L_init_nm": 4.9,
+  "status": "simulation_failed",
+  "error": "Simulation did not complete: reached 1.00054495e-10 s."
+}

@@ -1,0 +1,12 @@
+Removed 64 orphan wire drawings; device blocks and connected nets retained.
+Saved /home/chipher/Desktop/GitHub_Projects/EDF/experiments/SKY130_1S1R_InferenceReady.slx; source SHA256 36fa3f999f6ec38d3f073a52a2065f2f0f071357c78183b1ff1ac24543d56be4 unchanged.
+Saved closed-loop harness /home/chipher/Desktop/GitHub_Projects/EDF/build/simscape_cosim/hdl/sky130_rtl_closed_loop.slx
+CLOSED LOOP: 200.000 us simulated; wall limit 900 s.
+[Warning: Ignoring shape preservation setting because solver ode23t does not
+support this option for implicit systems.] 
+[> In Simulink.Simulation.internal.DesktopSimHelper
+In Simulink.Simulation.internal.DesktopSimHelper.sim
+In Simulink/SimulationInput/sim
+In run_sky130_closed_loop (line 17)
+In edf_sky130_cosim (line 33)] 
+{"passed":true,"scope":"Closed-loop actual VHDL and dynamic Simscape switch/ReRAM array","simulated_s":0.00019999999999999998,"wall_s":705.356493,"delivered_reads":16,"completed_reads":16,"read_bits_checked":256,"source_rows":[0,7,0,7,3,4,0,3,4,7,0,7,3,4,3,4],"consume_times_s":[2.5545E-5,3.1565E-5,3.8045E-5,4.4065E-5,5.0085E-5,5.6105E-5,6.3045E-5,6.9065E-5,7.5085E-5,8.1105E-5,8.7125E-5,9.3145E-5,9.9165E-5,0.000105185,0.000111205,0.000117225],"consumed_exc":[57,156,57,156,24,24,57,24,24,156,57,156,24,24,24,24],"consumed_inh":[2,64,2,64,33,132,2,33,132,64,2,64,33,132,33,132],"spike_counts_logical_order":[4,4,0,0,4,0,0,4,2,2],"peak_pending":3,"final_pending":0,"final_busy":0,"matlab_release":"2025b","physical_tapeout_validation":false}

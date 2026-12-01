@@ -1,0 +1,42 @@
+# Generated runs and machine-specific simulator outputs
+/build/
+/tmp/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.numba_cache/
+.DS_Store
+.vscode/
+.idea/
+# Private research and publication workspaces
+/papers/
+/bibliography/
+/Notes.xopp
+.env
+.env.*
+*.pem
+*.key
+# HDL and MATLAB/Simulink caches
+.Xil/
+*.cache/
+*.runs/
+*.sim/
+*.gen/
+*.hw/
+*.ip_user_files/
+vivado*.jou
+vivado*.log
+vivado*.str
+*.pb
+.*.bkp
+slprj/
+*.slxc
+*.autosave
+*.slx.err
+*.mexa64
+*.mexw64
+*.mexmaci64
+*.asv
+octave-workspace

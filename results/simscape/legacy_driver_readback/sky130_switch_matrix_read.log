@@ -1,0 +1,11 @@
+PASS: saved localisation matrix in actual ReRAM cells: 38 LRS, 90 HRS.
+Checking saved localisation matrix: 38 LRS / 90 HRS, all 8 rows, 0.5 V WL...
+Row 0 (aL): expected 1001001010100000, observed 1001001010100000
+Row 1 (N1): expected 0101000100100100, observed 0101000100100100
+Row 2 (N2): expected 0101100001001000, observed 0101100001001000
+Row 3 (N3): expected 0100001010010000, observed 0100001010010000
+Row 4 (N6): expected 0000011010000001, observed 0000011010000001
+Row 5 (N5): expected 0010000100100101, observed 0010000100100101
+Row 6 (N4): expected 0001100001000101, observed 0001100001000101
+Row 7 (aR): expected 0000101010000110, observed 0000101010000110
+PASS: saved localisation matrix read correctly: all 128 bits, all 8 rows, E/I mapping correct.

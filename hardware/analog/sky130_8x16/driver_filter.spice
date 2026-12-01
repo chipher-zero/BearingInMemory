@@ -1,0 +1,6 @@
+.subckt driver_filter IN OUT VSS GAIN=1 TAU=1u
+BCMD CMD VSS V={GAIN*V(IN,VSS)}
+RF CMD FILT 1k
+CF FILT VSS {TAU/1k}
+EBUF OUT VSS FILT VSS 1
+.ends driver_filter

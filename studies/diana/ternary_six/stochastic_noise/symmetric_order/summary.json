@@ -1,0 +1,881 @@
+{
+  "stochastic_parameters": {
+    "auditory_threshold": 3,
+    "hidden_threshold": 7,
+    "output_threshold": 2,
+    "synaptic_gain": 2,
+    "leak_period_ns": 312000,
+    "leak_prob": 57344,
+    "leak_step": 1
+  },
+  "archived_deterministic_parameters": {
+    "auditory_threshold": 12,
+    "hidden_threshold": 3,
+    "output_threshold": 1,
+    "synaptic_gain": 1,
+    "leak_period_ns": 416000,
+    "leak_prob": 65536,
+    "leak_step": 1
+  },
+  "results": {
+    "deterministic": {
+      "loss": 60.3733468387428,
+      "slope": 1.6971087452584164,
+      "flat": false,
+      "feasible": false,
+      "global_rmse_deg": 24.713380910551976,
+      "global_mae_deg": 20.877755771924587,
+      "worst_frequency_rmse_deg": 33.769419561315146,
+      "per_frequency_rmse_deg": [
+        30.590672691477696,
+        23.14987592779635,
+        33.769419561315146,
+        19.738350302980994,
+        27.603955260900833,
+        18.641454968128897,
+        26.140879756948813,
+        9.565542484230672
+      ],
+      "per_frequency_mae_deg": [
+        28.421080770325652,
+        20.85492013710079,
+        29.992561026634327,
+        17.839049746432913,
+        25.54497529985157,
+        16.236972263392776,
+        20.847846873439607,
+        7.2846400582190265
+      ],
+      "mirror_rmse_deg": 1.8967932788864643,
+      "reversal_penalty_deg": 29.235153323922773,
+      "dominance_penalty_deg": 0.0,
+      "mean_curve_reversals": [
+        42,
+        85,
+        102,
+        72,
+        35,
+        30,
+        46,
+        19
+      ],
+      "mean_curve_dominance_fraction": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "trial_dominance_fraction": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9998183139534884,
+        0.9962754360465116,
+        0.9700218023255814,
+        0.9991824127906976
+      ],
+      "five_degree_mean_reversals": [
+        6,
+        20,
+        24,
+        16,
+        6,
+        2,
+        7,
+        3
+      ],
+      "five_degree_feasible": false
+    },
+    "stochastic": {
+      "loss": 40.248284195336765,
+      "slope": 8.436163466097677,
+      "flat": false,
+      "feasible": false,
+      "global_rmse_deg": 16.779549534937463,
+      "global_mae_deg": 14.297315032157728,
+      "worst_frequency_rmse_deg": 23.24586880497027,
+      "per_frequency_rmse_deg": [
+        18.3152680047736,
+        15.033032227957623,
+        19.53375729520907,
+        13.714875612049278,
+        17.217962165058196,
+        12.816511683702382,
+        23.24586880497027,
+        10.964855869276201
+      ],
+      "per_frequency_mae_deg": [
+        17.214134735032694,
+        13.411237108980188,
+        16.074683526487057,
+        12.772352822816028,
+        16.001302270920984,
+        11.373857123458176,
+        18.594009818413646,
+        8.936942851153066
+      ],
+      "mirror_rmse_deg": 0.8538011708236332,
+      "reversal_penalty_deg": 19.381773854559263,
+      "dominance_penalty_deg": 0.0,
+      "mean_curve_reversals": [
+        47,
+        57,
+        62,
+        53,
+        12,
+        6,
+        15,
+        12
+      ],
+      "mean_curve_dominance_fraction": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "trial_dominance_fraction": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9989098837209303,
+        0.9801053779069767,
+        1.0
+      ],
+      "five_degree_mean_reversals": [
+        1,
+        14,
+        16,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "five_degree_feasible": false
+    }
+  },
+  "traffic": {
+    "deterministic": {
+      "max_pending": 4,
+      "max_wait_us": 18.17,
+      "mean_busy": 0.09053919251014331,
+      "source_events": 345026520,
+      "all_serviced": true
+    },
+    "stochastic": {
+      "max_pending": 136,
+      "max_wait_us": 816.77,
+      "mean_busy": 0.7365180816358771,
+      "source_events": 2808353531,
+      "all_serviced": true
+    }
+  },
+  "details": {
+    "deterministic": [
+      {
+        "case": "low_white",
+        "label": "White noise, 220-440 Hz",
+        "full_mae_deg": 28.421080770325663,
+        "core_mae_deg": 29.852993492277374,
+        "outer_mae_deg": 25.748177022682466,
+        "center_mean_counts": -1.125,
+        "mean_node_hz": [
+          3159.5109633977895,
+          3159.5109633977895,
+          0.0,
+          62.924292127071816,
+          4358.247151243093,
+          0.0,
+          65.52917817679557,
+          4359.730231353591,
+          635.3543680939226,
+          621.958304558011
+        ]
+      },
+      {
+        "case": "full_white",
+        "label": "White noise, 220-880 Hz",
+        "full_mae_deg": 20.854920137100795,
+        "core_mae_deg": 18.742134506888313,
+        "outer_mae_deg": 24.798786646830756,
+        "center_mean_counts": -3.109375,
+        "mean_node_hz": [
+          3179.5795925414363,
+          3179.5795925414363,
+          0.0,
+          34.038328729281766,
+          4160.738087016574,
+          0.0,
+          34.94216160220994,
+          4161.544371546961,
+          952.9104799723757,
+          937.3135359116021
+        ]
+      },
+      {
+        "case": "high_white",
+        "label": "White noise, 440-880 Hz",
+        "full_mae_deg": 29.992561026634338,
+        "core_mae_deg": 21.518136515045565,
+        "outer_mae_deg": 45.81148678160004,
+        "center_mean_counts": -4.03125,
+        "mean_node_hz": [
+          3176.4787638121547,
+          3176.4787638121547,
+          0.0,
+          21.736015193370164,
+          4063.6084254143643,
+          0.0,
+          22.38561809392265,
+          4064.0232216850827,
+          1153.627848756906,
+          1132.6899171270718
+        ]
+      },
+      {
+        "case": "full_pink",
+        "label": "Pink noise, 220-880 Hz",
+        "full_mae_deg": 17.839049746432917,
+        "core_mae_deg": 20.237415771666203,
+        "outer_mae_deg": 13.362099832664104,
+        "center_mean_counts": -2.5,
+        "mean_node_hz": [
+          3181.054903314917,
+          3181.054903314917,
+          0.0,
+          41.43430593922652,
+          4233.2251381215465,
+          0.0,
+          42.78401243093922,
+          4234.320183011049,
+          839.7371374309392,
+          824.6534012430939
+        ]
+      },
+      {
+        "case": "snr20",
+        "label": "Low-band target + 20 dB background",
+        "full_mae_deg": 25.54497529985158,
+        "core_mae_deg": 27.690261393935646,
+        "outer_mae_deg": 21.540441257561312,
+        "center_mean_counts": -1.984375,
+        "mean_node_hz": [
+          3156.1697168508285,
+          3161.19216160221,
+          0.0,
+          62.09426795580111,
+          4346.849533839779,
+          0.0,
+          63.2087361878453,
+          4347.572945441989,
+          646.0570614640883,
+          640.9146236187845
+        ]
+      },
+      {
+        "case": "snr10",
+        "label": "Low-band target + 10 dB background",
+        "full_mae_deg": 16.236972263392772,
+        "core_mae_deg": 19.282941539779053,
+        "outer_mae_deg": 10.55116294747171,
+        "center_mean_counts": -1.109375,
+        "mean_node_hz": [
+          3163.594181629834,
+          3164.9076312154693,
+          0.0,
+          56.996719613259664,
+          4312.397703729282,
+          0.0,
+          59.70260704419889,
+          4314.301191298343,
+          711.560773480663,
+          698.8954592541436
+        ]
+      },
+      {
+        "case": "snr0",
+        "label": "Low-band target + 0 dB background",
+        "full_mae_deg": 20.847846873439604,
+        "core_mae_deg": 11.664619100971018,
+        "outer_mae_deg": 37.9898720487143,
+        "center_mean_counts": -3.046875,
+        "mean_node_hz": [
+          3184.5351346685084,
+          3179.4155732044196,
+          0.0,
+          45.226605662983424,
+          4206.0333218232045,
+          0.0,
+          47.21253453038674,
+          4207.263898480663,
+          900.7963570441988,
+          882.413674033149
+        ]
+      },
+      {
+        "case": "echo",
+        "label": "Low-band target + opposite-side echo",
+        "full_mae_deg": 7.284640058219029,
+        "core_mae_deg": 5.141105769691754,
+        "outer_mae_deg": 11.285904063469937,
+        "center_mean_counts": -1.34375,
+        "mean_node_hz": [
+          3166.876726519337,
+          3166.876726519337,
+          0.0,
+          38.671875,
+          4437.651933701657,
+          0.0,
+          39.80835635359116,
+          4438.289882596685,
+          660.9495856353591,
+          650.6366540055247
+        ]
+      }
+    ],
+    "stochastic": [
+      {
+        "case": "low_white",
+        "label": "White noise, 220-440 Hz",
+        "full_mae_deg": 17.2141347350327,
+        "core_mae_deg": 21.063444982366292,
+        "outer_mae_deg": 10.02875560667666,
+        "center_mean_counts": -29.5625,
+        "mean_node_hz": [
+          26272.986878453037,
+          26268.99559737569,
+          0.0,
+          598.7797824585635,
+          33835.0768301105,
+          0.0,
+          609.5053522099447,
+          33840.39709944751,
+          2211.743352900552,
+          2169.6171443370163
+        ]
+      },
+      {
+        "case": "full_white",
+        "label": "White noise, 220-880 Hz",
+        "full_mae_deg": 13.411237108980194,
+        "core_mae_deg": 12.231695499530929,
+        "outer_mae_deg": 15.613048113285481,
+        "center_mean_counts": -10.984375,
+        "mean_node_hz": [
+          26405.172651933703,
+          26401.505956491714,
+          0.0,
+          347.86256906077347,
+          34164.760445441985,
+          0.0,
+          354.0124309392265,
+          34168.94639157459,
+          1627.724447513812,
+          1603.373187154696
+        ]
+      },
+      {
+        "case": "high_white",
+        "label": "White noise, 440-880 Hz",
+        "full_mae_deg": 16.074683526487046,
+        "core_mae_deg": 12.24126680867205,
+        "outer_mae_deg": 23.230394733075045,
+        "center_mean_counts": -3.640625,
+        "mean_node_hz": [
+          26364.59210980663,
+          26363.454333563535,
+          0.0,
+          297.922997237569,
+          34121.44811809392,
+          0.0,
+          302.96443370165747,
+          34125.6262948895,
+          1619.7194406077347,
+          1601.995856353591
+        ]
+      },
+      {
+        "case": "full_pink",
+        "label": "Pink noise, 220-880 Hz",
+        "full_mae_deg": 12.772352822816027,
+        "core_mae_deg": 13.973548766169921,
+        "outer_mae_deg": 10.530120395222092,
+        "center_mean_counts": -13.40625,
+        "mean_node_hz": [
+          26434.08710290055,
+          26430.034098756903,
+          0.0,
+          416.0091505524862,
+          34157.52589779005,
+          0.0,
+          422.93421961325964,
+          34161.74378453039,
+          1764.0132941988948,
+          1735.7441298342542
+        ]
+      },
+      {
+        "case": "snr20",
+        "label": "Low-band target + 20 dB background",
+        "full_mae_deg": 16.001302270920984,
+        "core_mae_deg": 19.712801140774932,
+        "outer_mae_deg": 9.07317104719361,
+        "center_mean_counts": -3.53125,
+        "mean_node_hz": [
+          26255.40184737569,
+          26287.41496892265,
+          0.0,
+          606.7882424033149,
+          33830.90210635359,
+          0.0,
+          612.9385359116022,
+          33835.13423687845,
+          2223.4396581491715,
+          2196.0911602209944
+        ]
+      },
+      {
+        "case": "snr10",
+        "label": "Low-band target + 10 dB background",
+        "full_mae_deg": 11.37385712345818,
+        "core_mae_deg": 13.690469237292945,
+        "outer_mae_deg": 7.04951451096662,
+        "center_mean_counts": -5.03125,
+        "mean_node_hz": [
+          26312.73869129834,
+          26314.35816643646,
+          0.0,
+          611.7006215469613,
+          33884.67973066298,
+          0.0,
+          615.8291609116022,
+          33888.20744129834,
+          2251.393301104972,
+          2233.295062154696
+        ]
+      },
+      {
+        "case": "snr0",
+        "label": "Low-band target + 0 dB background",
+        "full_mae_deg": 18.59400981841365,
+        "core_mae_deg": 9.993744273167987,
+        "outer_mae_deg": 34.647838836205544,
+        "center_mean_counts": 0.5625,
+        "mean_node_hz": [
+          26459.185082872926,
+          26417.341591850825,
+          0.0,
+          584.6335462707182,
+          34058.19319751381,
+          0.0,
+          594.5260704419888,
+          34063.72237569061,
+          2249.43283839779,
+          2217.578125
+        ]
+      },
+      {
+        "case": "echo",
+        "label": "Low-band target + opposite-side echo",
+        "full_mae_deg": 8.93694285115307,
+        "core_mae_deg": 6.0956090352683185,
+        "outer_mae_deg": 14.240765974137938,
+        "center_mean_counts": -29.359375,
+        "mean_node_hz": [
+          26338.11679903315,
+          26335.468318370167,
+          0.0,
+          521.8162983425415,
+          33966.12482734807,
+          0.0,
+          532.2026070441989,
+          33971.407113259665,
+          2073.18283839779,
+          2032.515538674033
+        ]
+      }
+    ]
+  },
+  "cases": [
+    [
+      "low_white",
+      "White noise, 220-440 Hz"
+    ],
+    [
+      "full_white",
+      "White noise, 220-880 Hz"
+    ],
+    [
+      "high_white",
+      "White noise, 440-880 Hz"
+    ],
+    [
+      "full_pink",
+      "Pink noise, 220-880 Hz"
+    ],
+    [
+      "snr20",
+      "Low-band target + 20 dB background"
+    ],
+    [
+      "snr10",
+      "Low-band target + 10 dB background"
+    ],
+    [
+      "snr0",
+      "Low-band target + 0 dB background"
+    ],
+    [
+      "echo",
+      "Low-band target + opposite-side echo"
+    ]
+  ],
+  "test_trials": 64,
+  "probability_bounds": [
+    0.125,
+    0.875
+  ],
+  "weights_unchanged": true,
+  "prior_selection_unchanged": true,
+  "routing_sha256": "2e8d7cc14f35a3c990706ab1f881c3949b4f1d1dd95c063c34008a2433fbb53d",
+  "engine_sha256": "97e067c5a449784c5fba3a05facbcf244e9ca559a493f432b84cf1151e734559",
+  "noise_source_sha256": "c53cfc49650ee6ab797130d4a0d2d13872f392a7e957bdbbd38be315b96a8d6a",
+  "optimiser_sha256": "f03135dd890929cfc7f27b1eed7eac3622256e708873302d8aac06cc2d587824",
+  "elapsed_s": 154.50340397800028,
+  "layout": {
+    "rows": [
+      "aL",
+      "N1",
+      "N2",
+      "N3",
+      "N6",
+      "N5",
+      "N4",
+      "aR"
+    ],
+    "destinations": [
+      "OL",
+      "N1",
+      "N2",
+      "N3",
+      "N6",
+      "N5",
+      "N4",
+      "OR"
+    ],
+    "row_logical_nodes": [
+      0,
+      2,
+      3,
+      4,
+      7,
+      6,
+      5,
+      1
+    ],
+    "destination_logical_nodes": [
+      8,
+      2,
+      3,
+      4,
+      7,
+      6,
+      5,
+      9
+    ],
+    "weights": [
+      [
+        1,
+        -1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        -1,
+        -1,
+        0,
+        -1,
+        0,
+        1,
+        -1,
+        0
+      ],
+      [
+        -1,
+        -1,
+        1,
+        0,
+        -1,
+        0,
+        1,
+        0
+      ],
+      [
+        -1,
+        0,
+        0,
+        1,
+        1,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        1,
+        1,
+        0,
+        0,
+        -1
+      ],
+      [
+        0,
+        1,
+        0,
+        -1,
+        0,
+        1,
+        -1,
+        -1
+      ],
+      [
+        0,
+        -1,
+        1,
+        0,
+        -1,
+        0,
+        -1,
+        -1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        -1,
+        1
+      ]
+    ],
+    "binary_columns": [
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "rotation_180_symmetric": true,
+    "semantics": "Physical bank rows and column pairs reordered; connectivity and neurone parameters unchanged. LFSR states stay with logical neurones. Oldest-first arbitration retained; exact ties use round robin in the new physical row order, starting at row 0."
+  },
+  "ordering_comparison": {
+    "deterministic": {
+      "prior_mae_deg": 20.896691524140014,
+      "rerun_mae_deg": 20.877755771924587,
+      "prior_slope": 1.6948083362968231,
+      "rerun_slope": 1.6971087452584164,
+      "max_output_mean_change_counts": 1.34375,
+      "changed_case_angle_means": 799,
+      "case_angle_points": 1448,
+      "prior_traffic": {
+        "max_pending": 4,
+        "max_wait_us": 18.17,
+        "mean_busy": 0.0905389718501813,
+        "source_events": 345025938,
+        "all_serviced": true
+      },
+      "rerun_traffic": {
+        "max_pending": 4,
+        "max_wait_us": 18.17,
+        "mean_busy": 0.09053919251014331,
+        "source_events": 345026520,
+        "all_serviced": true
+      }
+    },
+    "stochastic": {
+      "prior_mae_deg": 14.302835504142124,
+      "rerun_mae_deg": 14.297315032157728,
+      "prior_slope": 8.434090504978663,
+      "rerun_slope": 8.436163466097677,
+      "max_output_mean_change_counts": 19.90625,
+      "changed_case_angle_means": 1414,
+      "case_angle_points": 1448,
+      "prior_traffic": {
+        "max_pending": 136,
+        "max_wait_us": 816.77,
+        "mean_busy": 0.7365156835451916,
+        "source_events": 2808341778,
+        "all_serviced": true
+      },
+      "rerun_traffic": {
+        "max_pending": 136,
+        "max_wait_us": 816.77,
+        "mean_busy": 0.7365180816358771,
+        "source_events": 2808353531,
+        "all_serviced": true
+      }
+    }
+  },
+  "parameters_reoptimised": false,
+  "test_schedules_reused": true,
+  "canonical_routing_sha256": "a186cb97fb1d1ded05ad12cbaf24c433d6a7dc49408df5c63c3d1062c0657783",
+  "rerun_sha256": "780e7ee2fc9ae7a43b6306f18abf0980054c3544cdb9449c68a2970dd1f8761a",
+  "prior_optimisation_elapsed_s": 213.4542131299968
+}

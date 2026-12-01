@@ -1,0 +1,20 @@
+{
+  "chosen": {
+    "candidate": 2163,
+    "threshold": 64,
+    "synaptic_gain": 24,
+    "leak_period_ns": 25000,
+    "leak_prob": 57344,
+    "leak_step": 1,
+    "score": 0.6481292153081428,
+    "orientation": -1,
+    "worse_side_mean_5deg": 0.7218334914611007,
+    "worst_interval_5deg": 0.484375,
+    "worse_side_quintile_5deg": 0.6068548387096775,
+    "worse_side_mean_10deg": 0.8611938990182325,
+    "positive_mean_5deg": 0.7288998260594561,
+    "negative_mean_5deg": 0.7218334914611007,
+    "fraction_5deg_pairs_at_95": 0.0
+  },
+  "selection_complete_before_validation": true
+}

@@ -1,0 +1,9 @@
+* Generated design hierarchy. Op-amps are actual SKY130 transistors.
+.include behavioural_models.spice
+.include mux2.spice
+.include cell_1t1r.spice
+.include array_8x16.spice
+.include opamp5v.spice
+.include column_readout.spice
+.include driver_filter.spice
+.include SKY130_8x16.spice

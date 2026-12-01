@@ -1,0 +1,9 @@
+{
+  "source_directory": "results/inference/logical_frequency_gaussian",
+  "source_manifest_sha256": "e8921d2170d55d75f93970a1d3da42a68a007f430ed8b731dc658007e061185b",
+  "files": {
+    "summary.json": "dc513b14193a72529ec4e990fe6dba45aadba01c2a180f6b2a8a863e1869c35f",
+    "slope_summary.csv": "34e22e4c95a5beac5b43931bca2bd422d5f80ace4c1f9b9f21fddb01e269731d"
+  },
+  "original_edf_source_manifest_sha256": "842d056894da0323111285340dabfcee3f7914b1f23998196a251ac608ca9c99"
+}

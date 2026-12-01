@@ -1,0 +1,5 @@
+# Reference run: NumPy 2.3.5, Numba 0.62.1, SciPy 1.17.0, Matplotlib 3.10.6.
+numpy
+numba
+scipy
+matplotlib

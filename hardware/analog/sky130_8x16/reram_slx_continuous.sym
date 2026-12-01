@@ -1,0 +1,23 @@
+v {xschem version=3.4.8 file_version=1.2}
+G {}
+K {type=primitive
+format="@name @pinlist reram_slx_continuous Linit=@Linit Tinit=@Tinit Tamb=@Tamb"
+template="name=X1 Linit=3.3 Tinit=300 Tamb=300"}
+V {}
+S {}
+E {}
+L 4 -90 -45.0 90 -45.0 {}
+L 4 90 -45.0 90 45.0 {}
+L 4 90 45.0 -90 45.0 {}
+L 4 -90 45.0 -90 -45.0 {}
+L 4 -110 -15.0 -90 -15.0 {}
+B 5 -112.5 -17.5 -107.5 -12.5 {name=TE dir=inout pinnumber=1}
+T {TE} -83 -22.0 0 0 0.20 0.20 {}
+L 4 -110 15.0 -90 15.0 {}
+B 5 -112.5 12.5 -107.5 17.5 {name=BE dir=inout pinnumber=2}
+T {BE} -83 8.0 0 0 0.20 0.20 {}
+L 4 110 -15.0 90 -15.0 {}
+B 5 107.5 -17.5 112.5 -12.5 {name=VSS dir=inout pinnumber=3}
+T {VSS} 83 -22.0 0 1 0.20 0.20 {}
+T {ReRAM: SLX equations} 0 -71.0 0 0 0.24 0.24 {hcenter=true}
+T {@name} 0 55.0 0 0 0.24 0.24 {hcenter=true}

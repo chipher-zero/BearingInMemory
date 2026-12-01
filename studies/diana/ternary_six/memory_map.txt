@@ -1,0 +1,12 @@
+Rows: aL, aR, N1, N2, N3, N4, N5, N6
+Destinations: N1, N2, N3, N4, N5, N6, OL, OR
+Each pair is Exc,Inh: 10 excitation; 01 inhibition; 00 disconnected.
+
+aL    10 01 00 01 10 10 10 01
+aR    01 10 10 10 01 00 01 10
+N1    10 00 01 01 10 01 10 00
+N2    10 01 01 10 00 01 10 10
+N3    00 00 01 10 10 01 00 00
+N4    10 10 01 10 00 10 10 00
+N5    10 00 01 10 01 01 10 10
+N6    10 10 01 00 10 01 00 00

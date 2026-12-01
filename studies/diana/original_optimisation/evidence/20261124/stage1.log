@@ -1,0 +1,21 @@
+Evolution 1/80: 128 candidates; loss 32.437; 4.1s
+Evolution 6/80: 608 candidates; loss 17.770; 8.9s
+Evolution 11/80: 1088 candidates; loss 9.978; 13.7s
+Evolution 16/80: 1568 candidates; loss 6.021; 18.6s
+Evolution 21/80: 2048 candidates; loss 4.994; 25.0s
+Evolution 26/80: 2528 candidates; loss 4.218; 32.3s
+Evolution 31/80: 3008 candidates; loss 3.924; 40.1s
+Evolution 36/80: 3488 candidates; loss 3.213; 46.3s
+Evolution 41/80: 3968 candidates; loss 2.742; 51.7s
+Evolution 46/80: 4448 candidates; loss 2.742; 56.6s
+Evolution 51/80: 4928 candidates; loss 2.742; 61.5s
+Evolution 56/80: 5408 candidates; loss 2.165; 66.7s
+Evolution 61/80: 5888 candidates; loss 2.069; 71.7s
+Evolution 66/80: 6368 candidates; loss 1.737; 76.7s
+Evolution 71/80: 6848 candidates; loss 1.737; 82.0s
+Evolution 76/80: 7328 candidates; loss 1.737; 87.1s
+Evolution 80/80: 7712 candidates; loss 1.737; 91.1s
+SELECTED {"auditory_threshold": 12, "hidden_threshold": 3, "output_threshold": 1, "synaptic_gain": 1, "leak_period_ns": 416000, "leak_prob": 65536, "leak_step": 1}; development {"metrics": {"loss": 2.174102070263743, "flat": false, "feasible": true, "slope_counts_per_degree": 3.346923076923077, "raw_linear_rmse_deg": 2.1012021975772166, "raw_linear_mae_deg": 1.6350432020323187, "p90_absolute_error_deg": 3.550242409718514, "within_5deg_fraction": 0.9739583333333334, "mirror_rmse_deg": 0.0728998726865263, "reversal_penalty_deg": 0.0, "dominance_penalty_deg": 0.0, "center_offset_equivalent_deg": 0.0, "dominance_fraction_of_mean_angles": 1.0, "dominance_fraction_of_trials": 1.0, "mean_curve_reversals": 0, "mean_curve_plateaus": 0, "mean_5deg_ordering": 0.9481770833333334, "worst_5deg_ordering": 0.6645833333333333, "negative_mae_deg": 1.6203025835974305, "positive_mae_deg": 1.6497838204672066, "fixed_zero_intercept": true}, "invalid": false, "max_pending": 4}
+BASELINE {"metrics": {"loss": 259.1623059425628, "flat": false, "feasible": false, "slope_counts_per_degree": 0.11145192307692307, "raw_linear_rmse_deg": 52.17650828512367, "raw_linear_mae_deg": 43.4890058394675, "p90_absolute_error_deg": 90.55965835562074, "within_5deg_fraction": 0.07491629464285714, "mirror_rmse_deg": 44.02791084254577, "reversal_penalty_deg": 158.4203261150893, "dominance_penalty_deg": 4.537560699804035, "center_offset_equivalent_deg": -5.607799154516435, "dominance_fraction_of_mean_angles": 0.6428571428571429, "dominance_fraction_of_trials": 0.6526227678571429, "mean_curve_reversals": 44, "mean_curve_plateaus": 2, "mean_5deg_ordering": 0.5521556712962963, "worst_5deg_ordering": 0.32948908730158727, "negative_mae_deg": 45.35271222400076, "positive_mae_deg": 41.62529945493424, "fixed_zero_intercept": true, "five_degree_mean_reversals": 9, "five_degree_mean_plateaus": 0, "five_degree_feasible": false}, "traffic": {"max_pending": 4, "max_wait_us": 18.17, "mean_busy": 0.04531407628938574, "source_events": 14366723, "all_serviced": true, "mean_node_hz": [3312.1946022727275, 3311.3132747933882, 31.350723140495866, 9.90315082644628, 363.74806301652893, 18.434271694214875, 73.12048037190083, 369.9838584710743, 63.647985537190074, 41.918259297520656]}}
+SELECTED {"metrics": {"loss": 6.7954838860012465, "flat": false, "feasible": false, "slope_counts_per_degree": 3.3460961538461538, "raw_linear_rmse_deg": 2.0698248727494706, "raw_linear_mae_deg": 1.651697395593438, "p90_absolute_error_deg": 3.5439754708414517, "within_5deg_fraction": 0.9747488839285714, "mirror_rmse_deg": 0.19145727414133198, "reversal_penalty_deg": 4.534201739110444, "dominance_penalty_deg": 0.0, "center_offset_equivalent_deg": 0.0, "dominance_fraction_of_mean_angles": 1.0, "dominance_fraction_of_trials": 1.0, "mean_curve_reversals": 17, "mean_curve_plateaus": 0, "mean_5deg_ordering": 0.953187003968254, "worst_5deg_ordering": 0.6654265873015873, "negative_mae_deg": 1.659453266820487, "positive_mae_deg": 1.6439415243663889, "fixed_zero_intercept": true, "five_degree_mean_reversals": 0, "five_degree_mean_plateaus": 0, "five_degree_feasible": true}, "traffic": {"max_pending": 4, "max_wait_us": 18.17, "mean_busy": 0.09434724232954568, "source_events": 29922581, "all_serviced": true, "mean_node_hz": [3180.5423553719006, 3180.5423553719006, 0.0, 43.40650826446281, 4573.001033057851, 0.0, 43.90947830578512, 4573.215392561983, 552.2817665289256, 550.1659349173553]}}
+COMPLETE

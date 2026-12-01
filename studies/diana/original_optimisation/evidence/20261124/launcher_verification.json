@@ -1,0 +1,9 @@
+{
+  "checks": {
+    "historical_frontend_import_resolves_in_copied_workspace": true,
+    "both_optimiser_modules_import": true,
+    "completed_run_comparison_and_physical_matrix_export": true,
+    "existing_output_directory_refused_without_metadata_change": true
+  },
+  "scope": "New launcher smoke checks use the already completed run outputs; no additional optimisation is claimed."
+}

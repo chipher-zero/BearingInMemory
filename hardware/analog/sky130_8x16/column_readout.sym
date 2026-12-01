@@ -1,0 +1,47 @@
+v {xschem version=3.4.8 file_version=1.2}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=X1"}
+V {}
+S {}
+E {}
+L 4 -90 -105.0 90 -105.0 {}
+L 4 90 -105.0 90 105.0 {}
+L 4 90 105.0 -90 105.0 {}
+L 4 -90 105.0 -90 -105.0 {}
+L 4 -110 -75.0 -90 -75.0 {}
+B 5 -112.5 -77.5 -107.5 -72.5 {name=BL dir=inout pinnumber=1}
+T {BL} -83 -82.0 0 0 0.20 0.20 {}
+L 4 -110 -45.0 -90 -45.0 {}
+B 5 -112.5 -47.5 -107.5 -42.5 {name=REF dir=inout pinnumber=2}
+T {REF} -83 -52.0 0 0 0.20 0.20 {}
+L 4 -110 -15.0 -90 -15.0 {}
+B 5 -112.5 -17.5 -107.5 -12.5 {name=INHIBIT dir=inout pinnumber=3}
+T {INHIBIT} -83 -22.0 0 0 0.20 0.20 {}
+L 4 -110 15.0 -90 15.0 {}
+B 5 -112.5 12.5 -107.5 17.5 {name=BIAS dir=inout pinnumber=4}
+T {BIAS} -83 8.0 0 0 0.20 0.20 {}
+L 4 -110 45.0 -90 45.0 {}
+B 5 -112.5 42.5 -107.5 47.5 {name=POL dir=inout pinnumber=5}
+T {POL} -83 38.0 0 0 0.20 0.20 {}
+L 4 -110 75.0 -90 75.0 {}
+B 5 -112.5 72.5 -107.5 77.5 {name=CTRL dir=inout pinnumber=6}
+T {CTRL} -83 68.0 0 0 0.20 0.20 {}
+L 4 110 -75.0 90 -75.0 {}
+B 5 107.5 -77.5 112.5 -72.5 {name=ENABLE dir=inout pinnumber=7}
+T {ENABLE} 83 -82.0 0 1 0.20 0.20 {}
+L 4 110 -45.0 90 -45.0 {}
+B 5 107.5 -47.5 112.5 -42.5 {name=SENSE dir=inout pinnumber=8}
+T {SENSE} 83 -52.0 0 1 0.20 0.20 {}
+L 4 110 -15.0 90 -15.0 {}
+B 5 107.5 -17.5 112.5 -12.5 {name=BIT dir=inout pinnumber=9}
+T {BIT} 83 -22.0 0 1 0.20 0.20 {}
+L 4 110 15.0 90 15.0 {}
+B 5 107.5 12.5 112.5 17.5 {name=VDD dir=inout pinnumber=10}
+T {VDD} 83 8.0 0 1 0.20 0.20 {}
+L 4 110 45.0 90 45.0 {}
+B 5 107.5 42.5 112.5 47.5 {name=VSS dir=inout pinnumber=11}
+T {VSS} 83 38.0 0 1 0.20 0.20 {}
+T {column_readout} 0 -131.0 0 0 0.24 0.24 {hcenter=true}
+T {@name} 0 115.0 0 0 0.24 0.24 {hcenter=true}

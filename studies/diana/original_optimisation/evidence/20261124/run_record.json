@@ -1,0 +1,30 @@
+{
+  "date_utc": "2026-11-24",
+  "method": "Unchanged original two-stage numerical selection followed by an independent current-timing fixed-configuration replay.",
+  "environment": {
+    "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:16:10) [GCC 11.2.0]",
+    "numpy": "2.3.5",
+    "numba": "0.62.1",
+    "matplotlib": "3.10.6",
+    "platform": "Linux-7.3.5-070305-generic-x86_64-with-glibc2.44",
+    "workers": 6,
+    "blas_threads": 1,
+    "filesystem": "Isolated historical source copy, read-only host filesystem, fresh writable output directory."
+  },
+  "stage1_candidates": 7828,
+  "stage2_candidates": 1269,
+  "source_archive_sha256": "3db4e5f38df5e6a0a17d8a6417a9d5ed475fd917e39f09f07a097042e5a9ce56",
+  "engine_sha256": "adaacc670f7ada6d5adcc9b82e04ee4603036986aeea211622242444b726874e",
+  "noise_source_sha256": "83f5fda3a89aa4bb7627c539b9e6f1ad7fddbf9dc02e453e6df3667078f6a13a",
+  "restoration": "Historical engine, frontend and helpers restored from deterministic archive. Later physical-mapping arguments reversed in noise_twin.py to recover its exact recorded historical hash.",
+  "test_trials": 92672,
+  "calibration_trials": 4736,
+  "replay_integer_counts_identical": true,
+  "reference_counts_path": "results/inference/logical_bearing_full/trial_counts.npz",
+  "reference_counts_sha256": "ef8ce2d6431b54c125f7a2f5337a1e37e44644d604cf5929de693ae5f47988ca",
+  "notes": [
+    "This verifies numerical reproduction, not recovery of the original conversational prompt.",
+    "Accepted data and manuscript figures were not replaced.",
+    "Full raw replay counts remain in the ignored run; they exactly match the existing accepted raw archive."
+  ]
+}

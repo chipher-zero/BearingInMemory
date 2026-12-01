@@ -1,0 +1,7 @@
+__pycache__/
+results/
+netlist/*
+!netlist/tb_read.spice
+*.raw
+*.sch.bak
+*.sym.bak

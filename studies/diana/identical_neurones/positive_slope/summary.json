@@ -1,0 +1,103 @@
+{
+  "validation": {
+    "previous": {
+      "score": 0.1878717225114684,
+      "orientation": 1,
+      "worse_side_mean_5deg": 0.28952205882352944,
+      "worst_interval_5deg": 0.09288194444444445,
+      "worse_side_quintile_5deg": 0.17113095238095238,
+      "worse_side_mean_10deg": 0.1496074879227053,
+      "positive_mean_5deg": 0.28952205882352944,
+      "negative_mean_5deg": 0.2899208294428883,
+      "fraction_5deg_pairs_at_95": 0.0,
+      "positive": {
+        "slope_counts_per_degree": -0.4063359748803827,
+        "intercept_counts": 19.625841058612426,
+        "r2_of_mean": 0.855146274153295,
+        "fitted_change_over_55deg": -22.348478618421048,
+        "rms_trial_sd_counts": 2.340085476095016
+      },
+      "negative": {
+        "slope_counts_per_degree": -0.4010616028708133,
+        "intercept_counts": -19.302359236158583,
+        "r2_of_mean": 0.8373923288669557,
+        "fitted_change_over_55deg": -22.058388157894733,
+        "rms_trial_sd_counts": 2.27240279970937
+      },
+      "max_pending": 2,
+      "max_wait_us": 6.07,
+      "mean_busy": 0.021779268686725205,
+      "source_events": 6910367,
+      "all_serviced": true,
+      "mean_input_hz": 1500.0,
+      "mean_output_hz": 620.6453383264462,
+      "negative_slope": -0.4010616028708134,
+      "negative_slope_se": 0.008946660634751677,
+      "negative_slope_minus_2se": -0.41895492414031676,
+      "positive_slope": -0.40633597488038276,
+      "positive_slope_se": 0.009147053527990948,
+      "positive_slope_minus_2se": -0.42463008193636465,
+      "both_fitted_slopes_positive": false,
+      "feasible": false,
+      "constraint_margin": -0.42463008193636465
+    },
+    "constrained": {
+      "score": 0.5170504252425607,
+      "orientation": 1,
+      "worse_side_mean_5deg": 0.5385445845004668,
+      "worst_interval_5deg": 0.47061011904761907,
+      "worse_side_quintile_5deg": 0.503968253968254,
+      "worse_side_mean_10deg": 0.5768148291925466,
+      "positive_mean_5deg": 0.544548027544351,
+      "negative_mean_5deg": 0.5385445845004668,
+      "fraction_5deg_pairs_at_95": 0.0,
+      "positive": {
+        "slope_counts_per_degree": 0.05469871411483254,
+        "intercept_counts": 0.19187884483937123,
+        "r2_of_mean": 0.9811646786462526,
+        "fitted_change_over_55deg": 3.00842927631579,
+        "rms_trial_sd_counts": 1.7143257580475233
+      },
+      "negative": {
+        "slope_counts_per_degree": 0.04228896103896105,
+        "intercept_counts": -0.32873376623376643,
+        "r2_of_mean": 0.9523186016698972,
+        "fitted_change_over_55deg": 2.3258928571428577,
+        "rms_trial_sd_counts": 1.5805841241355638
+      },
+      "max_pending": 2,
+      "max_wait_us": 6.07,
+      "mean_busy": 0.0197292212267562,
+      "source_events": 6253130,
+      "all_serviced": true,
+      "mean_input_hz": 1412.9684271694214,
+      "mean_output_hz": 592.6746513429752,
+      "negative_slope": 0.04228896103896104,
+      "negative_slope_se": 0.004408457230021657,
+      "negative_slope_minus_2se": 0.033472046578917725,
+      "positive_slope": 0.05469871411483254,
+      "positive_slope_se": 0.005432609364006332,
+      "positive_slope_minus_2se": 0.04383349538681988,
+      "both_fitted_slopes_positive": true,
+      "feasible": true,
+      "constraint_margin": 0.033472046578917725
+    }
+  },
+  "parameters": {
+    "threshold": 48,
+    "synaptic_gain": 16,
+    "leak_period_ns": 25000,
+    "leak_prob": 32768,
+    "leak_step": 1
+  },
+  "training_constraint_met": true,
+  "validation_constraint_met": true,
+  "validation_both_fitted_slopes_positive": true,
+  "coarse_feasible_count": 215,
+  "refined_feasible_count": 38,
+  "elapsed_s": 226.2163554880026,
+  "validation_trials": 64,
+  "seed_overlap_with_selection": [],
+  "model_sha256": "ed09f010fdef449c9f610ee6bd2a5e0b9dd8b3e68b33fe67bc811fcdd4793789",
+  "optimiser_sha256": "05c0e1a32a004fb884836b393faa494bb9124526459ddc41623174e56ded52a6"
+}

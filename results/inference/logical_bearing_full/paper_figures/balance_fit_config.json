@@ -1,0 +1,34 @@
+{
+  "style": {
+    "font_family": "STIXGeneral",
+    "font_size": 8.5,
+    "title_size": 9,
+    "annotation_size": 6.8,
+    "figure_size_inches": [7.25, 4.10],
+    "box_aspect": 1,
+    "png_dpi": 600,
+    "data_colour": "#176b93",
+    "fit_colour": "#202020",
+    "sd_alpha": 0.18,
+    "show_annotations": true
+  },
+  "labels": {
+    "x": "Source angle (deg)",
+    "y": "R − L spikes / 200 ms",
+    "linear_template": "y = {slope:.2f}θ {intercept_signed}\nR² = {r2:.4f}",
+    "linear_xy": [0.04, 0.95],
+    "tanh_template": "A = {amplitude:.1f}, w = {width_deg:.1f}°\nθ0 = {centre_deg:.2f}°, b = {offset:.1f}\nR² = {r2:.5f}",
+    "tanh_xy": [0.04, 0.95]
+  },
+  "tanh_fit_interval_deg": [-90, 90],
+  "cases": {
+    "low_white": {"title": "White, 220–440 Hz", "linear_fit_deg": [-40, 40]},
+    "full_white": {"title": "White, 220–880 Hz", "linear_fit_deg": [-40, 40]},
+    "high_white": {"title": "White, 440–880 Hz", "linear_fit_deg": [-40, 40]},
+    "full_pink": {"title": "Pink, 220–880 Hz", "linear_fit_deg": [-40, 40]},
+    "snr20": {"title": "SNR = 20 dB", "linear_fit_deg": [-40, 40]},
+    "snr10": {"title": "SNR = 10 dB", "linear_fit_deg": [-40, 40]},
+    "snr0": {"title": "SNR = 0 dB", "linear_fit_deg": [-40, 40]},
+    "echo": {"title": "Opposite-side echo", "linear_fit_deg": [-40, 40]}
+  }
+}

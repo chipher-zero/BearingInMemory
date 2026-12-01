@@ -1,0 +1,26 @@
+v {xschem version=3.4.8 file_version=1.2}
+G {}
+K {type=primitive
+format="@name @pinlist @value"
+template="name=E1 value=1"}
+V {}
+S {}
+E {}
+L 4 -90 -45.0 90 -45.0 {}
+L 4 90 -45.0 90 45.0 {}
+L 4 90 45.0 -90 45.0 {}
+L 4 -90 45.0 -90 -45.0 {}
+L 4 -110 -15.0 -90 -15.0 {}
+B 5 -112.5 -17.5 -107.5 -12.5 {name=P dir=inout pinnumber=1}
+T {P} -83 -22.0 0 0 0.20 0.20 {}
+L 4 -110 15.0 -90 15.0 {}
+B 5 -112.5 12.5 -107.5 17.5 {name=N dir=inout pinnumber=2}
+T {N} -83 8.0 0 0 0.20 0.20 {}
+L 4 110 -15.0 90 -15.0 {}
+B 5 107.5 -17.5 112.5 -12.5 {name=CP dir=inout pinnumber=3}
+T {CP} 83 -22.0 0 1 0.20 0.20 {}
+L 4 110 15.0 90 15.0 {}
+B 5 107.5 12.5 112.5 17.5 {name=CN dir=inout pinnumber=4}
+T {CN} 83 8.0 0 1 0.20 0.20 {}
+T {ebuffer} 0 -71.0 0 0 0.24 0.24 {hcenter=true}
+T {@name} 0 55.0 0 0 0.24 0.24 {hcenter=true}

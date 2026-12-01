@@ -1,0 +1,9 @@
+{
+  "accepted": false,
+  "reason": "No monotonic, dominance-preserving response across full +/-90 degrees and A3-A5 under one shared raw-balance calibration.",
+  "accepted_prior_parameters_unchanged": true,
+  "weights_unchanged": true,
+  "five_degree_feasible": false,
+  "test_mae_deg": 30.443593618449693,
+  "held_frequency_mae_deg": 29.817347724111848
+}

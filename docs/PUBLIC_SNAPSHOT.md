@@ -1,0 +1,55 @@
+# Public source snapshot
+
+Prepared 19 November 2026 from the EDF working tree at parent commit `814e14765b31193ecb2047d9631284da6a3b3784`.
+Files were copied from the current working tree rather than reconstructed from
+Git history. Source code, SLX models and retained measured result assets are
+unchanged. Public entry documentation, navigation, ignore rules and the repository
+audit were adapted; the evidence index was moved from the paper workspace.
+
+Included: hardware, Simscape models, verification, accepted results, engineering
+report, DIANA study source/protocols/data, application notes and operation contract.
+The studies remain together because the current logical model imports their
+reference engines and selected configurations.
+
+Excluded: Git metadata/history, private manuscript submodule and other Overleaf
+checkouts, paper drafts and planning files, bibliography/reference PDFs, personal
+notes, assistant/editor settings, local build/temp files, oscillator archive and
+internal migration/repair notes. No remote repository was created or published.
+The root visual drafts are also outside this source/evidence snapshot.
+
+`public_snapshot_manifest.json` records SHA-256 hashes of every exported file
+except itself. `results/integrity.json` retains the original expected hashes
+for the included immutable evidence. Original result manifests/logs retain old
+runtime paths; these are historical provenance, not required checkout locations.
+
+The existing `hardware/analog/sky130_8x16/LICENSE` is retained. No new license
+has been applied to the rest of the work.
+
+## Validation of the public copy
+
+Passed: all snapshot checksums, 135 original retained asset hashes, 122 local
+Markdown links, the 128-cell Simscape structure/array audits, xschem netlist
+audit, digital read-path tests and synthesis, and all three timed logical
+RTL/Python inference traces (191, 259 and 305 reads). The three reference trace
+hashes match the accepted source results. A text credential-pattern scan found
+no obvious credentials; no exported file exceeds 50 MiB.
+
+Electrical simulations and the full acoustic sweep were not rerun for this
+copy. Their accepted evidence is retained unchanged. Test-generated output is
+excluded from the exported snapshot.
+
+## Update — 24 November 2026
+
+Added the self-contained original DIANA optimisation reproduction package from the working EDF tree. Its preserved engine and helper bytes match the historical selection hashes. The completed repeat recovers both original selections, protocols and response tables exactly. A separate full logical replay with current timing reproduces all 92,672 test and 4,736 calibration trials. Code, original warm-start inputs, reference outputs, execution logs and compact provenance are included; private manuscripts, agent transcripts and build caches remain excluded. Public navigation and this checksum index were updated. Existing accepted models and measurements remain unchanged. This folder remains a local source snapshot; no remote repository has been created or published.
+
+## Update — 1 December 2026
+
+Transferred the complete 30 November Gaussian-band frequency sweep underlying Figure 10: original checkpoints and per-frequency metadata, packed raw counts/traffic, protocols, summaries, interpretation, completion records, exact execution-source snapshots, runnable scripts and the standalone figure bundle. Shared dependency hashes match the execution protocol. Scientific data and source snapshots are unchanged; README links and the figure provenance manifest reference were adapted to the public layout. The unchanged EDF manifest is retained as `results/inference/logical_frequency_gaussian/source/edf_manifest.json`. No manuscript, private reference PDFs or unrelated build files were exported. This remains a local public-release snapshot with no configured Git remote.
+
+Validation of this update: all 67 packed count and traffic arrays equal their
+original checkpoints; statistics regenerated from all original checkpoints
+match the original JSON and CSV byte-for-byte; the regenerated Figure 10 PNG
+matches its saved export byte-for-byte. A fresh 220 Hz run with one trial,
+four conditions and 19 angles (76 evaluations) reproduces the retained counts
+and traffic exactly. The complete acoustic simulation was not rerun. Snapshot
+checksums and repository links pass.

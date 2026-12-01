@@ -1,0 +1,98 @@
+{
+  "mirrored_linear_8x": {
+    "protocol_identical": true,
+    "raw_response_summary_identical": true,
+    "summary_identical_except_elapsed": true,
+    "summary_sha256": "dfc27ca63b91a0b06dc7db439a8092734ec3e1eb2947d9b5cf688e8fe424182b",
+    "response_csv_sha256": "6aef62f0ec3b15e8dbd753b6f045f9b9e7e61afe2e648be825602e52d2417bfd",
+    "selection_identical": true
+  },
+  "stochastic_noise": {
+    "protocol_identical": true,
+    "raw_response_summary_identical": true,
+    "summary_identical_except_elapsed": true,
+    "summary_sha256": "6d1c9341ba505402b5cd92ca3ce99ee9205bb52b8bc67958ce397387f3835f76",
+    "response_csv_sha256": "ad5163d6aa5747e5dca9f7304af5033fa77d0efea030b47a9acde1d5d405597f",
+    "selection_identical": true
+  },
+  "paper_configuration": {
+    "physical_binary_matrix_identical": true,
+    "active_connections": 38,
+    "recovered_parameters": {
+      "auditory_threshold": 3,
+      "hidden_threshold": 7,
+      "output_threshold": 2,
+      "synaptic_gain": 2,
+      "leak_period_ns": 312000,
+      "leak_prob": 57344,
+      "leak_step": 1
+    },
+    "parameters_identical_to_historical_selected_setup": true,
+    "later_arithmetic": "Six-bit membranes; eight-bit leakage threshold 224 corresponds to historical 57344/65536. Later timing validation is a separate stage."
+  },
+  "activity_comparison": {
+    "cases": [
+      "low_white",
+      "full_white",
+      "high_white",
+      "full_pink",
+      "snr20",
+      "snr10",
+      "snr0",
+      "echo"
+    ],
+    "definition": "Largest mean OL or OR count over all 181 angles, averaged over 64 waveforms; 50\u2013250 ms window.",
+    "paper_peak_mean_counts": [
+      899.640625,
+      731.625,
+      783.265625,
+      763.46875,
+      892.65625,
+      854.46875,
+      668.578125,
+      742.609375
+    ],
+    "new_sol_peak_mean_counts": [
+      320.109375,
+      125.4375,
+      80.9375,
+      169.09375,
+      307.953125,
+      264.203125,
+      124.609375,
+      221.046875
+    ],
+    "paper_to_new_ratio": [
+      2.810416361595158,
+      5.8325859491778775,
+      9.677413127413127,
+      4.515061910922196,
+      2.8986757318991323,
+      3.2341356673960613,
+      5.3653918495297805,
+      3.359510850356966
+    ]
+  },
+  "current_paper_replay": {
+    "test": {
+      "shape": [
+        8,
+        64,
+        181,
+        10
+      ],
+      "all_integer_counts_identical": true,
+      "different_integer_counts": 0
+    },
+    "calibration": {
+      "shape": [
+        4,
+        32,
+        37,
+        10
+      ],
+      "all_integer_counts_identical": true,
+      "different_integer_counts": 0
+    }
+  }
+}
