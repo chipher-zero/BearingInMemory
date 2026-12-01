@@ -174,5 +174,17 @@ Two historical model-construction scripts retain external reference dependencies
 as documented in the [model guide](models/simscape/README.md).
 
 Private manuscripts, reference libraries, personal notes and unrelated historical
-work are excluded. Existing component licence notices are retained; a
-repository-wide licence has not yet been selected.
+work are excluded.
+
+## Licence
+
+Unless otherwise specified, original project material is available under the
+[MIT License](LICENSE), permitting commercial use, modification, redistribution
+and inclusion in proprietary products. Retain the copyright and permission
+notice when distributing copies or substantial portions of the MIT-licensed
+material. Derivative work does not have to be open source.
+
+Existing component-specific licences and notices continue to apply. In
+particular, the [analogue implementation](hardware/analog/sky130_8x16/LICENSE)
+retains its Apache-2.0 licence. The root MIT licence does not replace third-party
+terms or grant rights to separately distributed tools or PDKs.

@@ -3,7 +3,8 @@
   "copied_files_unchanged": 313,
   "files": {
     ".gitignore": "9aa75d13a2c8af8d2d05793bb246011702013d5d24b8fde86c628955383671f5",
-    "README.md": "3d0cc8a54a61ba1394baf526f14bda998af7e375f465153e9ae3f687be8c77f7",
+    "LICENSE": "eb9a1e5cb396e6092868c8579755f22b11a1b121e21a26e5750d4fb2a1b4ebb5",
+    "README.md": "fd804ee79cccd9e075590941771a4c37a20dd47f6a3624566624b4be2708ac14",
     "applications/acoustic_localisation/README.md": "b2814a5676e4dcc67b6667ecf66265c0ebabdbde627947bae8f9086d4985480c",
     "docs/CLAIMS_AND_EVIDENCE.md": "57d79672ac7c05c942fb84ea7055a17fc95c17b38e9c283e4b73eede9e206fd1",
     "docs/CROSSBAR_OPERATION_CONTRACT.md": "9426752028901ae2aaf5dbc57cd163e037fc2ec4cf3209950d572acc0e2e2041",
@@ -751,6 +752,14 @@
       "date": "2026-12-01",
       "description": "Reworked the public README with project overview, acoustic figures, evidence boundaries and verified quick-start commands.",
       "changed_files": [
+        "README.md"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "description": "Added MIT as the default project licence; existing component-specific licences preserved.",
+      "changed_files": [
+        "LICENSE",
         "README.md"
       ]
     }
