@@ -37,7 +37,7 @@ if ((edf_gui)); then
   if (($#==0)); then set -- xschem -r --pipe --rcfile xschemrc SKY130_8x16.sch; fi
 fi
 if (($#==0)); then
-  echo 'Usage: ./run_eda.sh --gui [xschem --rcfile xschemrc opamp5v.sch]' >&2
+  echo 'Usage: ./run_eda.sh --gui [xschem --rcfile xschemrc opamp1v8.sch]' >&2
   echo '       ./run_eda.sh python3 run_checks.py' >&2
   exit 1
 fi

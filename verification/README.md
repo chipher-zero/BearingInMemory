@@ -65,3 +65,7 @@ See the [protocol and reproduction commands](../results/inference/logical_freque
 ## Native low-voltage readout comparison
 
 The [portable runners and saved-data checker](spice/readout_low_voltage/README.md) reproduce the read-only 1.8 V comparison. Retained compressed traces support exact rail-energy integration and all voltage/readiness checks without SPICE. The [operational ASIC/analogue pilot](../results/spice/sky130_8x16/inference_energy_20261201/README.md) has a separate workload and power boundary.
+
+## Adopted 1.8 V readout
+
+See the [current baseline runner](spice/readout_baseline/README.md) and [accepted evidence](../results/spice/sky130_8x16/readout_baseline_20261201/README.md). Historical comparison inputs are frozen separately.

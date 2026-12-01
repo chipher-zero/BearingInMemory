@@ -1,0 +1,12 @@
+.subckt opamp1v8 INP INN OUT VDD VSS
+XM1 N1 INN TAIL VDD sky130_fd_pr__pfet_01v8 w=20 l=1 m=1 ad=6 as=6 pd=40.6 ps=40.6 nrd=0 nrs=0
+XM2 N2 INP TAIL VDD sky130_fd_pr__pfet_01v8 w=20 l=1 m=1 ad=6 as=6 pd=40.6 ps=40.6 nrd=0 nrs=0
+XM3 N1 N1 VSS VSS sky130_fd_pr__nfet_01v8 w=10 l=1 m=1 ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0
+XM4 N2 N1 VSS VSS sky130_fd_pr__nfet_01v8 w=10 l=1 m=1 ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0
+XM5 TAIL BIAS VDD VDD sky130_fd_pr__pfet_01v8 w=14 l=1 m=1 ad=4.2 as=4.2 pd=28.6 ps=28.6 nrd=0 nrs=0
+XM6 OUT N2 VSS VSS sky130_fd_pr__nfet_01v8 w=10 l=1 m=10 ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0
+XM7 OUT BIAS VDD VDD sky130_fd_pr__pfet_01v8 w=7 l=1 m=10 ad=2.1 as=2.1 pd=14.6 ps=14.6 nrd=0 nrs=0
+XM8 BIAS BIAS VDD VDD sky130_fd_pr__pfet_01v8 w=7 l=1 m=1 ad=2.1 as=2.1 pd=14.6 ps=14.6 nrd=0 nrs=0
+RBIAS BIAS VSS 220k
+CC N2 OUT 50f
+.ends opamp1v8

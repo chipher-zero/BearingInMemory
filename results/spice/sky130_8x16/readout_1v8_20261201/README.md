@@ -1,3 +1,6 @@
+> Historical characterization retained unchanged. The adopted circuit and current
+> operational energy are documented in [readout_baseline_20261201](../readout_baseline_20261201/README.md).
+
 # Validated read-only 1.8 V comparison — 1 December 2026
 
 Changing only the device family and supply does not make this amplifier faster.

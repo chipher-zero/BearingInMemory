@@ -30,8 +30,9 @@ fixed-weight acoustic simulation is not a full acoustic electrical co-simulation
    stimulus/seed/timing/model boundaries.
 3. Choose the result panels and necessary additional experiments for the claim.
    Any nonlinear decoder needs a separate calibration/test protocol.
-4. Define the energy boundary and workload. Existing operation energies do not
-   establish total inference/ASIC/product power under the new read schedule.
+4. Retain the measured 1.8 V readout baseline and explicit energy boundary.
+   The 200 us native-feedback pilot supplies an operational pre-route estimate;
+   complete acoustic-workload and wake-up energy remain separate measurements.
 5. Conduct a primary-source literature review before novelty positioning,
    then choose a venue and convert the scaffold to its manuscript format.
 

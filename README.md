@@ -64,49 +64,51 @@ energy, layout/signoff and a fabricated system remain outside the demonstrated
 scope. Saved operation energies retain their original measurement windows and
 must not be treated as total acoustic-inference energy.
 
-## Operational energy and low-voltage readout
+## Current readout and operational energy
 
-The [operational energy pilot](results/spice/sky130_8x16/inference_energy_20261201/README.md)
-combines native 3.3 V analogue work with a pre-route SKY130B HD 1.8 V ASIC
-estimate: **116.96 nJ per complete 6.02 us slot**, including **10.08 nJ above
-matching biased idle**. The digital window contribution is allocated from
-workload-average Liberty/VCD power. This is a synthetic 200 us pilot, not
-energy per acoustic localisation.
+The production baseline uses **1.8 V SKY130 01v8 comparators with 50 fF compensation**,
+with the original long-channel dimensions and 220 kohm bias resistor. VREAD is
+an explicit 1.8 V rail; array selectors and routing retain 3.3 V VDD. The bias
+stays at 0.5 V between reads, all comparators remain powered, and decisions stay live.
 
-The separate [retuned 1.8 V read-only comparison](results/spice/sky130_8x16/readout_1v8_20261201/README.md)
-keeps transistor dimensions and row timing, replaces the amplifier device
-family/supply and reduces compensation from 500 to 50 fF:
+The [current native-feedback pilot](results/spice/sky130_8x16/readout_baseline_20261201/README.md)
+completes 16 reads / 256 decisions over 200 us, with all 305 recorded samples
+matching the production VHDL reference. Energy includes both analogue rails,
+all 34 ideal driver output ports and a pre-route SKY130B HD 1.8 V ASIC estimate:
 
-| Eight-row scan, common 48 us window | Original 3.3 V | Retuned 1.8 V |
-| --- | ---: | ---: |
-| Sixteen-amplifier rail energy | 272.61 nJ | 46.98 nJ |
-| Total analogue-rail energy | 405.46 nJ | 179.83 nJ |
-| Worst all-column readiness | 668.56 ns | 647.89 ns |
-| Correct decisions | 128/128 | 128/128 |
+| Window | Analogue | ASIC allocation | Combined |
+| --- | ---: | ---: | ---: |
+| Mean 4 us active row | 11.42 nJ | 43.22 nJ | 54.64 nJ |
+| Mean 6.02 us complete slot | 23.26 nJ | 65.04 nJ | 88.30 nJ |
+| Mean complete-slot increment above matching idle | — | — | 16.13 nJ |
+| Whole 200 us pilot | 0.517 uJ | 2.161 uJ | 2.678 uJ |
 
-Amplifier energy falls by **82.77%**, while all-column readiness improves by
-**3.09%** with the existing 1 us driver filters. These rail-only scan energies
-exclude ideal-driver output work and digital logic. Full-array evidence is
-nominal TT; isolated TT/SS/FF tests and timestep refinement are also retained.
-The reference production schematic remains 3.3 V. The read-only variant still
-requires mismatch/noise, programming-isolation and full low-voltage feedback
-validation before physical adoption.
+Digital window energy is allocated from mean Liberty/VCD power. This synthetic
+pilot does not establish energy per acoustic localisation. Physical driver/DAC
+losses, a synthesized clock tree, regulators, pads, physical interfaces and routed
+extraction are excluded. Setup/hold slack is +1.059/+0.124 ns at 100 MHz under
+the documented ideal-clock and I/O assumptions; this is not physical signoff.
 
-Compressed waveform columns, source snapshots, hashes and
-[portable runners](verification/spice/readout_low_voltage/README.md) are included.
-Recheck decisions, voltage apertures, readiness and exact-boundary energies
-without EDA tools:
+The nominal eight-row, 48 us scan consumes **46.98 nJ** in the amplifier bank and
+**179.83 nJ** across the analogue rails, with 128/128 decisions and latest readiness
+of **647.89 ns**. Those scan figures are rail-only, excluding ideal-driver work
+and digital logic. Fresh five-fixture read checks cover 1,280 decisions for the
+adopted circuit. Earlier circuit-selection measurements are retained as history.
+
+Recheck saved voltages, energy windows and provenance without EDA tools:
 
 ```sh
-python3 verification/spice/readout_low_voltage/check_saved.py
+python3 verification/spice/readout_baseline/check_saved.py
 ```
 
-Non-volatile connectivity also permits retention of the programmed pattern
-without a retention supply. It can enable event-triggered power gating
-between independent sensing episodes and potentially extend mission lifetime,
-subject to wake-detector cost, wake energy and volatile-state management.
-Power-gated wake-up is an architectural opportunity, not a measured result
-of the continuously biased implementation.
+[Reproduction commands](verification/spice/readout_baseline/README.md) include
+native feedback, corner fixtures and the full-pin ASIC activity replay.
+
+Non-volatile connectivity retains the programmed pattern without a retention
+supply. It can enable event-triggered power gating between independent sensing
+episodes and extend mission lifetime when standby savings exceed wake and
+reinitialisation costs. Event detection and volatile-state reset/retention are
+required; power-gated operation and its wake energy are not measured here.
 
 ## Quick start
 
@@ -186,9 +188,8 @@ replot Figure 10 or run the logical simulation.
 - **Read service:** a shared 0.5 V bias remains applied between reads. Each row
   is active for 4 µs, with one neuronal update at 3 µs, followed by a 2 µs
   all-rows-off break. Handshake overhead gives a minimum 6.02 µs dispatch interval.
-- **Electrical implementation:** SKY130 5 V MOS families operated with 3.3 V
-  supply/control, NMOS 1T1R selectors and continuously powered comparator
-  amplifiers. Comparator decisions remain live; no hardware output latch is used.
+- **Electrical implementation:** SKY130 5 V-family NMOS selectors/routing at 3.3 V,
+  and continuously powered 1.8 V 01v8 comparator amplifiers with 50 fF compensation. Comparator decisions remain live; no hardware output latch is used.
 - **RTL boundary:** the crossbar remains external to the production RTL.
   The Simscape plant uses electrical switches and behavioural delayed readout;
   native SPICE evaluates transistor-level peripheral behaviour separately.

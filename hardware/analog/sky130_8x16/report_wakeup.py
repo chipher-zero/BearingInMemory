@@ -33,7 +33,7 @@ def settled(t,y,start,target,tolerance):
 def main():
     suites={key:json.loads((OUT/(key+'_results.json')).read_text()) for key in ['nominal','corners','sensitivity','array']}
     assert all(s['passed'] for s in suites.values())
-    digest=hashlib.sha256((HERE/'opamp5v.spice').read_bytes()).hexdigest()
+    digest=hashlib.sha256((HERE.parents[2]/'verification/spice/readout_low_voltage/historical_3v3/opamp5v.spice').read_bytes()).hexdigest()
     assert all(s['source_opamp_sha256']==digest for s in suites.values())
     fixtures={r['name']:r for s in suites.values() for r in s['observations']}
     for name in fixtures:
@@ -101,7 +101,7 @@ def main():
         ax.set_ylim(-.1,3.5)
     axs[-1].set_xlim(-.15,1.2);axs[-1].set_xlabel('Time from start of supply reconnection (µs); shaded edge = 100 ns')
     fig.savefig(OUT/'wakeup_waveforms.svg');fig.savefig(OUT/'wakeup_waveforms.png',dpi=150);plt.close(fig)
-    paths=[HERE/'verify_wakeup.py',Path(__file__),HERE/'opamp5v.spice',HERE/'pdk_models.spice',
+    paths=[HERE/'verify_wakeup.py',Path(__file__),HERE.parents[2]/'verification/spice/readout_low_voltage/historical_3v3/opamp5v.spice',HERE/'pdk_models.spice',
         OUT/'wakeup_summary.json',OUT/'wakeup_measurements.csv',OUT/'wakeup_waveforms.svg',OUT/'wakeup_waveforms.png']
     for name in fixtures:paths.extend(OUT/(name+suffix) for suffix in ['.spice','.log','.csv','.json'])
     paths.extend(OUT/(k+'_results.json') for k in suites)

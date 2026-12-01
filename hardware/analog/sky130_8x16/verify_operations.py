@@ -102,7 +102,7 @@ def pwl(points):
 def pulse(start,width,value):
     return pwl([(0,0),(start,0),(start+100e-9,value),(start+width+100e-9,value),(start+width+200e-9,0)])
 def stimulus(commands, row=0, columns=None):
-    s='VDD VDD 0 3.3\nVWL WL 0 '+commands+'\n'
+    s='VDD VDD 0 3.3\nVREAD VREAD 0 1.8\nVWL WL 0 '+commands+'\n'
     if 'FORWARD' in AUDIT['units']['SKY130_8x16']['ports']:s+='VFORWARD FORWARD 0 1\n'
     for r in range(8):s+=f'VSL{r} SL{r} 0 {int(r==row)}\n'
     for c in range(16):s+=f'VEN{c} EN{c} 0 {int(columns is None or c in columns)}\n'
@@ -112,7 +112,7 @@ def stimulus(commands, row=0, columns=None):
 
 def array_vectors(all_states=True):
     park='TEBUS' if 'FORWARD' in AUDIT['units']['SKY130_8x16']['ports'] else 'PARK'
-    v=['v(WL)','v(XDUT.BIAS)',f'v(XDUT.{park})','v(XDUT.REF)','i(VWL)','i(VDD)']
+    v=['v(WL)','v(XDUT.BIAS)',f'v(XDUT.{park})','v(XDUT.REF)','i(VWL)','i(VDD)','i(VREAD)']
     v += [f'v(XDUT.WORD{r})' for r in range(8)]+[f'v(XDUT.GATE{r})' for r in range(8)]
     v += [f'v(XDUT.BL{c})' for c in range(16)]
     v += [f'v(SENSE{c})' for c in range(16)]+[f'v(READ{c})' for c in range(16)]
@@ -159,6 +159,7 @@ def intended_single_cell():
     # Disposable reference harness for the missing two-mux polarity function.
     # Physical mux/selector/op-amp devices match the array; it is NOT the array.
     body=library()+'''VDD VDD 0 3.3
+VREAD VREAD 0 1.8
 VSELECT GATE 0 3.3
 XTOP DRIVE ZERO TE POL VDD 0 mux2
 XBOTTOM LOAD DRIVE BL POL VDD 0 mux2
@@ -167,7 +168,7 @@ RLOAD LOAD 0 10k
 XCELL TE GATE BL 0 cell_1t1r Linit=3.3 Tinit=300 Tamb=300
 RREF DRIVE REF 1Meg
 RREFLOAD REF 0 10k
-XAMP BL REF SENSE VDD 0 opamp5v
+XAMP BL REF SENSE VREAD 0 opamp1v8
 '''
     body+='VDRIVE DRIVE 0 '+pwl([(0,0),(20e-6,0),(20.1e-6,.5),(70.1e-6,.5),(70.2e-6,0),
       (90e-6,0),(90.1e-6,2),(190.1e-6,2),(190.2e-6,0),
@@ -190,7 +191,7 @@ XAMP BL REF SENSE VDD 0 opamp5v
 
 def read_scan():
     states=np.array([[4.9 if (r+c)%2==0 else 3.3 for c in range(16)] for r in range(8)])
-    s=library(states)+'VDD VDD 0 3.3\n'
+    s=library(states)+'VDD VDD 0 3.3\nVREAD VREAD 0 1.8\n'
     if 'FORWARD' in AUDIT['units']['SKY130_8x16']['ports']:s+='VFORWARD FORWARD 0 1\n'
     points=[(0,0)]
     for r in range(8):
@@ -222,7 +223,7 @@ def read_scan():
 def mux_selectors():
     observations=[]
     for reverse in [False,True]:
-        body=library()+'VDD VDD 0 3.3\n'
+        body=library()+'VDD VDD 0 3.3\nVREAD VREAD 0 1.8\n'
         for k,amplitude in enumerate([.5,2,2.5]):
             body+=f'VD{k} DRIVE{k} 0 {pulse(20e-6,100e-6,amplitude)}\n'
             body+=f'VP{k} POL{k} 0 {0 if reverse else 3.3}\n'
@@ -303,7 +304,7 @@ def programmed_matrix():
         read(r,np.zeros(16,dtype=int),'erase_all')
     for k in traces:traces[k].append((clock,values[k]))
     (OUT/'matrix_protocol.json').write_text(json.dumps(dict(target=target.tolist(),pulses=pulses,reads=observations,stop_s=clock),indent=2)+'\n')
-    s=library(np.full((8,16),3.3))+'VDD VDD 0 3.3\n'
+    s=library(np.full((8,16),3.3))+'VDD VDD 0 3.3\nVREAD VREAD 0 1.8\n'
     s+=''.join(f'V{k} {k} 0 '+pwl(traces[k])+'\n' for k in keys)
     s+='XDUT '+' '.join('0' if p=='VSS' else p for p in AUDIT['units']['SKY130_8x16']['ports'])+' SKY130_8x16\n'
     x=execute('programmed_matrix',s,array_vectors(),clock,1e-6)
@@ -350,13 +351,13 @@ def programmed_matrix():
 def comparator_corners():
     observations=[]
     base=(HERE/'pdk_models.spice').read_text()
-    opamp=next(s for s in BLOCKS if re.match(r'\.subckt opamp5v\b',s,re.I))
+    opamp=next(s for s in BLOCKS if re.match(r'\.subckt opamp1v8\b',s,re.I))
     for corner in ['tt','ff','ss','fs','sf']:
         for temperature in [-40,26.85,85,125]:
-            for supply in [3.,3.3]:
+            for supply in [1.62,1.8,1.98]:
                 name=f'comparator_{corner}_{temperature:g}_{supply:g}'.replace('-','minus').replace('.','p')
                 pdk=base.replace('__tt.corner','__'+corner+'.corner').replace('.temp 26.85',f'.temp {temperature}')
-                body=pdk+'\n'+opamp+f'\nVDD VDD 0 {supply}\nVR REF 0 .02\nVI IN 0 0\nXAMP IN REF OUT VDD 0 opamp5v\n'
+                body=pdk+'\n'+opamp+f'\nVDD VDD 0 {supply}\nVR REF 0 .02\nVI IN 0 0\nXAMP IN REF OUT VDD 0 opamp1v8\n'
                 x=execute(name,body,['v(IN)','v(OUT)','i(VDD)'],0,analysis='dc VI 0 .05 .00002')
                 crossings=np.flatnonzero(np.diff(x['v(OUT)']>supply/2))
                 threshold=None
@@ -372,18 +373,18 @@ def comparator_corners():
 
 def comparator_mismatch():
     base=(HERE/'pdk_models.spice').read_text().replace('mc_mm_switch=0','mc_mm_switch=1')
-    opamp=next(s for s in BLOCKS if re.match(r'\.subckt opamp5v\b',s,re.I))
+    opamp=next(s for s in BLOCKS if re.match(r'\.subckt opamp1v8\b',s,re.I))
     obs=[]
     for seed in range(101,133):
-        body=base+'\n'+opamp+'\nVDD VDD 0 3.3\nVR REF 0 .02\nVI IN 0 0\nXAMP IN REF OUT VDD 0 opamp5v\n'
+        body=base+'\n'+opamp+'\nVDD VDD 0 1.8\nVR REF 0 .02\nVI IN 0 0\nXAMP IN REF OUT VDD 0 opamp1v8\n'
         x=execute(f'comparator_mm_{seed}',body,['v(IN)','v(OUT)','i(VDD)'],0,
                   analysis=f'setseed {seed}\nreset\ndc VI 0 .15 .0001')
-        crossing=np.flatnonzero(np.diff(x['v(OUT)']>1.65));threshold=None
+        crossing=np.flatnonzero(np.diff(x['v(OUT)']>.9));threshold=None
         if len(crossing)==1:
-            i=crossing[0];threshold=float(np.interp(1.65,x['v(OUT)'][i:i+2],x['v(IN)'][i:i+2]))
+            i=crossing[0];threshold=float(np.interp(.9,x['v(OUT)'][i:i+2],x['v(IN)'][i:i+2]))
         low=sample(x,.003,'v(OUT)');high=sample(x,.05,'v(OUT)')
         obs.append(dict(seed=seed,threshold_V=threshold,output_at_3mV_V=low,output_at_50mV_V=high,
-                        passed=bool(low<.33 and high>2.97)))
+                        passed=bool(low<.18 and high>1.62)))
     checkpoint('comparator_mismatch',dict(passed=all(o['passed'] for o in obs),observations=obs,
       note='32-seed preliminary TT mismatch screen, actual PDK local mismatch enabled; fixed 20 mV reference, HRS input 3 mV and test LRS input 50 mV. Not yield qualification.'))
 

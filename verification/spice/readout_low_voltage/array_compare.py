@@ -5,7 +5,7 @@ import json
 import re
 import sys
 import numpy as np
-from compare import OUT,ROOT,HW,pdk,amplifier,VARIANTS
+from compare import OUT,ROOT,HW,HIST,pdk,amplifier,VARIANTS
 sys.path.insert(0,str(HW))
 import verify_operations as ops
 from verify_rtl_read import edge_wave
@@ -63,7 +63,7 @@ def main():
         amp_mean_power_mW=float(np.trapezoid(-vdd*x['i(VAMP)'][selected],t[selected])/(t[selected][-1]-t[selected][0])*1e3),
         supply_rail_mean_power_mW=float(np.trapezoid(-3.3*x['i(VDD)'][selected]-vdd*x['i(VAMP)'][selected],t[selected])/(t[selected][-1]-t[selected][0])*1e3),
         scope='Exploratory native array open-loop replay; existing 1 us driver filters and 0.5 V held bias; raw output decisions at supply-relative 10/90% limits; no changed RTL, no 1.8 V closed-loop validation or extracted layout; power is rails only, not complete system energy.')
-    sources=[Path(__file__),Path(__file__).with_name('compare.py'),HW/'netlist/tb_read.spice',HW/'behavioural_models.spice']
+    sources=[Path(__file__),Path(__file__).with_name('compare.py'),HIST/'tb_read.spice',ops.MODEL]
     result['source_hashes']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
     (dest/f'results_step{step:g}.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2),flush=True)

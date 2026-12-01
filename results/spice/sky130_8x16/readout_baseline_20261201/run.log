@@ -1,0 +1,83 @@
+Live pilot finished active
+Completed full-pin activity replay: /foss/designs/build/energy_1v8_baseline_20261201/power_hd_active_placed
+Live pilot finished idle
+Completed full-pin activity replay: /foss/designs/build/energy_1v8_baseline_20261201/power_hd_idle_placed
+{
+  "scope": "Exploratory pre-route simulation estimate; native transistor-array electrical work plus SKY130B HD 1.8 V ASIC Liberty/VCD power. Not a complete-chip power measurement.",
+  "workload": "200 us synthetic closed-loop pilot: six 10 ns auditory strobes per ear, 12.5 us spacing, left starts 10 us and right 15 us; 100 ns reset; 100 MHz clock; 16 reads, six-bit membranes, 8-bit LFSRs, full 256 x 8 FIFO mapped to flops.",
+  "routing_supply_V": 3.3,
+  "readout_supply_V": 1.8,
+  "readout_compensation_fF": 50,
+  "logic_supply_V": 1.8,
+  "analogue_temperature_K": 300,
+  "logic_library_temperature_C": 25,
+  "boundaries": "Analogue energy integrates VDD and VREAD rails and all 34 ideal buffer output ports. ASIC estimate includes mapped neurones, controller, sequencer, leakage timer, register FIFO, repair buffers and estimated placed-net capacitances. No clock-tree synthesis, pads, physical level shifters, real DAC/driver losses, regulator losses or routed extraction.",
+  "row_asic_allocation": "ASIC power is measured as a VCD/Liberty workload mean and allocated by 4 us or 6.02 us window length; individual row ASIC supply current is not transistor-integrated.",
+  "baseline": "Separate matching all-rows-off run: common 0.5 V bias retained, all columns enabled, all comparator amplifiers powered, digital clock running. Startup included in whole-pilot energy.",
+  "setup_slack_ns": 1.0592,
+  "hold_slack_ns": 0.1244,
+  "clock_period_ns": 10,
+  "setup_uncertainty_ns": 0.2,
+  "timing_scope": "OpenROAD placed-cell estimate, 40% initial floorplan utilization, met2 signal RC, ideal clock; positive reported setup/hold and no slew/capacitance violations. No routed/CTS signoff claim.",
+  "asic_power": {
+    "active": {
+      "internal_W": 0.010793738067,
+      "switching_W": 1.0232373825e-05,
+      "leakage_W": 3.4401363536e-08,
+      "total_W": 0.010804004967,
+      "annotated_pins": 26486,
+      "unannotated_pins": 0
+    },
+    "idle": {
+      "internal_W": 0.010788694024,
+      "switching_W": 5.1847350733e-06,
+      "leakage_W": 3.3908904129e-08,
+      "total_W": 0.010793912224,
+      "annotated_pins": 26486,
+      "unannotated_pins": 0
+    }
+  },
+  "whole_200us": {
+    "active": {
+      "rail_nJ": 505.6621599309443,
+      "driver_nJ": 11.141511939330776,
+      "comparator_nJ": 218.39172761092604,
+      "total_nJ": 516.803671870275,
+      "asic_nJ": 2160.8009934,
+      "combined_nJ": 2677.6046652702753,
+      "combined_mean_mW": 13.388023326351377
+    },
+    "idle": {
+      "rail_nJ": 259.44906381313774,
+      "driver_nJ": 0.21545425925970574,
+      "comparator_nJ": 237.9277349974118,
+      "total_nJ": 259.66451807239747,
+      "asic_nJ": 2158.7824448,
+      "combined_nJ": 2418.4469628723978,
+      "combined_mean_mW": 12.092234814361989
+    }
+  },
+  "mean_per_read_windows": {
+    "active4us_analogue_nJ": 11.420334909223424,
+    "active4us_asic_allocated_nJ": 43.216019868,
+    "active4us_combined_nJ": 54.63635477722342,
+    "active4us_analogue_idle_reference_nJ": 4.778059014721267,
+    "active4us_combined_incremental_nJ": 6.6826468665021554,
+    "service6p02us_analogue_nJ": 23.262100090658215,
+    "service6p02us_asic_allocated_nJ": 65.04010990134,
+    "service6p02us_combined_nJ": 88.30220999199821,
+    "service6p02us_analogue_idle_reference_nJ": 7.190978817151436,
+    "service6p02us_combined_incremental_nJ": 16.131879586366793
+  },
+  "pilot_incremental_nJ": 259.15770239787753,
+  "validation": {
+    "reads": 16,
+    "decisions": 256,
+    "voltage_aperture_checks": 768,
+    "minimum_sampled_bitline_margin_V": 0.018088274418689182,
+    "max_filament_drift_nm": 6.675720003457286e-07,
+    "original_and_revised_vhdl_byte_identical_trace": true,
+    "live_and_placed_replay_samples_match_vhdl": 305,
+    "controller_read_and_acoustic_regressions_pass": true
+  }
+}

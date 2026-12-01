@@ -9,7 +9,7 @@ T {Forward: BL goes to the 10k read load. Reverse: BL goes to BIAS. Disabled: BL
 C {mux2.sym} 300 250 0 0 {name=XPOLARITY DRIVE="1"}
 C {mux2.sym} 600 380 0 0 {name=XMUX DRIVE="1"}
 C {devices/res.sym} 100 600 0 0 {name=RLOAD value="10k" m=1}
-C {opamp5v.sym} 1050 480 0 0 {name=XAMP}
+C {opamp1v8.sym} 1050 480 0 0 {name=XAMP}
 C {logic_bridge.sym} 1500 600 0 0 {name=XBIT}
 N 190 220 50 220 {lab=LOAD}
 N 50 220 50 540 {lab=LOAD}
@@ -61,15 +61,16 @@ N 710 380 755 380 {lab=VDD}
 C {devices/lab_pin.sym} 755 380 0 0 {name=l15 lab=VDD}
 N 710 410 755 410 {lab=VSS}
 C {devices/lab_pin.sym} 755 410 0 0 {name=l16 lab=VSS}
-N 1160 450 1205 450 {lab=VDD}
-C {devices/lab_pin.sym} 1205 450 0 0 {name=l17 lab=VDD}
+N 1160 450 1205 450 {lab=VREAD}
+C {devices/lab_pin.sym} 1205 450 0 0 {name=l17 lab=VREAD}
 N 1160 480 1205 480 {lab=VSS}
 C {devices/lab_pin.sym} 1205 480 0 0 {name=l18 lab=VSS}
-N 1610 570 1655 570 {lab=VDD}
-C {devices/lab_pin.sym} 1655 570 0 0 {name=l19 lab=VDD}
+N 1610 570 1655 570 {lab=VREAD}
+C {devices/lab_pin.sym} 1655 570 0 0 {name=l19 lab=VREAD}
 N 1610 600 1655 600 {lab=VSS}
 C {devices/lab_pin.sym} 1655 600 0 0 {name=l20 lab=VSS}
 C {devices/iopin.sym} 70 800 0 0 {name=port21 lab=VDD}
+C {devices/iopin.sym} 350 800 0 0 {name=port22 lab=VREAD}
 T {SENSE is the transistor op-amp output. BIT is a simulation-only logic decision. Sample only during forward READ.} 70 880 0 0 0.26 0.26 {}
 L 4 -100 -180 2100 -180 {}
 L 4 2100 -180 2100 1000 {}

@@ -25,5 +25,5 @@ T {VDD} 83 -37.0 0 1 0.20 0.20 {}
 L 4 110 0.0 90 0.0 {}
 B 5 107.5 -2.5 112.5 2.5 {name=VSS dir=inout pinnumber=5}
 T {VSS} 83 -7.0 0 1 0.20 0.20 {}
-T {opamp5v} 0 -86.0 0 0 0.24 0.24 {hcenter=true}
+T {opamp1v8} 0 -86.0 0 0 0.24 0.24 {hcenter=true}
 T {@name} 0 70.0 0 0 0.24 0.24 {hcenter=true}

@@ -1,3 +1,7 @@
+> This runner reproduces the historical device-selection experiment from the
+> frozen `historical_3v3/` source. The production baseline is now the selected
+> 1.8 V / 50 fF circuit; see [current evidence](../../../results/spice/sky130_8x16/readout_baseline_20261201/README.md).
+
 # Reproduce the low-voltage readout comparison
 
 The [retained evidence](../../../results/spice/sky130_8x16/readout_1v8_20261201/README.md)

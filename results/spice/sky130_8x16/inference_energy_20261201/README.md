@@ -1,3 +1,6 @@
+> Historical characterization retained unchanged. The adopted circuit and current
+> operational energy are documented in [readout_baseline_20261201](../readout_baseline_20261201/README.md).
+
 # Operational inference-read energy — 1 December 2026
 
 Compact evidence promoted from `build/energy_asic_20261201/` for the authorised

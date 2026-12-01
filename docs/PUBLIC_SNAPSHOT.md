@@ -57,3 +57,15 @@ checksums and repository links pass.
 ## Published energy update — 1 December 2026
 
 Published the bounded operational-read energy evidence and the retuned 1.8 V read-only comparison in chipher-zero/BearingInMemory. Added original source/deck/log snapshots, nominal array scans, isolated TT/SS/FF summaries, timestep refinement, exact-boundary rail-energy summaries, compact waveform columns, transfer hashes and portable runners. The selected columns preserve original saved numerical values; full original trace hashes identify the archived runs. The production controller includes the timing-path repair used by the ASIC estimate, with original source and regression logs preserved in the operational bundle. Production analogue schematics and previously accepted measurements remain unchanged. No private manuscript, reference library, personal note or PDK model file was exported. New tests write to ignored build/. The snapshot checksum index records every added/changed file.
+
+## Baseline adoption — 1 December 2026
+
+Adopted the 1.8 V / 50 fF readout as production source, with an explicit VREAD
+supply and corresponding Boolean-interface thresholds. The current native
+feedback pilot uses the timing-corrected placed logic directly. Fresh five-fixture
+read traces, active/idle energy, complete activity replay and independent timestep
+refinement support the updated baseline findings. Retained 3.3 V measurements
+remain historical evidence; they were not relabelled. The current read-verification
+figure is regenerated from fresh voltages. Added compressed placed design
+checkpoints and raw selected waveform channels for portable reproduction.
+No private manuscript, personal notes or foundry model files are exported.

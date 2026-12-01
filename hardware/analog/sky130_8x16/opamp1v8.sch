@@ -5,21 +5,21 @@ V {}
 S {}
 E {}
 T {SKY130 PMOS-input op-amp / open-loop comparator} 0 -120 0 0 0.7 0.7 {}
-T {Actual g5v0d10v5 devices. VDD = 3.3 V. Nominal sizing candidate; not a qualified foundry op-amp macro.} 0 -65 0 0 0.28 0.28 {}
+T {SKY130 01v8 devices. VDD = 1.8 V, CC = 50 fF. Continuous open-loop readout; no output latch.} 0 -65 0 0 0.28 0.28 {}
 L 4 -100 -160 1250 -160 {}
 L 4 1250 -160 1250 850 {}
 L 4 1250 850 -100 850 {}
 L 4 -100 850 -100 -160 {}
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} 300 400 0 0 {name=M1 W=20 L=1 nf=1 mult="1" ad=6 as=6 pd=40.6 ps=40.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=pfet_g5v0d10v5 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} 600 400 0 0 {name=M2 W=20 L=1 nf=1 mult="1" ad=6 as=6 pd=40.6 ps=40.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=pfet_g5v0d10v5 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
-C {sky130_fd_pr/nfet_g5v0d10v5.sym} 300 600 0 0 {name=M3 W=10 L=1 nf=1 mult="1" ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_g5v0d10v5 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
-C {sky130_fd_pr/nfet_g5v0d10v5.sym} 600 600 0 0 {name=M4 W=10 L=1 nf=1 mult="1" ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_g5v0d10v5 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} 450 180 0 0 {name=M5 W=14 L=1 nf=1 mult="1" ad=4.2 as=4.2 pd=28.6 ps=28.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=pfet_g5v0d10v5 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
-C {sky130_fd_pr/nfet_g5v0d10v5.sym} 950 600 0 0 {name=M6 W=10 L=1 nf=1 mult="10" ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_g5v0d10v5 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} 950 180 0 0 {name=M7 W=7 L=1 nf=1 mult="10" ad=2.1 as=2.1 pd=14.6 ps=14.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=pfet_g5v0d10v5 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
-C {sky130_fd_pr/pfet_g5v0d10v5.sym} 100 180 0 0 {name=M8 W=7 L=1 nf=1 mult="1" ad=2.1 as=2.1 pd=14.6 ps=14.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=pfet_g5v0d10v5 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
+C {sky130_fd_pr/pfet_01v8.sym} 300 400 0 0 {name=M1 W=20 L=1 nf=1 mult="1" ad=6 as=6 pd=40.6 ps=40.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=pfet_01v8 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
+C {sky130_fd_pr/pfet_01v8.sym} 600 400 0 0 {name=M2 W=20 L=1 nf=1 mult="1" ad=6 as=6 pd=40.6 ps=40.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=pfet_01v8 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
+C {sky130_fd_pr/nfet_01v8.sym} 300 600 0 0 {name=M3 W=10 L=1 nf=1 mult="1" ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_01v8 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
+C {sky130_fd_pr/nfet_01v8.sym} 600 600 0 0 {name=M4 W=10 L=1 nf=1 mult="1" ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_01v8 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
+C {sky130_fd_pr/pfet_01v8.sym} 450 180 0 0 {name=M5 W=14 L=1 nf=1 mult="1" ad=4.2 as=4.2 pd=28.6 ps=28.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=pfet_01v8 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
+C {sky130_fd_pr/nfet_01v8.sym} 950 600 0 0 {name=M6 W=10 L=1 nf=1 mult="10" ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=nfet_01v8 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
+C {sky130_fd_pr/pfet_01v8.sym} 950 180 0 0 {name=M7 W=7 L=1 nf=1 mult="10" ad=2.1 as=2.1 pd=14.6 ps=14.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=pfet_01v8 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
+C {sky130_fd_pr/pfet_01v8.sym} 100 180 0 0 {name=M8 W=7 L=1 nf=1 mult="1" ad=2.1 as=2.1 pd=14.6 ps=14.6 nrd=0 nrs=0 sa=0 sb=0 sd=0 model=pfet_01v8 spiceprefix=X format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"}
 C {devices/res.sym} 120 500 0 0 {name=RBIAS value="220k" m=1}
-C {devices/capa.sym} 800 350 0 0 {name=CC value="500f"}
+C {devices/capa.sym} 800 350 0 0 {name=CC value="50f"}
 N 120 100 970 100 {lab=VDD}
 N 120 100 120 150 {lab=VDD}
 N 470 100 470 150 {lab=VDD}

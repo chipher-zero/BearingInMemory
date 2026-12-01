@@ -15,13 +15,18 @@ OUT.mkdir(parents=True,exist_ok=True)
 HW=ROOT/'hardware/analog/sky130_8x16'
 sys.path.insert(0,str(HW))
 import verify_operations as ops
+HIST=Path(__file__).with_name("historical_3v3")
+ops.NATIVE=(HIST/"tb_read.spice").read_text()
+ops.AUDIT=json.loads((HIST/"source_audit.json").read_text())
+ops.BLOCKS=re.findall(r"^\.subckt\b.*?^\.ends[^\n]*",ops.NATIVE,re.M|re.S|re.I)
+ops.MODEL=HIST/"behavioural_models.spice"
 
 VARIANTS=[('hv33',3.3,1.,500e-15),('lv18',1.8,1.,500e-15),
           ('lv18_cc100',1.8,1.,100e-15),('lv18_cc50',1.8,1.,50e-15),
           ('lv18_scaled',1.8,.15,500e-15),('lv18_scaled_cc100',1.8,.15,100e-15)]
 
 def pdk(corner='tt',temp=26.85):
-    text=(HW/'pdk_models.spice').read_text().replace('__tt.corner',f'__{corner}.corner').replace('.temp 26.85',f'.temp {temp}')
+    text=(HIST/'pdk_models.spice').read_text().replace('__tt.corner',f'__{corner}.corner').replace('.temp 26.85',f'.temp {temp}')
     base=Path('/headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice')
     for polarity in ['nfet','pfet']:
         name=f'sky130_fd_pr__{polarity}_01v8'
@@ -97,7 +102,7 @@ def main():
     dest=ops.OUT/f'summary_step{step:g}.json'
     dest.write_text(json.dumps(rows,indent=2)+'\n')
     print(json.dumps(rows,indent=2),flush=True)
-    sources=[Path(__file__),HW/'netlist/tb_read.spice',HW/'pdk_models.spice']
+    sources=[Path(__file__),HIST/'tb_read.spice',HIST/'pdk_models.spice',ops.MODEL]
     manifest={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
     (ops.OUT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 

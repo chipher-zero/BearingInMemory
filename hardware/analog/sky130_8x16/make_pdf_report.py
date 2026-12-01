@@ -357,7 +357,7 @@ def main():
       ('cell_1t1r','One 1T1R cell','TE is WL. ReRAM BE is internal D; the NMOS source is BL and its body is VSS. A positive SL turns on the NMOS selector.'),
       ('mux2','Transistor-level analogue mux / demux','CTLR = 3.3 V selects IN0; CTLR = 0 V selects IN1. Six actual PDK MOSFETs form two transmission gates and an inverter. DRIVE controls the parallel multiplicity.'),
       ('column_readout','Column readout and BE erase routing','Forward: BL routes to the 10 kΩ load. Reverse: BL routes to BIAS. Disabled: BL follows INHIBIT. The actual op-amp compares BL against REF; BIT is a behavioural logic interface.'),
-      ('opamp5v','SKY130 op-amp used as a comparator','PMOS input pair, NMOS mirror and a second gain stage. This is a new sizing candidate, not a qualified foundry op-amp macro. Supply is VSS to 3.3 V.'),
+      ('opamp1v8','SKY130 1.8 V comparator','Current baseline: 01v8 PMOS input pair, NMOS mirror, second gain stage and 50 fF compensation. VREAD supplies 1.8 V. Historical results elsewhere in this report retain their original circuit conditions.'),
       ('driver_filter','Command filter and driver model','The 1 µs filter and ideal output buffer are simulation models. GAIN=3.3 converts 0/1 V logic commands into physical 0/3.3 V controls; the WL analogue drive uses GAIN=1.')]
     for name,title,caption in specs:
         illustration(to_vector(name,SCHEMATICS/(name+'.svg'),True),landscape(A3),title,caption,'Wired schematic: '+name+'.sch')

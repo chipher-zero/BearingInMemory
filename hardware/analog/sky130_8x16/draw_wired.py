@@ -86,9 +86,10 @@ def column():
     wire(sh,[(1390,630),(1390,750),(1700,750)],'BIT');port(sh,1700,750,'BIT')
     for x,y,n in [(410,220,'POL'),(710,350,'CTRL')]:wire(sh,[(x,y),(x+60,y)],n);port(sh,x+60,y,n)
     # Power rails are the only repeated labels around the signal chain.
-    for x,y,n in [(410,250,'VDD'),(410,280,'VSS'),(710,380,'VDD'),(710,410,'VSS'),(1160,450,'VDD'),(1160,480,'VSS'),(1610,570,'VDD'),(1610,600,'VSS')]:
+    for x,y,n in [(410,250,'VDD'),(410,280,'VSS'),(710,380,'VDD'),(710,410,'VSS'),(1160,450,'VREAD'),(1160,480,'VSS'),(1610,570,'VREAD'),(1610,600,'VSS')]:
         wire(sh,[(x,y),(x+45,y)],n);sh.label(x+45,y,n)
     port(sh,70,800,'VDD')
+    port(sh,350,800,'VREAD')
     note(sh,70,880,'SENSE is the transistor op-amp output. BIT is a simulation-only logic decision. Sample only during forward READ.')
     finish(sh,'column_readout',2100,1000)
 

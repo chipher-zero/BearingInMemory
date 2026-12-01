@@ -3,7 +3,7 @@
 .include mux2.spice
 .include cell_1t1r.spice
 .include array_8x16.spice
-.include opamp5v.spice
+.include opamp1v8.spice
 .include column_readout.spice
 .include driver_filter.spice
 .include SKY130_8x16.spice

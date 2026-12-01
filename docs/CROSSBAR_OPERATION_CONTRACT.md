@@ -39,7 +39,8 @@ its weights are not copied into a digital replacement for inference.
 The controller schedules electrical operations. Downstream neurones do not
 request individual weights or initiate their own row reads.
 
-Comparators stay supplied. No comparator wake/sleep circuit, analogue
+Comparators stay supplied from the dedicated 1.8 V VREAD rail, using SKY130
+01v8 devices and 50 fF compensation. Routing/selectors use 3.3 V VDD. No comparator wake/sleep circuit, analogue
 sample-and-hold or comparator output latch is introduced.
 
 ## Existing endpoints

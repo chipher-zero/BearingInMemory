@@ -72,7 +72,7 @@ def main():
     pdk = (HERE/'pdk_models.spice').read_text().replace('__tt.corner', '__'+args.corner+'.corner')
     pdk = pdk.replace('.temp 26.85', f'.temp {args.temperature:g}')
     body = body.replace(f'.include {HERE}/pdk_models.spice', pdk)
-    body += 'VDD VDD 0 3.3\nVFORWARD FORWARD 0 1\n'
+    body += 'VDD VDD 0 3.3\nVREAD VREAD 0 1.8\nVFORWARD FORWARD 0 1\n'
     body += 'VWL WL 0 '+edge_wave(times, .5*trace['bias_read'])+'\n'
     for r in range(8):
         body += f'VSL{r} SL{r} 0 '+edge_wave(times, (trace['row_select'].astype(int)>>r)&1)+'\n'
@@ -109,7 +109,7 @@ def main():
         checks = np.r_[t-5e-9, t, t+5e-9, x['time'][(x['time']>t)&(x['time']<end)]]
         raw = np.array([[ops.sample(x, q, f'v(SENSE{c})') for c in range(16)] for q in checks])
         bridge = np.array([[ops.sample(x, q, f'v(READ{c})') for c in range(16)] for q in checks])
-        good = np.where(expected_bits, raw>=2.97, raw<=.33)
+        good = np.where(expected_bits, raw>=1.62, raw<=.18)
         mapped = all(round(ops.sample(x, t, f'v(EXC{j})'))==expected_bits[2*j]
                      and round(ops.sample(x, t, f'v(INH{j})'))==expected_bits[2*j+1] for j in range(8))
         margins = [(ops.sample(x, t, f'v(XDUT.BL{c})')-ops.sample(x, t, 'v(XDUT.REF)'))
@@ -126,7 +126,7 @@ def main():
             start = times[rise_indices[times[rise_indices]<t][-1]]
         idx = np.flatnonzero((x['time']>=start)&(x['time']<=t))
         raw_all = np.array([x[f'v(SENSE{c})'][idx] for c in range(16)]).T
-        correct = np.where(expected_bits, raw_all>=2.97, raw_all<=.33).all(axis=1)
+        correct = np.where(expected_bits, raw_all>=1.62, raw_all<=.18).all(axis=1)
         bad = np.flatnonzero(~correct)
         first = bad[-1]+1 if len(bad) else 0
         ready = float(x['time'][idx[first]]-start) if first<len(idx) else None

@@ -1,0 +1,47 @@
+OpenSTA 3.1.0 244797f162 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Annotated 26486 pin activities.
+vcd         26486
+unannotated     0
+Group                        Internal        Switching          Leakage            Total
+                                Power            Power            Power            Power (Watts)
+----------------------------------------------------------------------------------------
+Sequential           1.0789194144e-02 4.7486855692e-06 2.6458073066e-08 1.0793969035e-02  99.9%
+Combinational        4.5231472541e-06 3.8911234697e-06 7.9424866684e-09 8.4222128862e-06   0.1%
+Clock                0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00   0.0%
+Macro                0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00   0.0%
+Pad                  0.0000000000e+00 0.0000000000e+00 0.0000000000e+00 0.0000000000e+00   0.0%
+----------------------------------------------------------------------------------------
+Total                1.0793716647e-02 8.6398040366e-06 3.4401363536e-08 1.0802390985e-02 100.0%
+                                99.9%             0.1%             0.0%
+Startpoint: rst (input port clocked by core)
+Endpoint: bias_read_enable (output port clocked by core)
+Path Group: core
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ input external delay
+   0.0000    0.0000 ^ rst (in)
+   0.0403    0.0403 v _08456_/Y (sky130_fd_sc_hd__nor2_1)
+   0.0000    0.0403 v bias_read_enable (out)
+             0.0403   data arrival time
+
+   0.0000    0.0000   clock core (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000   clock reconvergence pessimism
+   0.0000    0.0000   output external delay
+             0.0000   data required time
+-------------------------------------------------------------
+             0.0000   data required time
+            -0.0403   data arrival time
+-------------------------------------------------------------
+             0.0403   slack (MET)
+
+

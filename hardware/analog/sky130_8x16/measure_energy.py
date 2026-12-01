@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Instrument accepted test DECK COPIES; leave schematic/model sources untouched.
+"""Instrument historical 3.3 V accepted test DECK COPIES; leave schematic/model sources untouched.
 
 Run with run_eda.sh. The ideal driver output work is a separate electrical
 boundary, not a prediction of a physical driver's supply consumption.
@@ -36,7 +36,7 @@ def instrument(case):
                 'voltage':f'v(XDUT.{words[2]})',
                 'current':f'i(e.xdut.{words[0].lower()}.ebuf)'})
     assert len(drivers)==34
-    vectors=verify.array_vectors()
+    vectors=[v for v in verify.array_vectors() if v!='i(VREAD)']
     for d in drivers:
         for key in [d['voltage'],d['current']]:
             if key not in vectors:vectors.append(key)

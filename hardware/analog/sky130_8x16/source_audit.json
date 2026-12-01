@@ -1051,7 +1051,8 @@
           ],
           "w": 10,
           "l": 0.5,
-          "m": "{DRIVE}"
+          "m": "{DRIVE}",
+          "family": "g5v0d10v5"
         },
         {
           "kind": "n",
@@ -1064,7 +1065,8 @@
           ],
           "w": 10,
           "l": 0.5,
-          "m": "{DRIVE}"
+          "m": "{DRIVE}",
+          "family": "g5v0d10v5"
         },
         {
           "kind": "n",
@@ -1077,7 +1079,8 @@
           ],
           "w": 10,
           "l": 0.5,
-          "m": "{DRIVE}"
+          "m": "{DRIVE}",
+          "family": "g5v0d10v5"
         },
         {
           "kind": "p",
@@ -1090,7 +1093,8 @@
           ],
           "w": 7,
           "l": 0.5,
-          "m": "{DRIVE}"
+          "m": "{DRIVE}",
+          "family": "g5v0d10v5"
         },
         {
           "kind": "p",
@@ -1103,7 +1107,8 @@
           ],
           "w": 7,
           "l": 0.5,
-          "m": "{DRIVE}"
+          "m": "{DRIVE}",
+          "family": "g5v0d10v5"
         },
         {
           "kind": "p",
@@ -1116,7 +1121,8 @@
           ],
           "w": 7,
           "l": 0.5,
-          "m": "{DRIVE}"
+          "m": "{DRIVE}",
+          "family": "g5v0d10v5"
         }
       ],
       "params": {
@@ -1158,7 +1164,8 @@
           ],
           "w": 10,
           "l": 0.5,
-          "m": 1
+          "m": 1,
+          "family": "g5v0d10v5"
         }
       ],
       "params": {
@@ -3256,8 +3263,8 @@
       ],
       "params": {}
     },
-    "opamp5v": {
-      "name": "opamp5v",
+    "opamp1v8": {
+      "name": "opamp1v8",
       "ports": [
         "INP",
         "INN",
@@ -3277,7 +3284,8 @@
           ],
           "w": 20,
           "l": 1,
-          "m": 1
+          "m": 1,
+          "family": "01v8"
         },
         {
           "kind": "p",
@@ -3290,7 +3298,8 @@
           ],
           "w": 20,
           "l": 1,
-          "m": 1
+          "m": 1,
+          "family": "01v8"
         },
         {
           "kind": "n",
@@ -3303,7 +3312,8 @@
           ],
           "w": 10,
           "l": 1,
-          "m": 1
+          "m": 1,
+          "family": "01v8"
         },
         {
           "kind": "n",
@@ -3316,7 +3326,8 @@
           ],
           "w": 10,
           "l": 1,
-          "m": 1
+          "m": 1,
+          "family": "01v8"
         },
         {
           "kind": "p",
@@ -3329,7 +3340,8 @@
           ],
           "w": 14,
           "l": 1,
-          "m": 1
+          "m": 1,
+          "family": "01v8"
         },
         {
           "kind": "n",
@@ -3342,7 +3354,8 @@
           ],
           "w": 10,
           "l": 1,
-          "m": 10
+          "m": 10,
+          "family": "01v8"
         },
         {
           "kind": "p",
@@ -3355,7 +3368,8 @@
           ],
           "w": 7,
           "l": 1,
-          "m": 10
+          "m": 10,
+          "family": "01v8"
         },
         {
           "kind": "p",
@@ -3368,7 +3382,8 @@
           ],
           "w": 7,
           "l": 1,
-          "m": 1
+          "m": 1,
+          "family": "01v8"
         },
         {
           "kind": "r",
@@ -3386,7 +3401,7 @@
             "N2",
             "OUT"
           ],
-          "value": "500f"
+          "value": "50f"
         }
       ],
       "params": {}
@@ -3404,6 +3419,7 @@
         "SENSE",
         "BIT",
         "VDD",
+        "VREAD",
         "VSS"
       ],
       "devices": [
@@ -3455,10 +3471,10 @@
             "BL",
             "REF",
             "SENSE",
-            "VDD",
+            "VREAD",
             "VSS"
           ],
-          "model": "opamp5v",
+          "model": "opamp1v8",
           "params": {}
         },
         {
@@ -3468,7 +3484,7 @@
             "SENSE",
             "ENABLE",
             "BIT",
-            "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "logic_bridge",
@@ -3559,6 +3575,7 @@
         "EN14",
         "EN15",
         "VDD",
+        "VREAD",
         "VSS",
         "SENSE0",
         "SENSE1",
@@ -4075,6 +4092,7 @@
             "SENSE0",
             "READ0",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4108,6 +4126,7 @@
             "SENSE1",
             "READ1",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4141,6 +4160,7 @@
             "SENSE2",
             "READ2",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4174,6 +4194,7 @@
             "SENSE3",
             "READ3",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4207,6 +4228,7 @@
             "SENSE4",
             "READ4",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4240,6 +4262,7 @@
             "SENSE5",
             "READ5",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4273,6 +4296,7 @@
             "SENSE6",
             "READ6",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4306,6 +4330,7 @@
             "SENSE7",
             "READ7",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4339,6 +4364,7 @@
             "SENSE8",
             "READ8",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4372,6 +4398,7 @@
             "SENSE9",
             "READ9",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4405,6 +4432,7 @@
             "SENSE10",
             "READ10",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4438,6 +4466,7 @@
             "SENSE11",
             "READ11",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4471,6 +4500,7 @@
             "SENSE12",
             "READ12",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4504,6 +4534,7 @@
             "SENSE13",
             "READ13",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4537,6 +4568,7 @@
             "SENSE14",
             "READ14",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4570,6 +4602,7 @@
             "SENSE15",
             "READ15",
             "VDD",
+            "VREAD",
             "VSS"
           ],
           "model": "column_readout",
@@ -4788,7 +4821,7 @@
   },
   "intentional_changes": [
     "one actual 8-device PMOS-input opamp per column instead of three behavioral instrumentation amplifiers",
-    "mid-supply threshold for 0/3.3 V opamp output",
+    "mid-supply threshold for 0/1.8 V opamp output; VREAD is the dedicated 1.8 V readout supply",
     "separate ideal 3.3 V mux rails exposed as shared VDD/VSS pins",
     "continuous ReRAM voltage evaluation omits Simulink numerical delay blocks",
     "SLX 10kohm floor, filament/thermal equations and all initial states retained",
@@ -4799,5 +4832,14 @@
     "global TE polarity mux and eight row muxes use DRIVE=16 to supply sixteen columns",
     "reference divider 240kohm/10kohm yields 20mV at 0.5V read drive; changed after preliminary mismatch failures with the original 4.95mV reference"
   ],
-  "verification_revision": "drive16_ref20mV"
+  "verification_revision": "readout1v8_cc50_drive16_ref20mV",
+  "readout": {
+    "supply_V": 1.8,
+    "rail": "VREAD",
+    "nfet": "sky130_fd_pr__nfet_01v8",
+    "pfet": "sky130_fd_pr__pfet_01v8",
+    "compensation_fF": 50,
+    "bias_resistor_ohm": 220000,
+    "routing_supply_V": 3.3
+  }
 }

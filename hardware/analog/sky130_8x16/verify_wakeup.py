@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Supply-reconnection experiment for the UNCHANGED continuous comparator.
+"""Historical supply-reconnection experiment for the archived 3.3 V comparator.
 
 Both VDD and VSS disconnect. No latch, sample/hold, bias modification or
 output reset is added. Finite off resistance regularizes floating supplies;
@@ -18,8 +18,15 @@ HERE=Path(__file__).resolve().parent
 OUT=HERE.parents[2]/'build/sky130_operations/drive16_ref20mV/wakeup'
 OUT.mkdir(parents=True,exist_ok=True)
 ops.OUT=OUT
-AMP=(HERE/'opamp5v.spice').read_text()
-PDK=(HERE/'pdk_models.spice').read_text()
+HIST=HERE.parents[2]/'verification/spice/readout_low_voltage/historical_3v3'
+AMP=(HIST/'opamp5v.spice').read_text()
+PDK=(HIST/'pdk_models.spice').read_text()
+ops.NATIVE=(HIST/'tb_read.spice').read_text()
+ops.BLOCKS=re.findall(r'^\.subckt\b.*?^\.ends[^\n]*',ops.NATIVE,re.M|re.S|re.I)
+ops.AUDIT=json.loads((HIST/'source_audit.json').read_text())
+ops.MODEL=HIST/'behavioural_models.spice'
+_original_vectors=ops.array_vectors
+ops.array_vectors=lambda *a,**k:[v for v in _original_vectors(*a,**k) if v!='i(VREAD)']
 HRS=.001901631
 LRS=.110008
 REF=.020

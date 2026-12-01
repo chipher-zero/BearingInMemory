@@ -23,7 +23,7 @@ SYMBOLS={}
 
 
 def dev(kind,name,nodes,**kw): return dict(kind=kind,name=name,nodes=nodes,**kw)
-def mos(name,nodes,kind,w,l=.5,m=1): return dev(kind,name,nodes,w=w,l=l,m=m)
+def mos(name,nodes,kind,w,l=.5,m=1,family='g5v0d10v5'): return dev(kind,name,nodes,w=w,l=l,m=m,family=family)
 def instance(name,nodes,model,**params):
     return dev('x',name,nodes,model=model,params={**UNITS.get(model,{}).get('params',{}),**params})
 def unit(name,ports,devices,params=None):
@@ -34,7 +34,7 @@ def spice(d):
     k,n,p=d['kind'],d['name'],' '.join(d['nodes'])
     if k in ('n','p'):
         w,l,m=d['w'],d['l'],d['m'];f='nfet' if k=='n' else 'pfet'
-        return f'{n} {p} sky130_fd_pr__{f}_g5v0d10v5 w={w:g} l={l:g} m={m} ad={w*.3:g} as={w*.3:g} pd={2*(w+.3):g} ps={2*(w+.3):g} nrd=0 nrs=0'
+        return f'{n} {p} sky130_fd_pr__{f}_{d["family"]} w={w:g} l={l:g} m={m} ad={w*.3:g} as={w*.3:g} pd={2*(w+.3):g} ps={2*(w+.3):g} nrd=0 nrs=0'
     if k=='x':return f'{n} {p} {d["model"]}'+''.join(f' {a}={b}' for a,b in d['params'].items())
     if k=='b':return f'{n} {p} V={d["value"]}'
     return f'{n} {p} {d["value"]}'
@@ -87,8 +87,8 @@ class Sheet:
     def component(self,d,x,y,labels=True):
         k=d['kind'];n=d['name'];attrs=''
         if k in ('n','p'):
-            f='nfet' if k=='n' else 'pfet';sym=f'sky130_fd_pr/{f}_g5v0d10v5.sym';n=n[1:]
-            w=d['w']; attrs=f' W={w:g} L={d["l"]:g} nf=1 mult="{prop(d["m"])}" ad={w*.3:g} as={w*.3:g} pd={2*(w+.3):g} ps={2*(w+.3):g} nrd=0 nrs=0 sa=0 sb=0 sd=0 model={f}_g5v0d10v5 spiceprefix=X'
+            f='nfet' if k=='n' else 'pfet';sym=f'sky130_fd_pr/{f}_{d["family"]}.sym';n=n[1:]
+            w=d['w']; attrs=f' W={w:g} L={d["l"]:g} nf=1 mult="{prop(d["m"])}" ad={w*.3:g} as={w*.3:g} pd={2*(w+.3):g} ps={2*(w+.3):g} nrd=0 nrs=0 sa=0 sb=0 sd=0 model={f}_{d["family"]} spiceprefix=X'
             attrs+=' format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W m=@mult ad=@ad as=@as pd=@pd ps=@ps nrd=@nrd nrs=@nrs"'
             coords=[(20,-30),(-20,0),(20,30),(20,0)] if k=='n' else [(20,30),(-20,0),(20,-30),(20,0)]
         elif k=='x':
@@ -170,22 +170,22 @@ def units_from_source():
                 cell_audit.append(dict(row=row,column=col,slx_name=name,**vals))
         unit('array_8x16',[f'WL{i}' for i in range(8)]+[f'SL{i}' for i in range(8)]+[f'BL{i}' for i in range(16)]+['VSS'],cells)
     # Eight-device PMOS-input two-stage op-amp, not an ideal/bipolar amplifier.
-    unit('opamp5v',['INP','INN','OUT','VDD','VSS'],[
-        mos('XM1',['N1','INN','TAIL','VDD'],'p',20,1),
-        mos('XM2',['N2','INP','TAIL','VDD'],'p',20,1),
-        mos('XM3',['N1','N1','VSS','VSS'],'n',10,1),
-        mos('XM4',['N2','N1','VSS','VSS'],'n',10,1),
-        mos('XM5',['TAIL','BIAS','VDD','VDD'],'p',14,1),
-        mos('XM6',['OUT','N2','VSS','VSS'],'n',10,1,10),
-        mos('XM7',['OUT','BIAS','VDD','VDD'],'p',7,1,10),
-        mos('XM8',['BIAS','BIAS','VDD','VDD'],'p',7,1),
-        dev('r','RBIAS',['BIAS','VSS'],value='220k'),dev('c','CC',['N2','OUT'],value='500f')])
-    unit('column_readout',['BL','REF','INHIBIT','BIAS','POL','CTRL','ENABLE','SENSE','BIT','VDD','VSS'],[
+    unit('opamp1v8',['INP','INN','OUT','VDD','VSS'],[
+        mos('XM1',['N1','INN','TAIL','VDD'],'p',20,1,family='01v8'),
+        mos('XM2',['N2','INP','TAIL','VDD'],'p',20,1,family='01v8'),
+        mos('XM3',['N1','N1','VSS','VSS'],'n',10,1,family='01v8'),
+        mos('XM4',['N2','N1','VSS','VSS'],'n',10,1,family='01v8'),
+        mos('XM5',['TAIL','BIAS','VDD','VDD'],'p',14,1,family='01v8'),
+        mos('XM6',['OUT','N2','VSS','VSS'],'n',10,1,10,family='01v8'),
+        mos('XM7',['OUT','BIAS','VDD','VDD'],'p',7,1,10,family='01v8'),
+        mos('XM8',['BIAS','BIAS','VDD','VDD'],'p',7,1,family='01v8'),
+        dev('r','RBIAS',['BIAS','VSS'],value='220k'),dev('c','CC',['N2','OUT'],value='50f')])
+    unit('column_readout',['BL','REF','INHIBIT','BIAS','POL','CTRL','ENABLE','SENSE','BIT','VDD','VREAD','VSS'],[
         instance('XPOLARITY',['LOAD','BIAS','ROUTE','POL','VDD','VSS'],'mux2'),
         instance('XMUX',['ROUTE','INHIBIT','BL','CTRL','VDD','VSS'],'mux2'),
         dev('r','RLOAD',['LOAD','VSS'],value='10k'),
-        instance('XAMP',['BL','REF','SENSE','VDD','VSS'],'opamp5v'),
-        instance('XBIT',['SENSE','ENABLE','BIT','VDD','VSS'],'logic_bridge')])
+        instance('XAMP',['BL','REF','SENSE','VREAD','VSS'],'opamp1v8'),
+        instance('XBIT',['SENSE','ENABLE','BIT','VREAD','VSS'],'logic_bridge')])
     # Keep the 33 independent converter filters and ideal output drive behavior.
     unit('driver_filter',['IN','OUT','VSS'],[
         dev('b','BCMD',['CMD','VSS'],value='{GAIN*V(IN,VSS)}'),
@@ -202,20 +202,20 @@ def units_from_source():
     d.append(instance('XARRAY',[f'WORD{r}' for r in range(8)]+[f'GATE{r}' for r in range(8)]+[f'BL{c}' for c in range(16)]+['VSS'],'array_8x16'))
     for c in range(16):
         d+=[instance(f'XCOLCTRL{c}',[f'EN{c}',f'COLCTRL{c}','VSS'],'driver_filter',GAIN=3.3,TAU='1u'),
-            instance(f'XCOL{c}',[f'BL{c}','REF','TEBUS','BIAS','POL',f'COLCTRL{c}',f'EN{c}',f'SENSE{c}',f'READ{c}','VDD','VSS'],'column_readout')]
+            instance(f'XCOL{c}',[f'BL{c}','REF','TEBUS','BIAS','POL',f'COLCTRL{c}',f'EN{c}',f'SENSE{c}',f'READ{c}','VDD','VREAD','VSS'],'column_readout')]
     d+=[dev('r','RREF',['BIAS','REF'],value='240k'),dev('r','RREFLOAD',['REF','VSS'],value='10k'),dev('c','CINHIBIT',['TEBUS','VSS'],value='1p')]
     for c in range(16):
         dest=('EXC' if c%2==0 else 'INH')+str(c//2)
         d.append(dev('e',f'E{dest}',[dest,'VSS',f'READ{c}','VSS'],value='1'))
-    ports=['WL','FORWARD']+[f'SL{r}' for r in range(8)]+[f'EN{c}' for c in range(16)]+['VDD','VSS']+[f'SENSE{c}' for c in range(16)]+[f'READ{c}' for c in range(16)]+[f'EXC{i}' for i in range(8)]+[f'INH{i}' for i in range(8)]
+    ports=['WL','FORWARD']+[f'SL{r}' for r in range(8)]+[f'EN{c}' for c in range(16)]+['VDD','VREAD','VSS']+[f'SENSE{c}' for c in range(16)]+[f'READ{c}' for c in range(16)]+[f'EXC{i}' for i in range(8)]+[f'INH{i}' for i in range(8)]
     unit('SKY130_8x16',ports,d)
     return cell_audit
 
 
 def wired_opamp():
-    u=UNITS['opamp5v']
+    u=UNITS['opamp1v8']
     sh=Sheet('SKY130 PMOS-input op-amp / open-loop comparator',
-             'Actual g5v0d10v5 devices. VDD = 3.3 V. Nominal sizing candidate; not a qualified foundry op-amp macro.')
+             'SKY130 01v8 devices. VDD = 1.8 V, CC = 50 fF. Continuous open-loop readout; no output latch.')
     sh.text+='L 4 -100 -160 1250 -160 {}\nL 4 1250 -160 1250 850 {}\nL 4 1250 850 -100 850 {}\nL 4 -100 850 -100 -160 {}\n'
     positions=[(300,400),(600,400),(300,600),(600,600),(450,180),(950,600),(950,180),(100,180),(120,500),(800,350)]
     for d,(x,y) in zip(u['devices'],positions):sh.component(d,x,y,labels=False)
@@ -250,7 +250,7 @@ def wired_opamp():
     sh.label(1120,400,'OUT');sh.label(120,100,'VDD');sh.label(120,700,'VSS')
     for x,y,n in [(320,500,'N1'),(620,500,'N2'),(470,300,'TAIL'),(120,240,'BIAS')]:sh.label(x,y,n)
     for i,port in enumerate(u['ports']):sh.text+=f'C {{devices/iopin.sym}} {50+i*220} 790 0 0 {{name=p{i+1} lab={port}}}\n'
-    sh.write('opamp5v')
+    sh.write('opamp1v8')
 
 
 def schematic_units():
@@ -261,7 +261,7 @@ def schematic_units():
     for name,u in UNITS.items():
         sub='5 V SKY130 MOS families; supply and control high 3.3 V.'
         if name=='array_8x16':sub='Physical 8 x 16 1T1R cells. WL top electrode; SL NMOS gate; BL NMOS source.'
-        if name=='opamp5v':sub='PMOS input pair, NMOS mirror load, second gain stage. Open-loop comparator candidate.'
+        if name=='opamp1v8':sub='PMOS input pair, NMOS mirror load, second gain stage. Open-loop comparator candidate.'
         if name=='SKY130_8x16':sub='One transistor-level op-amp per column. Inputs SL/EN: 0/1 V logic representations. Sense: physical volts.'
         sh=Sheet(name,sub)
         for i,d in enumerate(u['devices']):
@@ -284,10 +284,10 @@ def schematic_units():
                     rest=[x for x in u['devices'] if x['kind']!='x'];j=rest.index(d)
                     x=3100+(j%3)*500;y=1900+(j//3)*180
             else:
-                width=600;cols=3 if name in ('mux2','opamp5v') else 2
+                width=600;cols=3 if name in ('mux2','opamp1v8') else 2
                 x=150+(i%cols)*width;y=180+(i//cols)*280
             sh.component(d,x,y)
-        bottom=2200 if name=='array_8x16' else 3800 if name=='SKY130_8x16' else 1600 if name=='opamp5v' else 600 if name=='cell_1t1r' else 850
+        bottom=2200 if name=='array_8x16' else 3800 if name=='SKY130_8x16' else 1600 if name=='opamp1v8' else 600 if name=='cell_1t1r' else 850
         sh.ports(u['ports'],bottom)
         right=6600 if name=='array_8x16' else 5000 if name=='SKY130_8x16' else 1200 if name in ('cell_1t1r','driver_filter') else 1900
         low=bottom+250 if name!='SKY130_8x16' else 4300
@@ -298,9 +298,9 @@ def schematic_units():
 
 def write_models():
     text='* Actual installed SKY130B TT, 300 K. Monte Carlo switches disabled.\n.param mc_mm_switch=0 mc_pr_switch=0\n'
-    for f in ['nfet_g5v0d10v5','pfet_g5v0d10v5']:text+=f'.param sky130_fd_pr__{f}__dlc_rotweak=0\n'
+    for f in ['nfet_g5v0d10v5','pfet_g5v0d10v5','nfet_01v8','pfet_01v8']:text+=f'.param sky130_fd_pr__{f}__dlc_rotweak=0\n'
     text+=f'.include {PDK}/libs.tech/ngspice/parameters/lod.spice\n'
-    for f in ['nfet_g5v0d10v5','pfet_g5v0d10v5']:
+    for f in ['nfet_g5v0d10v5','pfet_g5v0d10v5','nfet_01v8','pfet_01v8']:
         for suffix in ['tt','mismatch']:text+=f'.include {PDK}/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__{f}__{suffix}.corner.spice\n'
     text+='.option scale=1e-6 reltol=1e-5 abstol=1e-13 vntol=1e-7 method=gear\n.temp 26.85\n'
     (HERE/'pdk_models.spice').write_text(text)
@@ -349,11 +349,11 @@ BBIT BIT VSS V=(V(ENABLE,VSS)>.5 && V(SENSE,VSS)>.5*V(VDD,VSS) ? 1 : 0)
 
 
 def testbench():
-    sh=Sheet('SKY130 8x16 - review / read testbench','Actual SKY130B 5 V device families, operated at 3.3 V. WL read command 0.5 V. No instrumentation amplifier.')
+    sh=Sheet('SKY130 8x16 - review / read testbench','SKY130B: routing/selectors 3.3 V; 01v8 comparators 1.8 V, CC 50 fF. WL read command 0.5 V.')
     top=UNITS['SKY130_8x16'];nets=[]
     for p in top['ports']:nets.append('0' if p=='VSS' else p)
     sh.component(instance('XDUT',nets,'SKY130_8x16'),850,1050)
-    sources=[dev('v','VDD',['VDD','0'],value='3.3'),dev('v','VWL',['WL','0'],value='PULSE(0 .5 20u 100n 100n 50u 100u)'),dev('v','VFORWARD',['FORWARD','0'],value='1')]
+    sources=[dev('v','VDD',['VDD','0'],value='3.3'),dev('v','VREAD',['VREAD','0'],value='1.8'),dev('v','VWL',['WL','0'],value='PULSE(0 .5 20u 100n 100n 50u 100u)'),dev('v','VFORWARD',['FORWARD','0'],value='1')]
     sources += [dev('v',f'VSL{r}',[f'SL{r}','0'],value='1' if r==0 else '0') for r in range(8)]
     sources += [dev('v',f'VEN{c}',[f'EN{c}','0'],value='1') for c in range(16)]
     for i,d in enumerate(sources):sh.component(d,100+(i%4)*350,2200+(i//4)*180)
@@ -391,8 +391,9 @@ append XSCHEM_LIBRARY_PATH :[file dirname [file normalize [info script]]]
 set netlist_dir [file join [file dirname [file normalize [info script]]] netlist]
 set simulator ngspice
 ''')
-    audit=dict(source=str(SOURCE.relative_to(ROOT)),source_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),reram_source_sha256=hashlib.sha256(CELL_SOURCE.read_bytes()).hexdigest(),cells=cell_audit,units=UNITS,devices=dict(nmos='sky130_fd_pr__nfet_g5v0d10v5',pmos='sky130_fd_pr__pfet_g5v0d10v5'),intentional_changes=['one actual 8-device PMOS-input opamp per column instead of three behavioral instrumentation amplifiers','mid-supply threshold for 0/3.3 V opamp output','separate ideal 3.3 V mux rails exposed as shared VDD/VSS pins','continuous ReRAM voltage evaluation omits Simulink numerical delay blocks','SLX 10kohm floor, filament/thermal equations and all initial states retained','XSPICE bounded integrator replaces capacitor/conditional-source approximation for the filament state','FORWARD input and seventeen additional PDK muxes provide TE/BE polarity reversal','unselected rows clamped to VSS; unselected columns driven to TEBUS for deterministic inhibit','boolean outputs represented by explicit behavioral 0/1 V bridge; E/I copies are ideal test-interface buffers'])
-    audit['verification_revision']='drive16_ref20mV'
+    audit=dict(source=str(SOURCE.relative_to(ROOT)),source_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),reram_source_sha256=hashlib.sha256(CELL_SOURCE.read_bytes()).hexdigest(),cells=cell_audit,units=UNITS,devices=dict(nmos='sky130_fd_pr__nfet_g5v0d10v5',pmos='sky130_fd_pr__pfet_g5v0d10v5'),intentional_changes=['one actual 8-device PMOS-input opamp per column instead of three behavioral instrumentation amplifiers','mid-supply threshold for 0/1.8 V opamp output; VREAD is the dedicated 1.8 V readout supply','separate ideal 3.3 V mux rails exposed as shared VDD/VSS pins','continuous ReRAM voltage evaluation omits Simulink numerical delay blocks','SLX 10kohm floor, filament/thermal equations and all initial states retained','XSPICE bounded integrator replaces capacitor/conditional-source approximation for the filament state','FORWARD input and seventeen additional PDK muxes provide TE/BE polarity reversal','unselected rows clamped to VSS; unselected columns driven to TEBUS for deterministic inhibit','boolean outputs represented by explicit behavioral 0/1 V bridge; E/I copies are ideal test-interface buffers'])
+    audit['verification_revision']='readout1v8_cc50_drive16_ref20mV'
+    audit['readout']=dict(supply_V=1.8,rail='VREAD',nfet='sky130_fd_pr__nfet_01v8',pfet='sky130_fd_pr__pfet_01v8',compensation_fF=50,bias_resistor_ohm=220000,routing_supply_V=3.3)
     audit['intentional_changes']+=['global TE polarity mux and eight row muxes use DRIVE=16 to supply sixteen columns','reference divider 240kohm/10kohm yields 20mV at 0.5V read drive; changed after preliminary mismatch failures with the original 4.95mV reference']
     (HERE/'source_audit.json').write_text(json.dumps(audit,indent=2)+'\n')
     print('Built 8x16 xschem hierarchy: 128 NMOS/ReRAM cells, 41 CMOS muxes, 16 transistor opamps.')
