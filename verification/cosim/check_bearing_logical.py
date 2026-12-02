@@ -31,10 +31,10 @@ def run_wave(job):
     counts=[];reads=pending=0;wait=0.
     for angle in directions:
         t,k,s=events(wave,case,angle)
-        t=np.rint(t/10).astype(np.int64)*10
-        raw=_simulate(t,k,s,bank,thresholds,2,3010,3010,30,312000,
+        t=np.rint(t/20).astype(np.int64)*20
+        raw=_simulate(t,k,s,bank,thresholds,2,3020,3020,60,312000,
             phase,224,1,-16,seed,True,0,50_000_000,250_000_000,
-            256,10,False,50000,rows,dest)
+            256,20,False,50000,rows,dest)
         assert np.array_equal(raw[3],raw[4]),'Accepted source event failed to drain'
         assert raw[5][1]<=256
         counts.append(raw[0]);reads+=int(raw[5][0])
@@ -114,7 +114,7 @@ def main():
         n=len(schedule['seeds']) if args.full else limit
         data=np.zeros((len(conditions),n,len(directions),10),dtype=np.int64)
         jobs=[(case,schedule['wave_seeds'][i],int(schedule['seeds'][i]),
-               round(schedule['leak_fractions'][i]*312000/10)*10,directions,matrix)
+               round(schedule['leak_fractions'][i]*312000/20)*20,directions,matrix)
               for case in conditions for i in range(n)]
         with ProcessPoolExecutor(max_workers=args.workers) as pool:
             for index,(counts,reads,pending,wait) in enumerate(pool.map(run_wave,jobs)):
@@ -132,7 +132,7 @@ def main():
         angles_deg=angles.tolist(),cases=cases,traffic=traffic,
         weights_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
         workers=args.workers,source_protocol_sha256=hashlib.sha256(protocol_path.read_bytes()).hexdigest(),
-        clock_grid_ns=10,dispatch_to_consume_ns=3010,dispatch_to_next_dispatch_min_ns=6020,
+        clock_grid_ns=20,dispatch_to_consume_ns=3020,dispatch_to_next_dispatch_min_ns=6040,
         row_select_to_consume_ns=3000,row_active_ns=4000,row_break_ns=2000,
         state_mode='fixed binary weights; dynamic neuronal states, stochastic leakage, event queue and feedback',
         weights_or_neurone_parameters_retuned=False,

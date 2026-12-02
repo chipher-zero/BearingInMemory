@@ -6,8 +6,8 @@ use ieee.numeric_std.all;
 
 entity diana_localisation_bank is
     generic (
-        -- Defaults assume a 100-MHz clock: 312 us and 30 ns respectively.
-        LEAK_PERIOD_CYCLES : positive := 31200;
+        -- Defaults assume a 50-MHz clock: 312 us and 60 ns respectively.
+        LEAK_PERIOD_CYCLES : positive := 15600;
         LEAK_PHASE_CYCLES  : natural := 0;
         RESULT_DELAY_CYCLES: natural := 3;
         LFSR_BITS         : positive range 8 to 16 := 8;

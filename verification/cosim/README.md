@@ -49,12 +49,12 @@ Synthetic auditory events -> actual VHDL auditory neurones
 
 The VHDL adapter (`../../hardware/rtl/diana_crossbar/cosim/diana_simscape_cosim.vhd`)
 contains no weight ROM. It only repacks ports of `diana_crossbar_inference`.
-A 100 MHz clock is explicit in Simulink: rising edges at 5 ns + k*10 ns.
+A 50 MHz clock is explicit in Simulink: rising edges at 10 ns + k*20 ns.
 Reset is high for 100 ns. Raw left/right auditory test events are one clock
 wide, 12.5 us apart, offset by 5 us, and stop at 80 us. These are integration
 stimuli; this harness does not implement the microphone waveform encoder.
 
-HDL Verifier evaluates the clock/data interface every 5 ns. Zero-order holds
+HDL Verifier evaluates the clock/data interface every 10 ns. Zero-order holds
 mark the continuous-plant to discrete-HDL boundary; they do not add a cycle of
 pipeline latency or a hardware comparator-output latch. Neurones still consume
 only on the production controller's `column_valid` clock enable.
@@ -64,7 +64,7 @@ are Boolean. Numeric conversion is explicit on the analogue command and mask
 decoder branches. HDL Verifier does not receive analogue voltages.
 
 The runner checks each actual consuming edge against the programmed matrix,
-row/column selection, exactly one destination integration 30 ns later, internal
+row/column selection, exactly one destination integration 60 ns later, internal
 feedback spikes, queue faults and final drain of the finite input packet.
 The check uses the matrix only as a test oracle; the live path always uses
 Simscape E/I outputs.
@@ -149,7 +149,7 @@ summaries may be saved alongside this README, labelled with their actual scope.
 - `check_sky130_inference_ready.m`: plant-only qualification and runtime probe.
 - `run_sky130_closed_loop.m`: bounded actual RTL/plant execution and checks.
 
-## Measured electrical integration checkpoint — 2 November 2026
+## Adopted electrical integration checkpoint - 2 December 2026
 
 The source audit confirms the Python-selected weights in all 128 cells:
 38 LRS at 4.9 nm, 90 HRS at 3.3 nm, initially 300 K. These are saved initial
@@ -158,13 +158,13 @@ conditions, not weights programmed by write pulses in this harness.
 The final plant-only scan passes all 128 bits and eight E/I mappings over
 52.16 us, taking 259.30 wall seconds in accelerator mode including its cold
 build. The **actual VHDL/dynamic Simscape closed loop passes** 200 us in
-705.36 wall seconds in normal mode: 16 reads complete, all 256 delivered bits
+484.81 wall seconds in normal mode: 16 reads complete, all 256 delivered bits
 match, internal feedback produces further reads, and OL/OR each emit two
 spikes. Peak queue occupancy is three, and the packet drains with zero pending
 events, idle status, and no overflow/sense/read faults.
 
 The co-simulation visits rows 0, 7, 3 and 4; the separate plant scan covers
-all eight rows. Every delivery has exactly one destination completion 30 ns
+all eight rows. Every delivery has exactly one destination completion 60 ns
 later. This is a finite synthetic-event integration test, not the full acoustic
 electrical sweep. The accepted run retains the solver warning that ode23t
 does not support the inherited shape-preservation option; there are no
@@ -192,13 +192,13 @@ The first command runs actual production RTL with a delayed **test-only**
 fixed-weight matrix fixture. It checks every dispatch, consumption and spike
 against the Python next-event engine, plus all logged membrane/LFSR states,
 feedback capture, electrical-command timing and queue drain. Three 6 ms
-acoustic traces pass: 191, 259 and 305 reads, with peak pending counts 28, 27
-and 32. This is logical inference, not an electrical co-simulation.
+acoustic traces pass: 190, 259 and 304 reads, with peak pending counts 29, 27
+and 33. This is logical inference, not an electrical co-simulation.
 
-The Python engine models **3010 ns from controller dispatch to consumption**:
-one 10 ns request-acceptance clock plus 3000 ns after physical row selection.
-Another 3010 ns covers the remaining hold, all-off break and next dispatch,
-giving 6020 ns between queued dispatches. This profile reproduces the three
+The Python engine models **3020 ns from controller dispatch to consumption**:
+one 20 ns request-acceptance clock plus 3000 ns after physical row selection.
+Another 3020 ns covers the remaining hold, all-off break and next dispatch,
+giving 6040 ns between queued dispatches. This profile reproduces the three
 actual RTL traces exactly; the old 6000/50 ns profile is preserved separately.
 The acoustic stimuli start well after the one-time bias startup.
 
@@ -206,7 +206,7 @@ The second command is a coarse pilot. `--full` retains all 32 clean-reference
 waveforms per condition and 64 test waveforms per each of eight conditions,
 with all 181 integer test angles from -90 to +90 degrees. Counts use the
 50–250 ms window. Weights and neurone parameters remain unchanged; external
-events and leakage phases are quantized to the 10 ns clock grid.
+events and leakage phases are quantized to the 20 ns clock grid.
 
 The saved outputs show OL/OR spike counts and **R-L versus angle**, with trial
 SD bands, curve reversals and hemisphere signs. No straight-line angle decoder
@@ -215,16 +215,24 @@ curve reversals must remain visible; this is not evidence of one-degree
 resolution. The reused schedules are a reproduction under changed timing,
 not an independent new acoustic dataset.
 
-The full 2 November run completed in 123.27 seconds using six Python workers.
-Across the clean-reference and test workloads, it serviced 2,951,635,057 reads;
-maximum pending count was 134/256 and maximum wait was 803.64 us. All eight
+The fresh 50 MHz full broadband run reused the retained schedules.
+Across the clean-reference and test workloads, it serviced 2,952,036,250 reads;
+maximum pending count was 135/256 and maximum wait was 815.24 us. All eight
 condition mean curves have the expected hemisphere sign at the tested nonzero
 angles; individual-trial ambiguity and nonmonotonic regions remain visible.
-See [raw response plots and summaries](../../results/inference/logical_bearing_full) and
-[the three actual RTL trace checks](../../results/inference/logical_inference.json).
+See [raw response plots and summaries](../../results/inference/clock50_20261202/broadband) and
+[the three actual RTL trace checks](../../results/inference/clock50_20261202/logical_rtl_short.json).
 
 Fixed binary weights replace only the electrical plant in this explicitly
 labelled logical test. Neurone states, leakage, queues, arbitration and feedback
 remain dynamic. Neither the original dynamic SLX nor the physical SPICE
 ReRAM states are frozen. Short SPICE replays separately qualify real circuit
 decisions at the scheduled consuming edge; their limits still apply.
+
+## Current logging and solver settings
+
+The 50 MHz harness uses 10 ns HDL sampling and a 10 ns maximum ode23t step
+(RelTol 1e-5, AbsTol 1e-8). It logs Structure With Time and normalises into
+Timeseries for audit, preserving raw MAT output before postprocessing.
+`run_cosim.sh validate` recompiles the HDL, rebuilds only the disposable harness
+and runs the finite pilot. Source and accepted plant SLX bytes are unchanged.

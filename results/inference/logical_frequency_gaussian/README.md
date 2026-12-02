@@ -1,3 +1,8 @@
+Historical execution record. The adopted 50 MHz data and runner are under
+`results/inference/clock50_20261202/`,
+`results/spice/sky130_8x16/readout_50mhz_20261202/` and
+`verification/spice/readout_50mhz/`. Numerical historical evidence is unchanged.
+
 # Gaussian-band target frequency sweep
 
 Promoted on 30 November 2026 for the author-requested frequency-response figure and manuscript results. Original exploratory files remain under `build/frequency_sweep_20261130/full/`; no earlier evidence was overwritten.

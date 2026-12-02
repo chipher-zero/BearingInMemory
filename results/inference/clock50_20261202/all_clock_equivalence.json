@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "clock_edges_compared": 10000,
+  "individual_signal_checks": 150032,
+  "scope": "Mapped 50 MHz active full-pin replay versus independent GHDL at every clock: pre-consume decisions, post-edge outputs, queue, membranes and LFSRs."
+}

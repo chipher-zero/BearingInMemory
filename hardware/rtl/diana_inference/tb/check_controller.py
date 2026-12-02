@@ -94,29 +94,29 @@ def controller_vectors(path,addr_bits=4):
 def network_fixture(build,case,angle,phase,seed,index,setup):
     prepared=prepare(1105622+index,case)
     times,kinds,sources=events(prepared,case,angle)
-    times=np.rint(times/10).astype(np.int64)*10
+    times=np.rint(times/20).astype(np.int64)*20
     keep=times<3_000_000
     times,kinds,sources=times[keep],kinds[keep],sources[keep]
     assert len(set(zip(times.tolist(),sources.tolist())))==len(times)
     bank=bank_columns(setup['weights'])
     raw=_simulate(times,kinds,sources,bank,np.array([3,3]+[7]*6+[2,2],dtype=np.int64),
-        2,6000,50,30,312000,phase*10,224,1,-16,seed,True,0,
-        0,6_000_000,256,10,True,50000,
+        2,6000,100,60,312000,phase*20,224,1,-16,seed,True,0,
+        0,6_000_000,256,20,True,50000,
         np.asarray(setup['row_logical_nodes'],dtype=np.int64),
         np.asarray(setup['destination_logical_nodes'],dtype=np.int64))
     assert np.array_equal(raw[3],raw[4])
     assert np.max(raw[8][:,0])<6_000_000
     stimulus=defaultdict(int)
-    for t,node in zip(times,sources):stimulus[int(t//10)] |= 1<<int(node)
+    for t,node in zip(times,sources):stimulus[int(t//20)] |= 1<<int(node)
     stim_file=build/f'stimulus_{index}.txt'
     stim_file.write_text(''.join(f'{c} {m}\n' for c,m in sorted(stimulus.items())))
     # Each expected row: dispatch+1, sampled row+1, spikes, captured rows,
     # event_done mask, state-check flag, then optional ten membranes/LFSRs.
     expected=defaultdict(lambda:[0,0,0,0,0,0])
-    for t,node in zip(times,sources):expected[int(t//10)+3][4] |= 1<<int(node)
+    for t,node in zip(times,sources):expected[int(t//20)+3][4] |= 1<<int(node)
     state_at={}
     for t,kind,node,data in raw[8]:
-        cycle=int(t//10);node=int(node)
+        cycle=int(t//20);node=int(node)
         if kind==0:expected[cycle][3] |= 1<<node
         elif kind==1:
             assert expected[cycle][0]==0
@@ -134,7 +134,7 @@ def network_fixture(build,case,angle,phase,seed,index,setup):
     for cycle,membranes in sorted(state_at.items()):
         words=[advance(w) for w in words]
         expected[cycle][5]=1;expected[cycle].extend([*membranes,*words])
-    final_cycle=600000
+    final_cycle=300000
     expected[final_cycle][5]=1
     expected[final_cycle].extend([*map(int,raw[6]),*map(int,raw[7])])
     expected_file=build/f'expected_{index}.txt'
@@ -178,7 +178,7 @@ package test_matrix_pkg is
         (build/'stimulus.txt').touch();(build/'expected.txt').touch()
         run('ghdl','-e','--std=08','inference_tb')
         for i,(case,angle,phase,seed) in enumerate([
-                ('low_white',0.,0,44257),('full_white',30.,17,47947),('snr0',-60.,31199,19984)]):
+                ('low_white',0.,0,44257),('full_white',30.,8,47947),('snr0',-60.,15599,19984)]):
             stim,expected,end,peak=network_fixture(build,case,angle,phase,seed,i,setup)
             run('ghdl','-r','--std=08','inference_tb',f'-gSTIMULUS_FILE={stim}',
                 f'-gEXPECTED_FILE={expected}',f'-gFINAL_CYCLE={end}',

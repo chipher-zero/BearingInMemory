@@ -69,3 +69,24 @@ remain historical evidence; they were not relabelled. The current read-verificat
 figure is regenerated from fresh voltages. Added compressed placed design
 checkpoints and raw selected waveform channels for portable reproduction.
 No private manuscript, personal notes or foundry model files are exported.
+
+## Adopted 50 MHz source and evidence - 2 December 2026
+
+The production RTL, testbenches, logical runners and generated Simscape harness
+now use the validated 50 MHz schedule. Source SLX files, historical numerical
+results and original optimisation inputs are unchanged. The new versioned
+results retain fresh broadband and all 67 frequency checkpoints, selected native
+voltage channels, energy windows, exact executed fixtures, source/PDK/tool
+hashes, placed logic checkpoints and timing/power logs. Earlier data are history,
+not relabelled as the new clock. Current public navigation reports only the
+50 MHz case. The numerical clocks/timers and fresh counts match the paper.
+No private manuscript/PDF, personal note, conversation transcript, installed
+PDK model or compiled simulator library is exported. New runs use ignored build/.
+
+The native setup restores the exact placed checkpoint only when production
+RTL hashes match. Its saved-data checker reproduces 1,280 fixture decisions,
+768 aperture checks and exact-boundary energy integration. Source/graph checks,
+GHDL regressions, input capture and acoustic smoke checks are recorded in the
+new promotion evidence. Updated hashes below describe the current public files.
+
+The corresponding EDF source/evidence commit is `24f54783426eba4d734b086e1188ac6d3aa24655`.

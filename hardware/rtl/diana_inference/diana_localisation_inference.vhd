@@ -5,10 +5,10 @@ use ieee.numeric_std.all;
 
 entity diana_localisation_inference is
     generic (
-        SETTLE_CYCLES : positive := 600;
+        SETTLE_CYCLES : positive := 300;
         HOLD_CYCLES : positive := 5;
         QUEUE_ADDR_BITS : positive range 1 to 12 := 8;
-        LEAK_PERIOD_CYCLES : positive := 31200;
+        LEAK_PERIOD_CYCLES : positive := 15600;
         LEAK_PHASE_CYCLES : natural := 0;
         RESULT_DELAY_CYCLES : positive := 3;
         LFSR_BITS : positive range 8 to 16 := 8;

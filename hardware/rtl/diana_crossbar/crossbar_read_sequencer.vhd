@@ -6,14 +6,14 @@ use ieee.numeric_std.all;
 
 entity crossbar_read_sequencer is
     generic (
-        -- All defaults assume 100 MHz. Qualify again if clock/drivers change.
-        ROUTE_SETUP_CYCLES : positive := 200;
-        READ_WINDOW_CYCLES : positive := 200;
-        READ_SETTLE_CYCLES : positive := 100;
+        -- All defaults assume 50 MHz. Qualify again if clock/drivers change.
+        ROUTE_SETUP_CYCLES : positive := 100;
+        READ_WINDOW_CYCLES : positive := 100;
+        READ_SETTLE_CYCLES : positive := 50;
         MIN_HOLD_CYCLES : positive := 5;
-        ROW_BREAK_CYCLES : positive := 200;
-        BIAS_SETUP_CYCLES : positive := 200;
-        RESET_RECOVERY_CYCLES : positive := 200
+        ROW_BREAK_CYCLES : positive := 100;
+        BIAS_SETUP_CYCLES : positive := 100;
+        RESET_RECOVERY_CYCLES : positive := 100
     );
     port (
         clk, rst : in std_logic;

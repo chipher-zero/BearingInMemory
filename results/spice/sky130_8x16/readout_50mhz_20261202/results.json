@@ -1,0 +1,101 @@
+{
+  "scope": "Exploratory pre-route simulation estimate; native transistor-array electrical work plus SKY130B HD 1.8 V ASIC Liberty/VCD power. Not a complete-chip power measurement.",
+  "workload": "200 us synthetic closed-loop pilot: six 20 ns auditory strobes per ear, 12.5 us spacing, left starts 10 us and right 15 us; 100 ns reset; 50 MHz clock; 16 reads, six-bit membranes, 8-bit LFSRs, full 256 x 8 FIFO mapped to flops.",
+  "routing_supply_V": 3.3,
+  "readout_supply_V": 1.8,
+  "readout_compensation_fF": 50,
+  "logic_supply_V": 1.8,
+  "analogue_temperature_K": 300,
+  "logic_library_temperature_C": 25,
+  "boundaries": "Analogue energy integrates VDD and VREAD rails and all 34 ideal buffer output ports. ASIC estimate includes mapped neurones, controller, sequencer, leakage timer, register FIFO, repair buffers and estimated placed-net capacitances. No clock-tree synthesis, pads, physical level shifters, real DAC/driver losses, regulator losses or routed extraction.",
+  "row_asic_allocation": "ASIC power is measured as a VCD/Liberty workload mean and allocated by 4 us or 6.04 us window length; individual row ASIC supply current is not transistor-integrated.",
+  "baseline": "Separate matching all-rows-off run: common 0.5 V bias retained, all columns enabled, all comparator amplifiers powered, digital clock running. Startup included in whole-pilot energy.",
+  "setup_slack_ns": 9.6129,
+  "hold_slack_ns": 0.1371,
+  "clock_period_ns": 20,
+  "setup_uncertainty_ns": 0.2,
+  "timing_scope": "OpenROAD placed-cell estimate, 40% initial floorplan utilization, met2 signal RC, ideal clock; positive reported setup/hold and no slew/capacitance violations. No routed/CTS signoff claim.",
+  "asic_power": {
+    "active": {
+      "internal_W": 0.005391612649,
+      "switching_W": 5.6787439462e-06,
+      "leakage_W": 3.4453254472e-08,
+      "total_W": 0.0053973258473,
+      "annotated_pins": 26369,
+      "unannotated_pins": 0
+    },
+    "idle": {
+      "internal_W": 0.0053882715292,
+      "switching_W": 2.5910887871e-06,
+      "leakage_W": 3.3986925274e-08,
+      "total_W": 0.0053908964619,
+      "annotated_pins": 26369,
+      "unannotated_pins": 0
+    }
+  },
+  "whole_200us": {
+    "active": {
+      "rail_nJ": 505.66224405093686,
+      "driver_nJ": 11.141507533016245,
+      "comparator_nJ": 218.39189800932846,
+      "total_nJ": 516.8037515839532,
+      "asic_nJ": 1079.46516946,
+      "combined_nJ": 1596.268921043953,
+      "combined_mean_mW": 7.981344605219765
+    },
+    "idle": {
+      "rail_nJ": 259.449183960399,
+      "driver_nJ": 0.21545923562853775,
+      "comparator_nJ": 237.92786894781176,
+      "total_nJ": 259.6646431960275,
+      "asic_nJ": 1078.17929238,
+      "combined_nJ": 1337.8439355760277,
+      "combined_mean_mW": 6.689219677880138
+    }
+  },
+  "mean_per_read_windows": {
+    "active4us_analogue_nJ": 11.42030667944946,
+    "active4us_asic_allocated_nJ": 21.589303389199998,
+    "active4us_combined_nJ": 33.00961006864946,
+    "active4us_analogue_idle_reference_nJ": 4.778059014721022,
+    "active4us_combined_incremental_nJ": 6.667965206328438,
+    "service6p04us_analogue_nJ": 23.285994534044736,
+    "service6p04us_asic_allocated_nJ": 32.599848117692,
+    "service6p04us_combined_nJ": 55.88584265173674,
+    "service6p04us_analogue_idle_reference_nJ": 7.214869112224768,
+    "service6p04us_combined_incremental_nJ": 16.109958909635964
+  },
+  "pilot_incremental_nJ": 258.42498546792535,
+  "validation": {
+    "reads": 16,
+    "decisions": 256,
+    "voltage_aperture_checks": 768,
+    "minimum_sampled_bitline_margin_V": 0.018088259304566284,
+    "max_filament_drift_nm": 6.675720003457286e-07,
+    "independent_50mhz_vhdl_reference_matches": true,
+    "live_and_placed_replay_samples_match_vhdl": 205,
+    "controller_read_and_acoustic_regressions_pass": true
+  },
+  "source_hashes": {
+    "hardware/rtl/diana_inference/diana_inference_controller.vhd": "020815239545284f4f6e75cfcf05d520dbbb3db929b22be7236ccb4e31ba87ce",
+    "build/native50/hd_placed.v": "f2e43f90a5f6b559614d1e659f24dde4356526c0f35ff3fcd4c7e793de32c2cf",
+    "build/native50/hd_placed.odb": "47c4bd15475b2b7a902d9013943dccba3f9c3b0a5eb22f99abe67c00b31aba76",
+    "build/native50/analogue.inc": "7e99fd7d6ab70190198a1436f8c5b249e35144529fdbfc418e2bf19b6d7a8790",
+    "build/native50/model.spice": "2cd0341aadddd2e29de07fb0e5b32b8247d1ed8dad899df4aa15f4e2043aa41e",
+    "build/native50/active/analogue.csv": "e5c1ce868d7ffbf994f836f9f4d84042b2ec69eb61ee8a4980880af7cc7146e1",
+    "build/native50/idle/analogue.csv": "4d32322fd972c5e5250d6734936534ed9a2720a5778f2bfeca9392bf64d4fff7",
+    "build/native50/active/trace.csv": "61d2d85ccf5197c97911e5ac584c566259512ea55c7ce6840af6fcca5b4cd75c",
+    "build/native50/reference.csv": "85b247602ef6a96dfae5cbfa3494f5fb82606d7646d33fc03939b895c5e4a87a",
+    "build/native50/place_hd.tcl": "5fd7da2ad46717ddaa9c9df1ad1f2bea8c2c2b5360d44663ef8f4d4b3ed8dd4a",
+    "build/native50/place_hd.log": "06f947ad9ca1a6eadc6969ef0c7ca6d554998b8eb633406faa74cf07ca5ecc04",
+    "build/native50/power_placed_active.log": "129c579d3de40fb5240a70d07b5578de975ae6232138df3ed0cf0219719f6746",
+    "build/native50/power_placed_idle.log": "cef1e30699a99bdddf15f458c17323d224cc157ade3afc0ddd5fe66ff0ec037b",
+    "build/native50/analyse.py": "4dcfe9c4cd31c364df18737f7cc4445a32f1b0f2d197c3e029a7afff811bd702"
+  },
+  "refinement": {
+    "scope": "Independent control replay, 10 ns maximum step versus live 20 ns; common [20,130] us settled window.",
+    "live_nJ": 388.5357312648741,
+    "refined_nJ": 388.50835688999484,
+    "difference_percent": -0.007045523146642618
+  }
+}

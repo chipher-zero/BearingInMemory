@@ -71,19 +71,18 @@ newly selected address visible after the edge.
 
 The 256-event default is an implementation choice, not a proof that every
 future workload fits. The completed acoustic software sweep observed a maximum
-of 135 pending events with the miniaturised neurones; this controller's full
-200-ms acoustic-sweep RTL replay has not been run.
+of 135 pending events with the miniaturised neurones; three complete 250 ms RTL/Python episodes have also been checked. The separate frequency sweep peaks at 166 pending events.
 
 ## Read timing
 
-At 100 MHz the defaults reproduce the software contract:
+The standalone fixed-timing wrapper at 50 MHz uses the following reference schedule (the production external-read top has its own 6.04 us schedule):
 
 | Event | Clock relative to row launch |
 | --- | ---: |
 | Capture/select row; assert logical read enable | 0 |
-| Consume qualified E/I pairs exactly once | 600 (6 us) |
-| Report neurone results and capture resulting source feedback | 603 (30 ns after integration) |
-| Release row; launch next queued row if available | 605 (50 ns after integration) |
+| Consume qualified E/I pairs exactly once | 300 (6 us) |
+| Report neurone results and capture resulting source feedback | 303 (60 ns after integration) |
+| Release row; launch next queued row if available | 305 (100 ns after integration) |
 
 The address and one-hot row selection remain stable through settling and hold.
 A subsequent row can launch on the same edge the previous row releases,

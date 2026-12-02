@@ -1,3 +1,7 @@
+The current paper uses the [50 MHz inference evidence](inference/clock50_20261202/README.md)
+and [50 MHz native readout evidence](spice/sky130_8x16/readout_50mhz_20261202/README.md).
+Historical data retain their original conditions.
+
 # Accepted results and provenance
 
 This directory holds compact evidence suitable for inspection and paper

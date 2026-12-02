@@ -1,0 +1,29 @@
+{
+  "active": {
+    "clock_rising_edges": 10000,
+    "clock_period_ns": 20,
+    "auditory_pulses_per_ear": [
+      6,
+      6
+    ],
+    "pulse_width_ns": 20,
+    "vcd_sha256": "f5de68c6486dc95a36ac3567e06fb68d88b8b732774381f19c4e4dee1fd17850"
+  },
+  "idle": {
+    "clock_rising_edges": 10000,
+    "clock_period_ns": 20,
+    "auditory_pulses_per_ear": [
+      0,
+      0
+    ],
+    "pulse_width_ns": null,
+    "vcd_sha256": "3cf9c3124ebfa9bd6f787d1e8b2e17399fabc0b3b4130d413706cafa02c78a4f"
+  },
+  "physical_read_timing": {
+    "row_active_ns": 4000,
+    "consume_after_select_ns": 3000,
+    "minimum_selection_spacing_ns": 6040,
+    "reads": 16
+  },
+  "passed": true
+}

@@ -200,16 +200,17 @@ defined handling of incoming source traffic.
 
 ## Read timing and remaining validation
 
-- Original software-reference mode: 100 MHz, 600-cycle (6 us) settle and
-  5-cycle hold; minimum consecutive service 6.05 us.
-- New read top: shared 0.5 V bias held throughout inference. A row is
-  selected for 200-cycle route setup plus a 200-cycle observation window;
-  consumption occurs 100 cycles into that window, 3 us after row acceptance.
-  At least 5-cycle hold is guaranteed; normal consumption leaves 1 us before
-  deselection. A 200-cycle all-rows-off break follows. Consecutive row
-  acceptances are 6.02 us apart including controller/handshake overhead.
-- Reset recovery and initial bias setup are each 200 cycles once after reset.
-  No per-read DAC transfer or DAC settling interval is introduced.
+- Adopted production clock: 50 MHz (20 ns). Synchronous auditory strobes last
+  one clock; neuronal result latency is three clocks (60 ns). Leakage remains
+  312 us using 15,600 clocks in the bank.
+- Read top: 100-clock route setup plus a 100-clock observation window;
+  consumption occurs 50 clocks into that window (3 us after selection).
+  A five-clock minimum hold is guaranteed; normal consumption leaves 1 us
+  before deselection. The 100-clock all-rows-off break plus handshake gives
+  6.04 us between consecutive row acceptances (2.04 us physical off interval).
+- Reset recovery and initial bias setup each occupy 100 clocks (2 us), once
+  after reset. The standalone fixed-timing wrapper uses a separate reference
+  countdown and is not the physical read path.
 - SPICE replay checks the actual VHDL controls with the retained 100 ns
   command slews and 1 us filters. Programmed-state and opposite-pattern
   fixtures are separate from digital-only control/neurone tests.

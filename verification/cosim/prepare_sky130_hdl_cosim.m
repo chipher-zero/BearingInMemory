@@ -22,7 +22,7 @@ c.ClockPortRegularExpression='^$';c.ResetPortRegularExpression='^$';
 c.HDLTimeUnit='ns';c.HDLTimePrecision='1ps';c.PreCosimulationRunTime=0;
 c.AutoTimeScale=false;c.TimeScale={1,'s'};
 c.specifyOutput('default_output_definition','DataType','Fixedpoint', ...
-    'Signed',false,'FractionLength',0,'SampleTime',5e-9);
+    'Signed',false,'FractionLength',0,'SampleTime',10e-9);
 c.HDLDebug='wave';
 setenv('EDF_COSIM_ROOT',p.root);
 c.HDLCompilationCommand=fileread(fullfile(p.here,'compile_vivado_query.tcl'));

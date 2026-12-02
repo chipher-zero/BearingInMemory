@@ -8,11 +8,11 @@ command filters, output drivers and Boolean interfaces remain simulation models.
 
 The common read bias stays at 0.5 V between reads. Each selected row remains
 active for 4 us; downstream neurones consume live decisions at 3 us, followed
-by a 2 us all-rows-off break. Handshake overhead gives 6.02 us between row
+by a 2 us all-rows-off break. Handshake overhead gives 6.04 us between row
 selections. All sixteen comparators remain powered; there is no output latch.
 
-[Current evidence and energy](../../../results/spice/sky130_8x16/readout_baseline_20261201/README.md) ·
-[Reproduction](../../../verification/spice/readout_baseline/README.md) ·
+[Current evidence and energy](../../../results/spice/sky130_8x16/readout_50mhz_20261202/README.md) ·
+[Reproduction](../../../verification/spice/readout_50mhz/README.md) ·
 [Operation contract](../../../docs/CROSSBAR_OPERATION_CONTRACT.md)
 
 ## Editable circuit
@@ -53,7 +53,7 @@ routes remain enabled during ordinary inference.
 Each column compares its bit line against the nominal 20 mV reference
 (240 kohm / 10 kohm divider from the 0.5 V bias), with a 10 kohm read load.
 SENSE[16] are physical 0/1.8 V outputs. Receiving checks require <=0.18 V or
->=1.62 V throughout the +/-5 ns consumption aperture and remaining selected
+>=1.62 V throughout the +/-10 ns consumption aperture and remaining selected
 interval. READ[16] and EXC/INH[8] are Boolean test representations, using a
 0.9 V mid-supply bridge threshold referenced to VREAD. The bridge is not a
 physical interface or output latch.

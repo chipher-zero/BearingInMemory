@@ -22,6 +22,18 @@ switch action
         cd(fullfile(p.work,'hdl'));addpath(pwd);
         hdlverifier_gendll_diana_simscape_cosim;
         cd(original);build_sky130_cosim_harness;
+    case {'underclock-full','validate'}
+        fixture=struct('clock',struct('time',[0;1],'signals',struct('values',[0;1])),'tout',[0;1]);
+        converted=normalise_cosim_output(fixture);
+        assert(isa(converted.clock,'timeseries')&&isequal(converted.clock.Data,[0;1]));
+        output=Simulink.SimulationOutput;output.clock=fixture.clock;output.tout=[0;1];
+        converted=normalise_cosim_output(output);
+        assert(isa(converted.clock,'timeseries')&&isequal(converted.tout,[0;1]));
+        fprintf('PASS logging conversion for structure and SimulationOutput\n');
+        Simulink.sdi.setAutoArchiveMode(false);
+        Simulink.sdi.clear;
+        edf_sky130_cosim('prepare-hdl');
+        edf_sky130_cosim('smoke');
     case 'plant'
         check_sky130_inference_ready([],300);
     case 'benchmark'

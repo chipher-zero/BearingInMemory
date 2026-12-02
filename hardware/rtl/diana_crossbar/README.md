@@ -86,21 +86,21 @@ Neurone leakage continues independently on its existing 312 us grid.
 
 ## Selected initial timing
 
-At 100 MHz (10 ns per clock), the top and reader default to:
+At 50 MHz (20 ns per clock), the top and reader default to:
 
 | Phase | Clocks | Time |
 | --- | ---: | ---: |
-| Route setup after row selection | 200 | 2 us |
-| Following read observation window | 200 | 2 us |
-| Consumption within observation window | 100 | 1 us into that window |
-| Minimum hold after latest permitted consume edge | 5 | 50 ns |
-| All-rows-off break | 200 | 2 us |
-| Initial shared-bias setup, once after reset recovery | 200 | 2 us |
+| Route setup after row selection | 100 | 2 us |
+| Following read observation window | 100 | 2 us |
+| Consumption within observation window | 50 | 1 us into that window |
+| Minimum hold after latest permitted consume edge | 5 | 100 ns |
+| All-rows-off break | 100 | 2 us |
+| Initial shared-bias setup, once after reset recovery | 100 | 2 us |
 
 The row is active for 4 us. Consumption occurs 3 us after acceptance, leaving
 1 us before deselection. One phase counter is reused for all timed states. After the 2 us all-off break, completion occurs at
 6 us. Controller/handshake overhead adds two clocks before the next accepted
-row: back-to-back row acceptances are 6.02 us apart (about 166,113 reads/s).
+row: back-to-back row acceptances are 6.04 us apart (about 165,563 reads/s).
 Reset recovery and initial bias setup each take 2 us once at startup. These
 are cycle counts; recalculate for a different clock or physical interface.
 
@@ -182,11 +182,12 @@ The existing two inference entities retain fixed timing by default:
 reference. Use `diana_crossbar_inference` for the new physical read handshake;
 do not wire the legacy logical row enable directly to the analogue driver.
 
-The new timing is independent of the old 600/5-clock model. Earlier acoustic
-accuracy, queue occupancy and energy results cannot simply be assigned to this
-new service profile. Full bearing evaluation with this timing remains
-required, even though its 6.02 us service interval is close to the old 6.05 us: the consumption edge
-and feedback timing have changed.
+The adopted 50 MHz schedule has fresh full broadband and frequency sweeps,
+three short RTL/Python traces and three 250 ms RTL/Python audits. Counts,
+queue occupancy, read timing and energy are measured for that configuration;
+older results retain their historical timing. Accepted current evidence is in
+`results/inference/clock50_20261202/` and
+`results/spice/sky130_8x16/readout_50mhz_20261202/`.
 Open-loop SPICE replay validates electrical decisions for the recorded control
 trace; it is not a closed-loop analogue/neurone co-simulation or tapeout signoff.
 
@@ -268,10 +269,10 @@ or delayed valid pipeline is inserted.
 
 `tb/check_logical_inference.py` runs the actual production read top with a
 delayed test-only matrix fixture. Three complete acoustic traces service
-191 / 259 / 305 reads and match the Python next-event engine exactly at every
+190 / 259 / 304 reads and match the Python next-event engine exactly at every
 dispatch, consume and spike. Membranes, LFSRs, feedback, row timing and drain
-are checked too. Python uses 3010 ns from dispatch to consume and another
-3010 ns to the next queued dispatch; row acceptance is one clock after dispatch.
+are checked too. Python uses 3020 ns from dispatch to consume and another
+3020 ns to the next queued dispatch; row acceptance is one clock after dispatch.
 
 The [co-simulation workspace](../../../verification/cosim/README.md) documents the
 actual electrical plant harness and the full fixed-weight logical acoustic

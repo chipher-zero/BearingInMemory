@@ -24,7 +24,7 @@ architecture test of diana_bank_tb is
         if v = 0 then return '0'; else return '1'; end if;
     end function;
 begin
-    clk <= not clk after 5 ns;
+    clk <= not clk after 10 ns;
     instances : for b in 0 to 1 generate
         bank : entity work.diana_localisation_bank
             generic map(LEAK_PHASE_CYCLES => b*17, LFSR_BITS => LFSR_BITS)

@@ -1,0 +1,96 @@
+{
+  "style": {
+    "font_family": "STIXGeneral",
+    "font_size": 8.5,
+    "title_size": 9,
+    "annotation_size": 6.8,
+    "figure_size_inches": [
+      7.25,
+      4.1
+    ],
+    "box_aspect": 1,
+    "png_dpi": 600,
+    "data_colour": "#176b93",
+    "fit_colour": "#202020",
+    "sd_alpha": 0.18,
+    "show_annotations": true
+  },
+  "labels": {
+    "x": "Source angle (deg)",
+    "y": "R \u2212 L spikes / 200 ms",
+    "linear_template": "y = {slope:.2f}\u03b8 {intercept_signed}\nR\u00b2 = {r2:.4f}",
+    "linear_xy": [
+      0.04,
+      0.95
+    ]
+  },
+  "cases": {
+    "low_white": {
+      "title": "White, 220\u2013440 Hz",
+      "linear_fit_deg": [
+        -40,
+        40
+      ]
+    },
+    "full_white": {
+      "title": "White, 220\u2013880 Hz",
+      "linear_fit_deg": [
+        -40,
+        40
+      ]
+    },
+    "high_white": {
+      "title": "White, 440\u2013880 Hz",
+      "linear_fit_deg": [
+        -40,
+        40
+      ]
+    },
+    "full_pink": {
+      "title": "Pink, 220\u2013880 Hz",
+      "linear_fit_deg": [
+        -40,
+        40
+      ]
+    },
+    "snr20": {
+      "title": "SNR = 20 dB",
+      "linear_fit_deg": [
+        -40,
+        40
+      ]
+    },
+    "snr10": {
+      "title": "SNR = 10 dB",
+      "linear_fit_deg": [
+        -40,
+        40
+      ]
+    },
+    "snr0": {
+      "title": "SNR = 0 dB",
+      "linear_fit_deg": [
+        -40,
+        40
+      ]
+    },
+    "echo": {
+      "title": "Opposite-side echo",
+      "linear_fit_deg": [
+        -40,
+        40
+      ]
+    }
+  },
+  "raw_outputs": {
+    "y_label": "Output spikes / 200 ms",
+    "colours": {
+      "OL": "#176b93",
+      "OR": "#b14d28"
+    },
+    "y_limits": [
+      0,
+      1000
+    ]
+  }
+}

@@ -18,7 +18,7 @@ architecture test of controller_tb is
         if value=0 then return '0'; else return '1'; end if;
     end function;
 begin
-    clk<=not clk after 5 ns;
+    clk<=not clk after 10 ns;
     dut : entity work.diana_inference_controller
         generic map(SETTLE_CYCLES=>3,HOLD_CYCLES=>2,QUEUE_ADDR_BITS=>QUEUE_ADDR_BITS)
         port map(clk,rst,sources,service,sense,row,enabled,selected,valid,dispatch,

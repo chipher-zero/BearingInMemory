@@ -2,7 +2,7 @@
 set -euo pipefail
 edf_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 edf_action=${1:-preflight}
-case "$edf_action" in preflight|prepare|prepare-hdl|plant|benchmark|smoke|open) ;; *) echo 'Usage: run_cosim.sh [preflight|prepare|prepare-hdl|plant|benchmark|smoke|open]' >&2; exit 2;; esac
+case "$edf_action" in preflight|prepare|prepare-hdl|plant|benchmark|smoke|open|underclock-full|validate) ;; *) echo 'Usage: run_cosim.sh [preflight|prepare|prepare-hdl|plant|benchmark|smoke|open|underclock-full|validate]' >&2; exit 2;; esac
 edf_matlab=$(command -v "${EDF_MATLAB:-matlab}")
 edf_matlab_root=$(dirname -- "$(dirname -- "$(readlink -f -- "$edf_matlab")")")
 # This machine's default Java discovery was broken. Use the installed bundled
@@ -27,4 +27,4 @@ edf_expression="addpath('verification/cosim'); edf_sky130_cosim('$edf_action');"
 if [[ $edf_action == open ]]; then
   exec "$edf_matlab" -desktop -r "$edf_expression"
 fi
-exec "$edf_matlab" -batch "$edf_expression"
+exec "$edf_matlab" -singleCompThread -batch "$edf_expression"

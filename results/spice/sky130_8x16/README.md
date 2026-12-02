@@ -1,3 +1,6 @@
+Current paper/production evidence: [adopted 50 MHz configuration](readout_50mhz_20261202/README.md).
+Earlier dated evidence below retains its historical execution conditions.
+
 # Timed SKY130 read evidence — 2 November 2026
 
 Five 16-read fixtures each check all sixteen columns: measured programmed

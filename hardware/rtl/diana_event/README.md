@@ -24,8 +24,8 @@ The archived deterministic
 | Nominal probability | 224 / 256 = 0.875 |
 | Active leak magnitude | 1 toward zero |
 | LFSR width/taps | 8 bits; old bits 7,5,4,3 XOR into bit 0 |
-| Reported spike latency | 30 ns after event acceptance |
-| Raw spike duration | 10 ns |
+| Reported spike latency | 60 ns after event acceptance |
+| Raw spike duration | 20 ns |
 
 All ten neurones share gain and leakage parameters. Thresholds differ by role;
 the earlier identical-neurone experiment is not this selected configuration.
@@ -62,7 +62,7 @@ binary values; asynchronous spike capture belongs upstream.
 Thus events and leakage use independent enables. The membrane commits at the
 accepting edge; `spike` and `event_done` appear after `RESULT_DELAY_CYCLES`
 additional edges. Zero delay reports on the accepting edge. The default three
-cycles at 100 MHz reproduce the model's 30-ns reported latency. Output flags
+cycles at 50 MHz give a 60-ns reported latency. Output flags
 remain valid for one clock per result; consecutive results may occupy adjacent
 cycles, so downstream logic must count clock-valid events rather than detect
 only rising transitions. At the selected controller spacing the flags are
@@ -101,11 +101,11 @@ share the same tick grid and phase, matching the software run.
 
 `diana_localisation_bank.vhd` fixes the selected thresholds, gain, floor,
 leak probability and step. Default timing assumes an externally supplied
-**100-MHz clock**: 31200 clocks per leak interval, three clocks of report delay,
-and a one-clock (10-ns) spike. There is no generated clock or implicit PLL.
+**50-MHz clock**: 15600 clocks per leak interval, three clocks of report delay,
+and a one-clock (20-ns) spike. There is no generated clock or implicit PLL.
 The period, phase and report delay are exposed in cycles; changing the clock
 requires an explicit timing conversion and changes pulse width. Timing closure
-at 100 MHz has not been established by the functional/synthesis checks.
+uses a separate placed-cell ASIC estimate; functional/synthesis checks are not timing signoff.
 
 | Boundary | Ordering |
 | --- | --- |
@@ -131,15 +131,14 @@ at 142 (hex 8E) in eight-bit mode and 44257 (hex ACE1) in sixteen-bit mode.
 
 ## Controller and front-end contract
 
-The theoretical controller settles one selected row for **6 us**, delivers
-one E/I event at valid, then holds it for **50 ns** before release. The
-30-ns neuron report falls inside that hold. At 100 MHz these are 600, 5 and 3
-clocks, respectively; a minimum back-to-back row service occupies 605 clocks.
-The selected physical row ordering affects exact-timestamp arbitration ties:
-oldest-first, round robin among equal timestamps, initially pointing at row 0.
-These requirements are implemented by the separate
-[inference controller](../diana_inference/README.md); the neurone bank itself
-continues to provide only the neurones and leakage timer.
+The integrated `diana_crossbar_inference` top uses the external read sequencer:
+2 us setup, 2 us observation, one qualified integration 3 us after selection,
+then a programmed 2 us all-rows-off break. At 50 MHz these phases use 100/100/100
+clocks with a 50-clock offset inside the observation window. The minimum
+row-selection spacing is 6.04 us including handshake; spike reporting takes
+three clocks (60 ns). The separate fixed-timing wrapper remains a test/reference
+mode and is not the physical reader. See the
+[read sequencer](../diana_crossbar/README.md) for reset, hold and fault behaviour.
 
 The waveform encoder emits raw Exc events every 12.5 us while the input is
 positive, restarting at each positive-going zero crossing. Negative excursions
@@ -151,8 +150,9 @@ assignment or board clock constraint. The separate inference wrapper supplies
 capture/queuing, arbitration, row-read timing and feedback. aL/aR and N1..N6
 spikes traverse that controller and the externally programmed crossbar before
 producing column events.
-The report uses a 4096-entry simulation queue, observes occupancy 136 and
-maximum wait 816.77 us, and does not establish a hardware FIFO capacity.
+The production queue holds 256 pending events. The adopted broadband sweep
+peaks at 135 and the frequency sweep at 166; all evaluated traffic drains.
+These workload observations are not a universal overflow guarantee.
 
 ## Verification and source provenance
 
@@ -175,7 +175,7 @@ parameters/mapping. Temporary vectors/netlists remain outside the repositories.
   against the unchanged int16 Python reference exercise every stored membrane
   value in each selected role and the -32/+30 boundary-case values.
 - 66,000 bank cycles per width for each of two leak phases (0 and 17), checking all ten
-  membrane/LFSR states and result flags every clock. Uses the actual 31200-clock
+  membrane/LFSR states and result flags every clock. Uses the actual 15600-clock
   period, selected physical destination mapping and distinct logical seeds.
 - GHDL synthesis of the core, timer and complete bank for both widths, checking
   six-bit membrane and 8/16-bit LFSR signals in the synthesized core.

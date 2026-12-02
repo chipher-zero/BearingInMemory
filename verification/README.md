@@ -1,3 +1,5 @@
+Current default is 50 MHz / 20 ns with a 6.04 us read-service interval.
+
 # Reproduce and inspect
 
 Run these commands from the BearingInMemory root. Source files remain in hardware/models;
@@ -51,7 +53,7 @@ relocate or inspect the saved model. New caches/harnesses use
 
 `plant` scans all 128 bits. `smoke` runs the 200 us actual VHDL/Simscape pilot,
 with a default 900-second simulation timeout. The saved accepted pilot took
-705 seconds on the development machine. Neither a smoke run nor a timeout
+485 seconds on the development machine. Neither a smoke run nor a timeout
 should be confused with full acoustic electrical co-simulation.
 
 For xschem inspection and SPICE checks, use
@@ -60,7 +62,7 @@ Its PDK stays external and read-only in the EDA launcher.
 
 ## Gaussian-band frequency sweep
 
-See the [protocol and reproduction commands](../results/inference/logical_frequency_gaussian/README.md). The runnable sources are `cosim/check_frequency_gaussian.py` and `cosim/summarise_frequency_gaussian.py`; the saved run can be reanalysed without repeating the simulation.
+See the [protocol and reproduction commands](../results/inference/clock50_20261202/frequency/README.md). The runnable sources are `cosim/check_frequency_gaussian.py` and `cosim/summarise_frequency_gaussian.py`; the saved run can be reanalysed without repeating the simulation.
 
 ## Native low-voltage readout comparison
 
@@ -68,4 +70,4 @@ The [portable runners and saved-data checker](spice/readout_low_voltage/README.m
 
 ## Adopted 1.8 V readout
 
-See the [current baseline runner](spice/readout_baseline/README.md) and [accepted evidence](../results/spice/sky130_8x16/readout_baseline_20261201/README.md). Historical comparison inputs are frozen separately.
+See the [current baseline runner](spice/readout_50mhz/README.md) and [accepted evidence](../results/spice/sky130_8x16/readout_50mhz_20261202/README.md). Historical comparison inputs are frozen separately.

@@ -5,6 +5,7 @@ Exploratory fixed-weight logical simulations only. Accepted data are read-only.
 The output directory must be new. Every frequency has its own checkpoint.
 """
 import argparse
+from datetime import datetime, timezone
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import hashlib
 import json
@@ -69,10 +70,10 @@ def run_trial(job):
     for ci, case in enumerate(CASES):
         for ai, angle in enumerate(angles):
             t, kind, sources = events(prepared, 'low_white' if case == 'clean' else case, angle)
-            t = np.rint(t / 10).astype(np.int64) * 10
-            raw = _simulate(t, kind, sources, bank, thresholds, 2, 3010, 3010, 30,
+            t = np.rint(t / 20).astype(np.int64) * 20
+            raw = _simulate(t, kind, sources, bank, thresholds, 2, 3020, 3020, 60,
                             312000, phase, 224, 1, -16, seed, True, 0,
-                            50_000_000, 250_000_000, 256, 10, False, 50000, rows, destinations)
+                            50_000_000, 250_000_000, 256, 20, False, 50000, rows, destinations)
             if not np.array_equal(raw[3], raw[4]):
                 raise RuntimeError(f'Events did not drain: {frequency}, {case}, {trial}, {angle}')
             if raw[5][1] > 256:
@@ -103,8 +104,8 @@ def main():
                ROOT / 'studies/diana/ternary_six/noise_twin.py',
                ROOT / 'studies/diana/miniaturised/engine.py',
                ROOT / 'studies/diana/lfsr_width/engine_8bit.py']
-    config = dict(scope='Exploratory fixed-weight logical acoustic model; no electrical co-simulation.',
-        date='2026-11-30', frequencies_hz=args.frequencies, cases=CASES,
+    config = dict(scope='Fixed-weight logical acoustic model (50 MHz); no electrical co-simulation.',
+        date=datetime.now(timezone.utc).date().isoformat(), frequencies_hz=args.frequencies, cases=CASES,
         expected_target_power_spectrum='Gaussian exp(-(f-fc)^2/(2*sigma^2)); truncated at +/-4 sigma on fixed offset bins',
         target_power_sigma_hz=args.sigma, target_power_fwhm_hz=2*np.sqrt(2*np.log(2))*args.sigma,
         background='Independent left/right Gaussian white noise, 220-880 Hz; exact waveforms reused across target frequencies and SNRs within each trial.',
@@ -113,7 +114,7 @@ def main():
         angles_deg=angles.tolist(), trials=args.trials, fs_hz=FS, samples=NFFT,
         schedule={key: value[:args.trials] for key, value in schedule.items()},
         count_window_ms=[50, 250], local_fit_interval_deg=[-40, 40],
-        clock_grid_ns=10, dispatch_to_consume_ns=3010, minimum_dispatch_spacing_ns=6020,
+        clock_grid_ns=20, dispatch_to_consume_ns=3020, minimum_dispatch_spacing_ns=6040,
         row_active_ns=4000, row_break_ns=2000, leak_period_ns=312000,
         thresholds=[3, 7, 2], synaptic_gain=2, leakage_threshold=224,
         weights_or_parameters_retuned=False, workers=args.workers,
@@ -129,7 +130,7 @@ def main():
             traffic = np.zeros((len(CASES), args.trials, len(angles), 4), dtype=np.int64)
             metadata = [None] * args.trials
             futures = [pool.submit(run_trial, (frequency, args.sigma, i, schedule['wave_seeds'][i],
-                       int(schedule['seeds'][i]), round(schedule['leak_fractions'][i]*312000/10)*10,
+                       int(schedule['seeds'][i]), round(schedule['leak_fractions'][i]*312000/20)*20,
                        angles, matrix)) for i in range(args.trials)]
             for future in as_completed(futures):
                 trial, trial_counts, trial_traffic, info = future.result()

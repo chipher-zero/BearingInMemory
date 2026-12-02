@@ -35,14 +35,14 @@ def audit(path, matrix, phase, seed, final_cycle):
     selected_at = off_at = None
     for item in trace:
         c = int(item['cycle'])
-        assert item['leak'] == int(c >= phase and (c-phase)%31200 == 0)
+        assert item['leak'] == int(c >= phase and (c-phase)%15600 == 0)
         inputs = {}
         for ear in range(2):
             if item['auditory']>>ear&1: inputs[ear] = (1,0)
         if item['valid']:
             row = int(item['row'])
             assert item['pre_rows'] == 1<<row and item['columns'] == 65535 and item['bias'] == 1
-            assert selected_at is not None and c-selected_at == 300
+            assert selected_at is not None and c-selected_at == 150
             expected_e = sum(binary[row][2*j]<<j for j in range(8))
             expected_i = sum(binary[row][2*j+1]<<j for j in range(8))
             assert item['exc'] == expected_e and item['inh'] == expected_i
@@ -70,10 +70,10 @@ def audit(path, matrix, phase, seed, final_cycle):
             if current:
                 assert current & (current-1) == 0
                 assert previous_rows == 0
-                if off_at is not None: assert c-off_at >= 200
+                if off_at is not None: assert c-off_at >= 100
                 selected_at = c
             else:
-                assert selected_at is not None and c-selected_at == 400
+                assert selected_at is not None and c-selected_at == 200
                 off_at = c
             previous_rows = current
     assert not expected_done and not expected_spikes
@@ -109,10 +109,10 @@ def main():
     run('ghdl','-a','--std=08',*map(str,sources))
     started = time.monotonic();cases=[]
     for index,(case,angle,phase,seed) in enumerate([
-            ('low_white',0.,0,44257),('full_white',30.,17,47947),('snr0',-60.,31199,19984)]):
+            ('low_white',0.,0,44257),('full_white',30.,8,47947),('snr0',-60.,15599,19984)]):
         t,_,s = events(prepare(1105622+index,case),case,angle)
-        t = np.rint(t/10).astype(np.int64)
-        keep = t < round(args.stimulus_ms*100000)
+        t = np.rint(t/20).astype(np.int64)
+        keep = t < round(args.stimulus_ms*50000)
         t,s = t[keep],s[keep]
         stimuli = defaultdict(int)
         assert len(set(zip(t.tolist(),s.tolist()))) == len(t)
@@ -120,26 +120,26 @@ def main():
         stim = work/f'stimulus_{index}.txt'
         stim.write_text(''.join(f'{c} {m}\n' for c,m in sorted(stimuli.items())))
         trace = work/f'network_{index}.csv'
-        end = round(args.duration_ms*100000)
+        end = round(args.duration_ms*50000)
         run('ghdl','-r','--std=08','logical_inference_tb',f'-gSTIMULUS_FILE={stim}',
             f'-gTRACE_FILE={trace}',f'-gFINAL_CYCLE={end}',f'-gPHASE_CYCLES={phase}',
             f'-gBASE_SEED={seed}','--assert-level=error')
         result = dict(case=case,angle_deg=angle,raw_auditory_events=len(t),**audit(trace,matrix,phase,seed,end))
-        # Dispatch precedes physical row acceptance by one 10 ns clock.
-        # Therefore this event engine's dispatch-to-consume delay is 3010 ns;
-        # another 3010 ns covers hold, break and the next dispatch handshake.
-        raw = _simulate(t*10,np.ones(len(t),dtype=np.int64),s,
+        # Dispatch precedes physical row acceptance by one 20 ns clock.
+        # Therefore this event engine's dispatch-to-consume delay is 3020 ns;
+        # another 3020 ns covers hold, break and the next dispatch handshake.
+        raw = _simulate(t*20,np.ones(len(t),dtype=np.int64),s,
             np.array(matrix['binary_columns'],dtype=np.int64),np.array([3,3]+[7]*6+[2,2],dtype=np.int64),
-            2,3010,3010,30,312000,phase*10,224,1,-16,seed,True,0,
-            0,end*10,256,10,True,50000,
+            2,3020,3020,60,312000,phase*20,224,1,-16,seed,True,0,
+            0,end*20,256,20,True,50000,
             np.array(matrix['row_logical_nodes'],dtype=np.int64),
             np.array(matrix['destination_logical_nodes'],dtype=np.int64))
         actual = np.genfromtxt(trace,delimiter=',',names=True,dtype=np.int64)
         for kind,field in ((1,'dispatch'),(2,'valid')):
-            oracle = [(int(v[0]//10),int(v[2])) for v in raw[8] if v[1]==kind]
+            oracle = [(int(v[0]//20),int(v[2])) for v in raw[8] if v[1]==kind]
             observed = [(int(v['cycle']),int(v['row'])) for v in actual if v[field]]
             assert observed == oracle, (kind,'Python dispatch/consume schedule')
-        oracle_spikes = sorted((int(v[0]//10),int(v[2])) for v in raw[8] if v[1]==4)
+        oracle_spikes = sorted((int(v[0]//20),int(v[2])) for v in raw[8] if v[1]==4)
         observed_spikes = sorted((int(v['cycle']),j) for v in actual for j in range(10) if v['spikes']>>j&1)
         assert observed_spikes == oracle_spikes
         assert np.array_equal(raw[3],raw[4])

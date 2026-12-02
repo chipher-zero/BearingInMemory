@@ -1,0 +1,14 @@
+{
+  "hardware/rtl/diana_event/diana_event_neuron.vhd": "d08d959141516a292dcf52647d5d9f2059db5401befe937e0c14d5ba6dd76bb6",
+  "hardware/rtl/diana_event/diana_leak_timer.vhd": "d1a849650f27f74e3ff57c6772d05cabf496445943a5f822bce78d2ba6e728bd",
+  "hardware/rtl/diana_event/diana_localisation_bank.vhd": "d00ef9847a430850cb4383b596027b7c11dba10ee9f1dbb8d27abda66112865d",
+  "hardware/rtl/diana_inference/diana_inference_controller.vhd": "020815239545284f4f6e75cfcf05d520dbbb3db929b22be7236ccb4e31ba87ce",
+  "hardware/rtl/diana_inference/diana_localisation_inference.vhd": "ce52f6151f7066f69e265549cfb2388fd8c82a1f70b3de58ef2d190a6a1cb3f4",
+  "hardware/rtl/diana_crossbar/crossbar_read_sequencer.vhd": "1a135012e28887b588eaf2da51ec79bd483c9048e212eb0e0994190075e47686",
+  "hardware/rtl/diana_crossbar/diana_crossbar_inference.vhd": "055caebe27dc401949e418b972c48cd6f2b70c41a89d86adeba4ada01899e367",
+  "models/simscape/sky130_localisation_matrix.json": "e60fd525c27aab2d7988dffe6214c37f30ec20cfae703b6adaf55fde25186a60",
+  "hardware/analog/sky130_8x16/netlist/tb_read.spice": "b9f749bb3372bde1a1105e1c7f9e7d3023618454d68819617e5ca4624d034672",
+  "hardware/analog/sky130_8x16/behavioural_models.spice": "2cd0341aadddd2e29de07fb0e5b32b8247d1ed8dad899df4aa15f4e2043aa41e",
+  "hardware/analog/sky130_8x16/pdk_models.spice": "a0b32e29e80efc5003fe4d601bf80dd331431874284b4ab03f2302cd2459b9cd",
+  "build/native50/prepare.py": "cb5c11213d310d438300fb7969380a4b601dbf58efacbffc46c407a8d7f0c06a"
+}

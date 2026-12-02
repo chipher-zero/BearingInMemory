@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "fixture_decisions": 1280,
+  "worst_fixture_ready_ns": 782.9911646199905,
+  "pilot_voltage_checks": 768,
+  "combined_pilot_nJ": 1596.268921043953,
+  "mean_slot_nJ": 55.88584265173674
+}

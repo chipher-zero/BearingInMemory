@@ -26,7 +26,7 @@ architecture test of diana_event_tb is
         if v = 0 then return '0'; else return '1'; end if;
     end function;
 begin
-    clk <= not clk after 5 ns;
+    clk <= not clk after 10 ns;
     instances : for j in 0 to 3 generate
         immediate : entity work.diana_event_neuron
             generic map(THRESHOLD => THRESHOLDS(j), SYNAPTIC_GAIN => GAINS(j),

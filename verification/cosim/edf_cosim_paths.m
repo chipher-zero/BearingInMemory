@@ -2,6 +2,7 @@ function p=edf_cosim_paths
 %EDF_COSIM_PATHS Resolve the checkout without machine-specific paths.
 p.here=fileparts(mfilename('fullpath'));
 p.root=fileparts(fileparts(p.here));
+if ~isempty(getenv('EDF_TEST_ROOT')),p.root=getenv('EDF_TEST_ROOT');end
 p.models=fullfile(p.root,'models','simscape');
 p.work=fullfile(p.root,'build','verification','cosim');
 p.model='SKY130_1S1R_InferenceReady';

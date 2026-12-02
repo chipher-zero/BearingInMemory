@@ -25,7 +25,7 @@ architecture test of inference_tb is
     signal lfsrs : std_logic_vector(79 downto 0);
     signal pending,peak : unsigned(8 downto 0);
 begin
-    clk<=not clk after 5 ns;
+    clk<=not clk after 10 ns;
     exc<=MATRIX_EXC(to_integer(row)) when enabled='1' else x"00";
     inh<=MATRIX_INH(to_integer(row)) when enabled='1' else x"00";
     dut : entity work.diana_localisation_inference
@@ -76,7 +76,7 @@ begin
             assert actual_sample=evalid
                 report "Python sample/row mismatch at cycle " & integer'image(cycle) severity failure;
             expected_tick:=0;
-            if cycle>=PHASE_CYCLES and (cycle-PHASE_CYCLES) mod 31200=0 then expected_tick:=1;end if;
+            if cycle>=PHASE_CYCLES and (cycle-PHASE_CYCLES) mod 15600=0 then expected_tick:=1;end if;
             assert (tick='1')=(expected_tick=1)
                 report "Leak grid mismatch at cycle " & integer'image(cycle) severity failure;
             wait for 1 ns;

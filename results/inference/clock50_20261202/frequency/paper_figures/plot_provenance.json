@@ -1,0 +1,7 @@
+{
+  "summary_sha256": "ecabd051c0ca000b1159c2f4b17554b0117bbadf0c9083baaac1198b85941971",
+  "plot_script_sha256": "c40004f571036efaf6ee9c256320010255df2722a49e3a6062464634a8b99a07",
+  "matplotlib_version": "3.10.6",
+  "scope": "Exploratory fixed-weight logical acoustic model; no electrical co-simulation.",
+  "simulated_again": false
+}

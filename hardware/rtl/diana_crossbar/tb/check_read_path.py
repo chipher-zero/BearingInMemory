@@ -9,10 +9,10 @@ ROOT = Path(__file__).resolve().parents[4]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--route', type=int, default=200)
-    parser.add_argument('--window', type=int, default=200)
-    parser.add_argument('--settle', type=int, default=100)
-    parser.add_argument('--break-cycles', type=int, default=200)
+    parser.add_argument('--route', type=int, default=100)
+    parser.add_argument('--window', type=int, default=100)
+    parser.add_argument('--settle', type=int, default=50)
+    parser.add_argument('--break-cycles', type=int, default=100)
     parser.add_argument('--output', type=Path, default=ROOT/'build/verification/read_path')
     args = parser.parse_args()
     build = args.output.resolve()

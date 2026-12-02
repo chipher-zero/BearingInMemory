@@ -21,3 +21,11 @@ Preserve accepted measurements and source models; promote new evidence after
 review. Original result manifests and logs retain their run-time paths and
 versions, including old EDF directory names. They are provenance records;
 current executable commands live in the verification guide.
+
+## Current 50 MHz evidence
+
+The adopted datasets are versioned under results/inference/clock50_20261202/
+and results/spice/sky130_8x16/readout_50mhz_20261202/. Current runners use the
+50 MHz clock; older accepted files keep their original conditions. Large raw
+MAT/VCD files remain external; all logical count arrays and selected native
+channels/checkpoints are included for independent inspection and reanalysis.

@@ -1,3 +1,8 @@
+Historical execution record. The adopted 50 MHz data and runner are under
+`results/inference/clock50_20261202/`,
+`results/spice/sky130_8x16/readout_50mhz_20261202/` and
+`verification/spice/readout_50mhz/`. Numerical historical evidence is unchanged.
+
 # Adopted 1.8 V / 50 fF readout baseline — 1 December 2026
 
 The production comparator uses SKY130B nfet_01v8/pfet_01v8, retained long-channel

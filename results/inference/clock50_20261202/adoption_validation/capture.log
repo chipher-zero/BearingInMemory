@@ -1,0 +1,2 @@
+/home/chipher/Desktop/GitHub_Projects/EDF/hardware/rtl/diana_event/tb/input_capture_50_tb.vhd:33:2:@3501ns:(report note): PASS 20 phase offsets: one 20 ns event accepted exactly once; short-pulse miss demonstrated
+simulation stopped @3501ns

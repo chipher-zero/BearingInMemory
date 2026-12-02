@@ -5,8 +5,8 @@ use ieee.numeric_std.all;
 use std.textio.all;
 use std.env.all;
 entity array_trace_tb is
-    generic(ROUTE_CYCLES : positive := 200; WINDOW_CYCLES : positive := 200;
-        SETTLE_CYCLES : positive := 100; BREAK_CYCLES : positive := 200;
+    generic(ROUTE_CYCLES : positive := 100; WINDOW_CYCLES : positive := 100;
+        SETTLE_CYCLES : positive := 50; BREAK_CYCLES : positive := 100;
         TRACE_FILE : string := "array_trace.csv");
 end entity;
 architecture test of array_trace_tb is
@@ -22,7 +22,7 @@ architecture test of array_trace_tb is
     function as_int(b : std_logic) return integer is
     begin if b='1' then return 1; else return 0; end if; end function;
 begin
-    clk<=not clk after 5 ns;
+    clk<=not clk after 10 ns;
     controller : entity work.diana_inference_controller
         generic map(EXTERNAL_READ_TIMING=>true,QUEUE_ADDR_BITS=>4)
         port map(clk=>clk,rst=>rst,source_events=>sources,row_address=>row,

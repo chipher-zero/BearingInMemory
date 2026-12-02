@@ -1,3 +1,6 @@
+Current paper/production evidence: [adopted 50 MHz configuration](clock50_20261202/README.md).
+Earlier dated evidence below retains its historical execution conditions.
+
 # Inference evidence — 2 November 2026
 
 | Files | Evidence |

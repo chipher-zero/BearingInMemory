@@ -13,7 +13,7 @@ records the exact binary encoding and initial states.
 
 The software auditory encoder emits one binary event at each positive-going
 zero crossing and then every 12.5 us while the waveform remains positive.
-Events are quantized to the 100 MHz system clock for RTL comparisons. This
+Events are quantized to the 50 MHz system clock (20 ns grid) for RTL comparisons. This
 is an acoustic waveform model, not measured microphone capture hardware.
 The stimuli use 0.225 m channel spacing and 343 m/s propagation speed.
 

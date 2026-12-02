@@ -1,0 +1,27 @@
+{
+  "source_hashes": {
+    "trial_counts.npz": "9cec82f18e615b9cebfc4eaf45e85e597709cf170a150b325a80d14d10d24f66",
+    "results.json": "c96b9a54eb384ac5befb4ed841cffc859fcf61c16a7c877f16dc61cf375e43d3"
+  },
+  "statistics": "Mean and sample SD of OL and OR across all 64 test trials; no fits",
+  "counting_window_ms": [
+    50,
+    250
+  ],
+  "channels": {
+    "OL": 8,
+    "OR": 9
+  },
+  "scope": "Isolated 50 MHz fixed-weight logical acoustic model with independently GHDL-checked timing; no electrical plant or hardware accuracy claim.",
+  "rendered_axes_height_over_width": [
+    1.0000000000000002,
+    1.0,
+    1.0000000000000002,
+    1.0000000000000002,
+    1.0000000000000002,
+    1.0000000000000002,
+    1.0000000000000002,
+    1.0000000000000002
+  ],
+  "agrees_with_saved_angular_summary": true
+}

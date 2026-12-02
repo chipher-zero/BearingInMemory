@@ -36,7 +36,7 @@ architecture test of read_path_tb is
     function as_int(b : std_logic) return integer is
     begin if b='1' then return 1; else return 0; end if; end function;
 begin
-    clk<=not clk after 5 ns;
+    clk<=not clk after 10 ns;
     exc<=x"02" when bias='1' and selected=x"01" else x"00";
     inh<=x"02" when bias='1' and selected=x"02" else x"00";
     visible_window<=window_valid and allow_window;

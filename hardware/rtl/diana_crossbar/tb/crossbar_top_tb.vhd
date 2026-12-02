@@ -15,7 +15,7 @@ architecture test of crossbar_top_tb is
     signal membranes : std_logic_vector(59 downto 0);
     signal pending : unsigned(4 downto 0);
 begin
-    clk<=not clk after 5 ns;
+    clk<=not clk after 10 ns;
     -- Test-only fixture, no digital matrix in the production wrapper.
     exc<=x"01" when bias='1' and rows=x"01" else x"00";
     inh<=x"01" when bias='1' and rows=x"80" else x"00";

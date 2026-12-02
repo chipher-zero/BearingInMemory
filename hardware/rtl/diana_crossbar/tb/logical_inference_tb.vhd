@@ -28,7 +28,7 @@ architecture test of logical_inference_tb is
     function bit(b : std_logic) return integer is
     begin if b='1' then return 1; else return 0; end if;end function;
 begin
-    clk<=not clk after 5 ns;
+    clk<=not clk after 10 ns;
     -- A nominal 1 us decision delay is a test assumption, qualified separately
     -- by SPICE. This fixture does not establish voltage margins or energy.
     exc<=MATRIX_EXC(to_integer(row)) after 1 us when bias='1' and rows/=x"00"

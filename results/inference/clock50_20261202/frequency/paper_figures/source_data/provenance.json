@@ -1,0 +1,9 @@
+{
+  "source_directory": "build/frequency50",
+  "source_protocol_sha256": "31cbbb4f349043176762dcbe4aabf106a00301c30480ccb0de5c70f94af71821",
+  "files": {
+    "summary.json": "ecabd051c0ca000b1159c2f4b17554b0117bbadf0c9083baaac1198b85941971",
+    "slope_summary.csv": "15f72fb8dad4f3d2bccb5d056531fa33b60ab7aff846b7835367ebe41aa4fa87"
+  },
+  "scope": "Fresh isolated 50 MHz logical sweep"
+}

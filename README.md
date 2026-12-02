@@ -23,18 +23,18 @@ without access to the private manuscript or research workspace.
 
 ## Acoustic response
 
-![Mean output-count difference and trial variability across clean, noisy and echo conditions.](results/inference/logical_bearing_full/balance.png)
+![Mean output-count difference and trial variability across clean, noisy and echo conditions.](results/inference/clock50_20261202/broadband/balance.png)
 
 The broadband evaluation covers eight acoustic conditions, 64 waveform/leakage
 schedules per condition and 181 source angles from −90° to +90°. Counts are
 measured over 50–250 ms. The raw OL and OR counts, their paired difference and
-trial variability are retained in the [acoustic dataset](results/inference/logical_bearing_full/).
+trial variability are retained in the [acoustic dataset](results/inference/clock50_20261202/broadband/).
 The response depends on the source spectrum and exhibits saturation and
 reversals; the one-degree stimulus grid is not a demonstrated angular resolution.
 
-![Frequency dependence of the central directional-response slope under clean and noisy conditions.](results/inference/logical_frequency_gaussian/paper_figures/slope_vs_frequency.png)
+![Frequency dependence of the central directional-response slope under clean and noisy conditions.](results/inference/clock50_20261202/frequency/paper_figures/slope_vs_frequency.png)
 
-The [30 November frequency sweep](results/inference/logical_frequency_gaussian/README.md)
+The [50 MHz frequency sweep](results/inference/clock50_20261202/frequency/README.md)
 underlies Figure 10 of the manuscript. It varies the centre frequency of a
 Gaussian-band target from 220 to 880 Hz in 10 Hz steps, with fixed spectral
 width and paired background waveforms. The plot shows the slope of the mean
@@ -50,13 +50,13 @@ not full acoustic electrical co-simulations.
 
 | Evaluation | Retained result | Scope |
 | --- | --- | --- |
-| [RTL/Python agreement](results/inference/logical_inference.json) | Three acoustic traces with 191, 259 and 305 row reads | State updates, scheduling and feedback agree under identical inputs |
+| [RTL/Python agreement](results/inference/clock50_20261202/logical_rtl_short.json) | Three acoustic traces with 190, 259 and 304 row reads | State updates, scheduling and feedback agree under identical inputs |
 | [Dynamic plant readback](results/inference/plant_check.json) | 128/128 cell decisions and all eight E/I mappings | Simscape switch/ReRAM plant |
-| [VHDL/Simscape feedback pilot](results/inference/closed_loop_results.json) | 16 reads, 256 correct decisions and an empty queue at completion | 200 µs synthetic-input electrical integration |
-| [Native SPICE read fixtures](results/spice/sky130_8x16/README.md) | 1,280/1,280 decisions across five fixtures | Transistor-level peripherals with behavioural ReRAM and ideal drivers |
-| [Broadband acoustic sweep](results/inference/logical_bearing_full/) | 64 schedules × 8 conditions × 181 angles | Nonlinear output responses, variability and event accounting |
-| [Gaussian-band frequency sweep](results/inference/logical_frequency_gaussian/README.md) | 67 frequencies × 4 conditions × 64 schedules × 181 angles | 94,147,956,199 serviced reads; peak queue occupancy 164/256 |
-| [Configuration reproduction](studies/diana/original_optimisation/README.md) | Original two-stage selections recovered; current-timing replay reproduces all retained integer spike counts | Numerical reproducibility of the selected connectivity and parameters |
+| [VHDL/Simscape feedback pilot](results/inference/clock50_20261202/closed_loop_results.json) | 16 reads, 256 correct decisions and an empty queue at completion | 200 µs synthetic-input electrical integration |
+| [Native SPICE read fixtures](results/spice/sky130_8x16/readout_50mhz_20261202/README.md) | 1,280/1,280 decisions across five fixtures | Transistor-level peripherals with behavioural ReRAM and ideal drivers |
+| [Broadband acoustic sweep](results/inference/clock50_20261202/broadband/) | 64 schedules × 8 conditions × 181 angles | Nonlinear output responses, variability and event accounting |
+| [Gaussian-band frequency sweep](results/inference/clock50_20261202/frequency/README.md) | 67 frequencies × 4 conditions × 64 schedules × 181 angles | 94,156,848,700 serviced reads; peak queue occupancy 166/256 |
+| [Configuration reproduction](studies/diana/original_optimisation/README.md) | Original two-stage selections recovered; historical search selections recovered; fresh 50 MHz evaluation retains the selected parameters | Numerical reproducibility of the selected connectivity and parameters |
 
 These results establish model and schematic functionality. Measured-audio
 validation, physical driver and voltage-domain interfaces, complete inference
@@ -64,29 +64,35 @@ energy, layout/signoff and a fabricated system remain outside the demonstrated
 scope. Saved operation energies retain their original measurement windows and
 must not be treated as total acoustic-inference energy.
 
-## Current readout and operational energy
+## Adopted 50 MHz implementation and operational energy
 
-The production baseline uses **1.8 V SKY130 01v8 comparators with 50 fF compensation**,
+The production system runs at **50 MHz (20 ns)** with 20 ns synchronous input
+strobes and a three-clock (60 ns) neuronal result delay. Leakage remains
+312 us, with 15,600 clocks per tick. The baseline uses **1.8 V SKY130 01v8 comparators with 50 fF compensation**,
 with the original long-channel dimensions and 220 kohm bias resistor. VREAD is
 an explicit 1.8 V rail; array selectors and routing retain 3.3 V VDD. The bias
 stays at 0.5 V between reads, all comparators remain powered, and decisions stay live.
 
-The [current native-feedback pilot](results/spice/sky130_8x16/readout_baseline_20261201/README.md)
-completes 16 reads / 256 decisions over 200 us, with all 305 recorded samples
+The [current native-feedback pilot](results/spice/sky130_8x16/readout_50mhz_20261202/README.md)
+completes 16 reads / 256 decisions over 200 us, with all 10,000 clock states
 matching the production VHDL reference. Energy includes both analogue rails,
 all 34 ideal driver output ports and a pre-route SKY130B HD 1.8 V ASIC estimate:
 
 | Window | Analogue | ASIC allocation | Combined |
 | --- | ---: | ---: | ---: |
-| Mean 4 us active row | 11.42 nJ | 43.22 nJ | 54.64 nJ |
-| Mean 6.02 us complete slot | 23.26 nJ | 65.04 nJ | 88.30 nJ |
-| Mean complete-slot increment above matching idle | — | — | 16.13 nJ |
-| Whole 200 us pilot | 0.517 uJ | 2.161 uJ | 2.678 uJ |
+| Mean 4 us active row | 11.42 nJ | 21.59 nJ | 33.01 nJ |
+| Mean 6.04 us complete slot | 23.29 nJ | 32.60 nJ | 55.89 nJ |
+| Mean complete-slot increment above matching idle | — | — | 16.11 nJ |
+| Whole 200 us pilot | 0.517 uJ | 1.079 uJ | 1.596 uJ |
+
+The fresh 200 us pilot estimates **7.981 mW active** and **6.689 mW biased idle**
+combined power; the digital part averages **5.397 mW active**. The unchanged
+full 256 x 8 queue maps to flip-flops. All 26,369 cell pins are annotated.
 
 Digital window energy is allocated from mean Liberty/VCD power. This synthetic
 pilot does not establish energy per acoustic localisation. Physical driver/DAC
 losses, a synthesized clock tree, regulators, pads, physical interfaces and routed
-extraction are excluded. Setup/hold slack is +1.059/+0.124 ns at 100 MHz under
+extraction are excluded. Setup/hold slack is +9.613/+0.137 ns at 50 MHz under
 the documented ideal-clock and I/O assumptions; this is not physical signoff.
 
 The nominal eight-row, 48 us scan consumes **46.98 nJ** in the amplifier bank and
@@ -98,10 +104,10 @@ adopted circuit. Earlier circuit-selection measurements are retained as history.
 Recheck saved voltages, energy windows and provenance without EDA tools:
 
 ```sh
-python3 verification/spice/readout_baseline/check_saved.py
+python3 verification/spice/readout_50mhz/check_saved.py
 ```
 
-[Reproduction commands](verification/spice/readout_baseline/README.md) include
+[Reproduction commands](verification/spice/readout_50mhz/README.md) include
 native feedback, corner fixtures and the full-pin ASIC activity replay.
 
 Non-volatile connectivity retains the programmed pattern without a retention
@@ -135,14 +141,14 @@ Copy the portable figure bundle into `build/` so the saved exports remain intact
 
 ```bash
 mkdir -p build
-cp -r results/inference/logical_frequency_gaussian/paper_figures build/figure10
+cp -r results/inference/clock50_20261202/frequency/paper_figures build/figure10
 python3 build/figure10/plot.py
 ```
 
 The script produces PDF, SVG and PNG exports from the supplied summary data.
-For raw-data reanalysis, see the [frequency-sweep instructions](results/inference/logical_frequency_gaussian/README.md).
-All 67 original checkpoints, packed count/traffic arrays, stimulus metadata and
-execution-source snapshots are supplied.
+For raw-data reanalysis, see the [frequency-sweep instructions](results/inference/clock50_20261202/frequency/README.md).
+All 67 fresh count/traffic checkpoints, stimulus metadata, paired seed schedules
+and executed numerical source snapshots are supplied.
 
 ### Check the models and RTL
 
@@ -187,7 +193,7 @@ replot Figure 10 or run the logical simulation.
   scheduled stochastic leakage every 312 µs.
 - **Read service:** a shared 0.5 V bias remains applied between reads. Each row
   is active for 4 µs, with one neuronal update at 3 µs, followed by a 2 µs
-  all-rows-off break. Handshake overhead gives a minimum 6.02 µs dispatch interval.
+  all-rows-off break. Handshake overhead gives a minimum 6.04 µs dispatch interval.
 - **Electrical implementation:** SKY130 5 V-family NMOS selectors/routing at 3.3 V,
   and continuously powered 1.8 V 01v8 comparator amplifiers with 50 fF compensation. Comparator decisions remain live; no hardware output latch is used.
 - **RTL boundary:** the crossbar remains external to the production RTL.
@@ -212,7 +218,7 @@ replot Figure 10 or run the logical simulation.
 ## Provenance and reuse
 
 This is a standalone source and evidence snapshot of the EDF research workspace,
-updated on 1 December 2026. File checksums and transfer history are recorded in
+updated on 2 December 2026. File checksums and transfer history are recorded in
 [the snapshot record](docs/PUBLIC_SNAPSHOT.md). Historical execution paths in
 saved manifests identify the original runs; they are not required checkout paths.
 Two historical model-construction scripts retain external reference dependencies,

@@ -119,7 +119,7 @@ def main():
                 valid = int(cycle<1000 or cycle%605==0)
                 exc,inh = rng.randrange(256),rng.randrange(256)
                 if reset: elapsed=0
-                ticks = [int(not reset and elapsed%31200==phase) for phase in (0,17)]
+                ticks = [int(not reset and elapsed%15600==phase) for phase in (0,17)]
                 values = [int(reset),av,valid,exc,inh,*ticks]
                 for b in range(2):
                     for j,c in enumerate(bank_configs):

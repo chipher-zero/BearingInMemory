@@ -102,11 +102,11 @@ def main():
         t = times[i]
         row = int(trace['row_address'][i])
         expected_bits = expected[row]
-        # Check a 10 ns receiving aperture around the consuming edge, then
+        # Check a 20 ns receiving aperture around the consuming edge, then
         # every saved sample until row deselection (or a baseline bias fall).
         ending = np.flatnonzero((times>t) & ((trace['row_select']==0) | (trace['bias_read']==0)))[0]
         end = times[ending]
-        checks = np.r_[t-5e-9, t, t+5e-9, x['time'][(x['time']>t)&(x['time']<end)]]
+        checks = np.r_[t-10e-9, t, t+10e-9, x['time'][(x['time']>t)&(x['time']<end)]]
         raw = np.array([[ops.sample(x, q, f'v(SENSE{c})') for c in range(16)] for q in checks])
         bridge = np.array([[ops.sample(x, q, f'v(READ{c})') for c in range(16)] for q in checks])
         good = np.where(expected_bits, raw>=1.62, raw<=.18)

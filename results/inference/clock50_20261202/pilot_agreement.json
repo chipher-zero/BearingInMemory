@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "reads": 16,
+  "decisions": 256,
+  "spike_counts": [
+    4,
+    4,
+    0,
+    0,
+    4,
+    0,
+    0,
+    4,
+    2,
+    2
+  ],
+  "peak_pending": 3,
+  "common_consume_time_offset_ns": 0.0,
+  "relative_consume_schedule_matches": true,
+  "scope": "Independent actual-VHDL/Simscape and mapped-ASIC/native-SPICE 50 MHz pilots: row order, E/I decisions, public spike counts, queue and read schedule agree."
+}

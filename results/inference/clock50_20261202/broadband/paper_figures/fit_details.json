@@ -1,0 +1,118 @@
+{
+  "source_hashes": {
+    "trial_counts.npz": "9cec82f18e615b9cebfc4eaf45e85e597709cf170a150b325a80d14d10d24f66",
+    "results.json": "c96b9a54eb384ac5befb4ed841cffc859fcf61c16a7c877f16dc61cf375e43d3"
+  },
+  "model": "One OLS line y=m*theta+b per condition over the configured central interval, including zero; free intercept",
+  "statistics": "Mean and sample SD of within-trial OR-OL across all 64 test trials; equal weight per angle mean",
+  "scope": "Isolated 50 MHz fixed-weight logical acoustic model with independently GHDL-checked timing; no electrical plant or hardware accuracy claim.",
+  "interpretation": "Descriptive response fits, not held-out bearing-estimation accuracy",
+  "rendered_axes_height_over_width": [
+    1.0000000000000004,
+    1.0,
+    1.0000000000000004,
+    1.0000000000000004,
+    1.0000000000000002,
+    1.0000000000000004,
+    1.0000000000000002,
+    1.0000000000000002
+  ],
+  "fits": [
+    {
+      "case": "low_white",
+      "slope": 14.736415989159891,
+      "intercept": -7.32986111111111,
+      "r2": 0.9868866180958022,
+      "rmse_spikes": 39.71704179607773,
+      "max_residual_fraction": 0.06412171544180306,
+      "angle_min_deg": -40.0,
+      "angle_max_deg": 40.0,
+      "n_angles": 81,
+      "n_trials": 64
+    },
+    {
+      "case": "full_white",
+      "slope": 11.886680287375793,
+      "intercept": -4.280864197530867,
+      "r2": 0.9987171930602191,
+      "rmse_spikes": 9.960502885141736,
+      "max_residual_fraction": 0.02597807302805679,
+      "angle_min_deg": -40.0,
+      "angle_max_deg": 40.0,
+      "n_angles": 81,
+      "n_trials": 64
+    },
+    {
+      "case": "high_white",
+      "slope": 11.298961509146341,
+      "intercept": -2.3726851851851816,
+      "r2": 0.9939782138965643,
+      "rmse_spikes": 20.562411949807917,
+      "max_residual_fraction": 0.0371118088059329,
+      "angle_min_deg": -40.0,
+      "angle_max_deg": 40.0,
+      "n_angles": 81,
+      "n_trials": 64
+    },
+    {
+      "case": "full_pink",
+      "slope": 12.519610998193315,
+      "intercept": -5.108410493827158,
+      "r2": 0.9958175450357605,
+      "rmse_spikes": 18.970460851756453,
+      "max_residual_fraction": 0.03870405902766388,
+      "angle_min_deg": -40.0,
+      "angle_max_deg": 40.0,
+      "n_angles": 81,
+      "n_trials": 64
+    },
+    {
+      "case": "snr20",
+      "slope": 14.41978707938121,
+      "intercept": -4.405285493827159,
+      "r2": 0.9915788414810679,
+      "rmse_spikes": 31.070084906309713,
+      "max_residual_fraction": 0.05298522921342523,
+      "angle_min_deg": -40.0,
+      "angle_max_deg": 40.0,
+      "n_angles": 81,
+      "n_trials": 64
+    },
+    {
+      "case": "snr10",
+      "slope": 12.734202800361338,
+      "intercept": -0.7118055555555537,
+      "r2": 0.9963817177741601,
+      "rmse_spikes": 17.942022747164163,
+      "max_residual_fraction": 0.04411208532152365,
+      "angle_min_deg": -40.0,
+      "angle_max_deg": 40.0,
+      "n_angles": 81,
+      "n_trials": 64
+    },
+    {
+      "case": "snr0",
+      "slope": 6.952657449751579,
+      "intercept": -1.6469907407407367,
+      "r2": 0.9977740854690754,
+      "rmse_spikes": 7.67803807761785,
+      "max_residual_fraction": 0.04069385773127834,
+      "angle_min_deg": -40.0,
+      "angle_max_deg": 40.0,
+      "n_angles": 81,
+      "n_trials": 64
+    },
+    {
+      "case": "echo",
+      "slope": 10.248474198283647,
+      "intercept": -7.727044753086413,
+      "r2": 0.9851634702845019,
+      "rmse_spikes": 29.405767841798315,
+      "max_residual_fraction": 0.0629632721398079,
+      "angle_min_deg": -40.0,
+      "angle_max_deg": 40.0,
+      "n_angles": 81,
+      "n_trials": 64
+    }
+  ]
+}

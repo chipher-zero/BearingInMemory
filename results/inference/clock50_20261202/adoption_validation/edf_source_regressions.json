@@ -1,0 +1,90 @@
+[
+  {
+    "name": "neurone",
+    "command": [
+      "python3",
+      "hardware/rtl/diana_event/tb/check_model.py"
+    ],
+    "exit_code": 0,
+    "wall_s": 17.656160625992925
+  },
+  {
+    "name": "controller",
+    "command": [
+      "python3",
+      "hardware/rtl/diana_inference/tb/check_controller.py"
+    ],
+    "exit_code": 0,
+    "wall_s": 15.220216984002036
+  },
+  {
+    "name": "read_path",
+    "command": [
+      "python3",
+      "hardware/rtl/diana_crossbar/tb/check_read_path.py"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.6770871109911241
+  },
+  {
+    "name": "logical",
+    "command": [
+      "python3",
+      "hardware/rtl/diana_crossbar/tb/check_logical_inference.py"
+    ],
+    "exit_code": 0,
+    "wall_s": 14.540974859992275
+  },
+  {
+    "name": "capture",
+    "command": [
+      "python3",
+      "hardware/rtl/diana_event/tb/check_input_capture.py"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.0792965269938577
+  },
+  {
+    "name": "arithmetic",
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "studies/diana/miniaturised",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.42215346499870066
+  },
+  {
+    "name": "netlist",
+    "command": [
+      "python3",
+      "hardware/analog/sky130_8x16/check_netlist.py"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.04459926299750805
+  },
+  {
+    "name": "structure",
+    "command": [
+      "python3",
+      "verification/cosim/check_model_structure.py"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.1309933269949397
+  },
+  {
+    "name": "saved_native",
+    "command": [
+      "python3",
+      "verification/spice/readout_50mhz/check_saved.py"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.689470537006855
+  }
+]

@@ -6,15 +6,15 @@ use ieee.numeric_std.all;
 
 entity diana_crossbar_inference is
     generic (
-        ROUTE_SETUP_CYCLES : positive := 200;
-        READ_WINDOW_CYCLES : positive := 200;
-        READ_SETTLE_CYCLES : positive := 100;
+        ROUTE_SETUP_CYCLES : positive := 100;
+        READ_WINDOW_CYCLES : positive := 100;
+        READ_SETTLE_CYCLES : positive := 50;
         MIN_HOLD_CYCLES : positive := 5;
-        ROW_BREAK_CYCLES : positive := 200;
-        BIAS_SETUP_CYCLES : positive := 200;
-        RESET_RECOVERY_CYCLES : positive := 200;
+        ROW_BREAK_CYCLES : positive := 100;
+        BIAS_SETUP_CYCLES : positive := 100;
+        RESET_RECOVERY_CYCLES : positive := 100;
         QUEUE_ADDR_BITS : positive range 1 to 12 := 8;
-        LEAK_PERIOD_CYCLES : positive := 31200;
+        LEAK_PERIOD_CYCLES : positive := 15600;
         LEAK_PHASE_CYCLES : natural := 0;
         RESULT_DELAY_CYCLES : positive := 3;
         LFSR_BITS : positive range 8 to 16 := 8;
