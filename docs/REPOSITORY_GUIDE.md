@@ -1,31 +1,20 @@
-# Repository guide
+# Repository map
 
-[README.md](../README.md) introduces the implementation and saved evidence.
-[Verification](../verification/README.md) lists reproduction commands and tool
-requirements. [Claims and evidence](CLAIMS_AND_EVIDENCE.md) records the scope of
-each result.
+| Location | Reproduction role |
+| --- | --- |
+| [hardware/rtl](../hardware/rtl/README.md) | Synthesizable neurones, queue, read sequencer and GHDL checks |
+| [hardware/analog](../hardware/analog/sky130_8x16/README.md) | SKY130B schematic, netlist and electrical fixtures |
+| [models/simscape](../models/simscape/README.md) | Dynamic ReRAM plant, referenced models and physical matrix |
+| [verification](../verification/README.md) | Commands and tool requirements |
+| [results/inference](../results/inference/README.md) | Raw acoustic counts, seed schedules and RTL/plant checks |
+| [results/spice](../results/spice/sky130_8x16/README.md) | Readout traces, energy, circuit fixtures and ASIC checkpoint |
+| [studies](../studies/README.md) | Numerical selection and logical simulation libraries |
+| [applications](../applications/acoustic_localisation/README.md) | Acoustic encoding and mapping |
+| `tools/` | File-integrity and documentation audits |
+| `build/` | New run outputs and caches; ignored by Git |
 
-- `hardware/`: synthesizable VHDL, tests, xschem/SPICE hierarchy and audits.
-- `models/`: source SLX models, selected matrix and model construction tools.
-- `verification/`: logical acoustic evaluation and VHDL/Simscape integration.
-- `results/`: accepted compact evidence, raw acoustic trial counts and figures.
-- `reports/`: preserved engineering report.
-- `studies/`: DIANA selection/width studies, protocols and supporting data.
-- `applications/`: acoustic encoder and physical row/column mapping context.
-- `docs/`: operation contract, objectives, evidence index and snapshot provenance.
-- `tools/`: checksum and local-link audit.
-
-Run `python3 tools/check_repository.py` to check the exported snapshot and
-retained evidence. Fresh simulation output belongs under ignored `build/`.
-Preserve accepted measurements and source models; promote new evidence after
-review. Original result manifests and logs retain their run-time paths and
-versions, including old EDF directory names. They are provenance records;
-current executable commands live in the verification guide.
-
-## Current 50 MHz evidence
-
-The adopted datasets are versioned under results/inference/clock50_20261202/
-and results/spice/sky130_8x16/readout_50mhz_20261202/. Current runners use the
-50 MHz clock; older accepted files keep their original conditions. Large raw
-MAT/VCD files remain external; all logical count arrays and selected native
-channels/checkpoints are included for independent inspection and reanalysis.
+Use [the result-to-command map](CLAIMS_AND_EVIDENCE.md) to locate a paper result.
+[File checksums](reproduction_manifest.json) identify the distributed inputs,
+code and evidence. Dataset manifests additionally retain execution settings,
+source hashes and tool versions. Paths embedded in an executed deck are adapted
+by the reproduction runner; they are not required installation locations.

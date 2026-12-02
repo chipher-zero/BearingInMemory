@@ -1,73 +1,70 @@
-Current default is 50 MHz / 20 ns with a 6.04 us read-service interval.
+# Reproduction commands
 
-# Reproduce and inspect
+Run from the repository root. Install Python dependencies from
+[requirements-logical.txt](cosim/requirements-logical.txt); GHDL is required for
+VHDL tests. New run outputs belong under ignored `build/`.
 
-Run these commands from the BearingInMemory root. Source files remain in hardware/models;
-accepted datasets remain in results/. Fresh run outputs go to ignored build/.
+## Integrity, models and RTL
 
-## Fast checks
-
-```bash
+```sh
 python3 tools/check_repository.py
 python3 verification/cosim/check_model_structure.py
 python3 hardware/analog/sky130_8x16/check_netlist.py
+python3 hardware/rtl/diana_event/tb/check_model.py
+python3 hardware/rtl/diana_event/tb/check_input_capture.py
 python3 hardware/rtl/diana_crossbar/tb/check_read_path.py
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 hardware/rtl/diana_inference/tb/check_controller.py
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 hardware/rtl/diana_crossbar/tb/check_logical_inference.py
-```
-
-GHDL and the [logical Python dependencies](cosim/requirements-logical.txt) are
-needed for the RTL/reference tests. The model topology and SPICE graph audits
-need Python only. The independent neurone arithmetic/pipeline checks are:
-
-```bash
-python3 hardware/rtl/diana_event/tb/check_model.py
 python3 -m unittest discover -s studies/diana/miniaturised -p 'test_*.py' -v
 ```
 
-## Acoustic response
+The production top uses external read timing at 50 MHz. The controller's
+standalone fixed-timing mode is exercised separately by its unit tests.
 
-```bash
-MPLCONFIGDIR=/tmp/edf-matplotlib OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 verification/cosim/check_bearing_logical.py
-MPLCONFIGDIR=/tmp/edf-matplotlib OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 verification/cosim/check_bearing_logical.py --full --output build/verification/logical_bearing_full
+## Acoustic sweeps
+
+A small frequency check uses one retained schedule, four conditions and 19 angles:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 verification/cosim/check_frequency_gaussian.py --output build/frequency_smoke --frequencies 220 --trials 1 --angle-step 10 --workers 1
 ```
 
-The first is a coarse pilot. The second repeats the full retained schedules.
-Both keep weights fixed and neurons/queue/leakage/feedback dynamic; they are
-logical models. They produce raw OL/OR and R-L curves, trial variability and
-traffic summaries, with no fitted angle-error metric.
+Full broadband and frequency sweeps:
 
-## Electrical integration and GUI
-
-[cosim/README.md](cosim/README.md) documents MATLAB/HDL Verifier/Vivado setup.
-To reuse the committed plant and compile a fresh machine-specific HDL interface:
-
-```bash
-verification/cosim/run_cosim.sh prepare-hdl
-verification/cosim/run_cosim.sh open
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 verification/cosim/check_bearing_logical.py --full --output build/broadband --workers 6
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 verification/cosim/check_frequency_gaussian.py --output build/frequency --workers 6
 ```
 
-`prepare` also regenerates the derived SLX plant; it is not needed just to
-relocate or inspect the saved model. New caches/harnesses use
-`build/verification/cosim/`, leaving previous local runs intact.
+Each output directory must be new. Choose workers for available host resources.
+See the [broadband protocol](../results/inference/clock50_20261202/broadband/README.md)
+and [frequency protocol](../results/inference/clock50_20261202/frequency/README.md)
+for array schemas and reanalysis. Acoustic evaluation uses fixed selected
+weights with dynamic neuronal states, leakage, queues, arbitration and feedback.
 
-`plant` scans all 128 bits. `smoke` runs the 200 us actual VHDL/Simscape pilot,
-with a default 900-second simulation timeout. The saved accepted pilot took
-485 seconds on the development machine. Neither a smoke run nor a timeout
-should be confused with full acoustic electrical co-simulation.
+## Configuration selection
 
-For xschem inspection and SPICE checks, use
-[hardware/analog/sky130_8x16/README.md](../hardware/analog/sky130_8x16/README.md).
-Its PDK stays external and read-only in the EDA launcher.
+```sh
+python3 studies/diana/original_optimisation/reproduce.py --verify
+python3 studies/diana/original_optimisation/reproduce.py --workers 6
+```
 
-## Gaussian-band frequency sweep
+[Selection methods and task instructions](../studies/diana/original_optimisation/README.md)
+specify inputs, bounds, seeds and reference comparisons.
 
-See the [protocol and reproduction commands](../results/inference/clock50_20261202/frequency/README.md). The runnable sources are `cosim/check_frequency_gaussian.py` and `cosim/summarise_frequency_gaussian.py`; the saved run can be reanalysed without repeating the simulation.
+## Electrical integration and energy
 
-## Native low-voltage readout comparison
+- [VHDL/Simscape](cosim/README.md): MATLAB, Simulink, Simscape, Simscape Electrical,
+  HDL Verifier and Vivado; all-cell scan and 200 µs dynamic feedback pilot.
+- [Native SPICE/ASIC](spice/readout_50mhz/README.md): IIC-OSIC-TOOLS, external SKY130B
+  PDK, ngspice, GHDL/Yosys, Verilator and OpenROAD; 50 MHz feedback/energy pilot
+  and five read fixtures.
+- [Readout characterisation](spice/readout_characterisation/README.md): nominal
+  eight-row scan and isolated comparator TT/SS/FF tests.
 
-The [portable runners and saved-data checker](spice/readout_low_voltage/README.md) reproduce the read-only 1.8 V comparison. Retained compressed traces support exact rail-energy integration and all voltage/readiness checks without SPICE. The [operational ASIC/analogue pilot](../results/spice/sky130_8x16/inference_energy_20261201/README.md) has a separate workload and power boundary.
+Saved electrical data can be checked with Python/NumPy alone:
 
-## Adopted 1.8 V readout
-
-See the [current baseline runner](spice/readout_50mhz/README.md) and [accepted evidence](../results/spice/sky130_8x16/readout_50mhz_20261202/README.md). Historical comparison inputs are frozen separately.
+```sh
+python3 verification/spice/readout_50mhz/check_saved.py
+python3 verification/spice/readout_characterisation/check_saved.py
+```

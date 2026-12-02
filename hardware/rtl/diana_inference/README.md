@@ -1,12 +1,10 @@
 # Event-driven inference controller
 
-**2 November 2026:** the new `../diana_crossbar/diana_crossbar_inference.vhd`
-top connects this controller to a physical-read command sequencer. Its
-`EXTERNAL_READ_TIMING=true` mode waits for request acceptance, a valid read
-window and safe completion; this controller still owns the one-clock
-`column_valid` pulse. See `../diana_crossbar/README.md` for the new timing,
-ports and verification. The fixed timing described below remains the default
-(`EXTERNAL_READ_TIMING=false`) for the original software-reference tests.
+The production `diana_crossbar_inference` top enables the external read handshake.
+This controller owns `column_valid`, waits for request acceptance, qualifies one
+sample and waits for safe completion. See the [read sequencer](../diana_crossbar/README.md)
+for the 50 MHz physical-read timing. A standalone fixed-timing mode is available
+for controller unit tests.
 
 `diana_inference_controller.vhd` captures and schedules eight source-spike
 streams and sequences one settled row read at a time.
@@ -37,10 +35,8 @@ clock. Physical asynchronous spike capture/CDC belongs upstream.
 
 The array or an external digital matrix emulator supplies the sensed E/I bits.
 They must meet setup/hold at the consuming edge and be binary when qualified.
-In the original fixed-timing configuration, the controller does not generate analogue biases, programming/erase waveforms,
-FMC transactions or a break-before-make circuit. Logical row selection and
-the fixed settling/hold contract follow the application simulator; an electrical
-array driver still needs its own characterized voltage/routing implementation.
+Physical biases, voltage conversion and break-before-make routing are supplied
+by the separate read sequencer and external electrical interface.
 
 ## Event ordering and queue capacity
 
@@ -58,8 +54,7 @@ separately. A same-edge RAM write/head reload is explicitly forwarded.
 `QUEUE_ADDR_BITS=8` gives a **256-pending-event capacity**, excluding the active
 row transaction. Capacity counts individual events, not occupied mask groups.
 The tail memory is 256 by 8 bits; GHDL recognizes it as RAM. Power-of-two pointer
-wrapping is explicit. Larger queues, including the software study's 4096-event
-capacity, can be selected with `QUEUE_ADDR_BITS` up to 12.
+wrapping is explicit. Larger queues,  can be selected with `QUEUE_ADDR_BITS` up to 12.
 
 `pending_events` reports the queued event count after capture/dispatch.
 `peak_pending` includes the capture-before-dispatch occupancy, matching the
@@ -71,28 +66,14 @@ newly selected address visible after the edge.
 
 The 256-event default is an implementation choice, not a proof that every
 future workload fits. The completed acoustic software sweep observed a maximum
-of 135 pending events with the miniaturised neurones; three complete 250 ms RTL/Python episodes have also been checked. The separate frequency sweep peaks at 166 pending events.
+of 135 pending events with the selected neurones; three complete 250 ms RTL/Python episodes have also been checked. The separate frequency sweep peaks at 166 pending events.
 
 ## Read timing
 
-The standalone fixed-timing wrapper at 50 MHz uses the following reference schedule (the production external-read top has its own 6.04 us schedule):
-
-| Event | Clock relative to row launch |
-| --- | ---: |
-| Capture/select row; assert logical read enable | 0 |
-| Consume qualified E/I pairs exactly once | 300 (6 us) |
-| Report neurone results and capture resulting source feedback | 303 (60 ns after integration) |
-| Release row; launch next queued row if available | 305 (100 ns after integration) |
-
-The address and one-hot row selection remain stable through settling and hold.
-A subsequent row can launch on the same edge the previous row releases,
-matching the simulator. `column_valid` is a **synchronous clock enable** stable
-before its consuming edge, not an asynchronous acquisition clock. Sense data
-changes elsewhere in the read have no effect on neurone integration.
-
-Leakage continues on its existing independent 312-us grid, including during
-idle periods or paused row service. The wrapper retains the six-bit membrane,
-eight-bit LFSR default and selected role thresholds/gain.
+The production top uses a 4 µs active row, consumption after 3 µs and a
+2 µs programmed break, giving 6.04 µs minimum service spacing at 50 MHz.
+`column_valid` is a synchronous enable. Leakage continues independently every
+312 µs.
 
 The complete wrapper reserves one cycle of the configured result latency for
 the intermodule receiving registers: the bank uses
@@ -143,16 +124,9 @@ from the selected physical-order JSON rather than copied into production RTL.
   active reads, exact/full capacity, atomic overflow without same-edge pop
   credit, invalid sensing and post-fault event accounting. Both 16-event and
   default 256-event capacities are tested.
-- Three complete six-millisecond traces compare against the actual
-  miniaturised Python next-event engine: clean low-band noise at 0 degrees,
-  clean full-band noise at +30 degrees, and 0-dB background at -60 degrees.
-  Raw encoder times and leakage phases are explicitly quantized to the 10-ns
-  hardware clock grid. Seeds/phases differ across cases.
-- Every row dispatch, settled-column sample, public spike, result completion
-  and feedback capture is checked at its exact cycle. All ten membrane/LFSR
-  states are checked at every leak and at the end, and peak queue counts must
-  match Python. The three cases service 189, 259 and 304 reads respectively,
-  with peaks 29, 28 and 32. Every accepted event drains without a fault.
+- Trace tests check dispatch, qualified sampling, result completion and
+  feedback against a next-event model. The production physical-read traces
+  are checked by `diana_crossbar/tb/check_logical_inference.py` at 50 MHz.
 - GHDL synthesizes the standalone controller and complete wrapper, including
   the inferred 8-bit by 256-entry queue-group RAM.
 

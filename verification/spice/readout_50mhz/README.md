@@ -1,8 +1,7 @@
-# Reproduce the adopted 50 MHz native pilot
+# Reproduce the 50 MHz native pilot
 
 Run from the checkout root. The PDK stays external/read-only. Source hash checks
-reject a stale placed checkpoint. Earlier circuit/clock evidence is archived
-separately and retains its original source conditions.
+reject a stale placed checkpoint.
 
 ```sh
 python3 verification/spice/readout_50mhz/check_saved.py

@@ -1,8 +1,0 @@
-{
-  "filtered_read_verification.log.gz": "324a1c21de0182fc2e6cd0e633026e396eb30f7c02f7f987c4925c23d837466d",
-  "README.md": "cb87f70985875428a91ee8412e9ca22a6bb638dc354a35e68b53ebd62a228cca",
-  "check_sky130_driver_array_read.m": "3b257714d681beea884fba21676d910b8c514b68bf582a5cca187adb8b8f4378",
-  "check_sky130_driver_readout.m": "d1a9806658c6094d55a8084c1722bddbe2d51a8f13dd6f92c0408f722e189dd4",
-  "filtered_read_failure.json": "f7afc54f499ecc777b925fc3ee24b2b8a43f88afdb5cd321b6d2765145854a3b",
-  "SKY130_1T1R_DriverReady.slx": "2c6c645052bdbcab2e039722bfe763091aa412a9d8ef63c32382654edbfe3ad3"
-}

@@ -9,7 +9,7 @@ def integrate(t,y,a,b):
  mask=(t>a)&(t<b)
  return float(np.trapezoid(np.r_[np.interp(a,t,y),y[mask],np.interp(b,t,y)],np.r_[a,t[mask],b]))
 def main():
- manifest=json.loads((D/'promotion_manifest.json').read_text())
+ manifest=json.loads((D/'manifest.json').read_text())
  for rel,digest in manifest['retained_sha256'].items():
   assert hashlib.sha256((D/rel).read_bytes()).hexdigest()==digest,rel
  sm=json.loads((D/'source_manifest.json').read_text())

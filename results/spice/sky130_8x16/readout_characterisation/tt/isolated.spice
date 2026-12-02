@@ -1,0 +1,66 @@
+* isolated comparator: actual xschem-emitted hierarchy
+* Actual installed SKY130B TT, 300 K. Monte Carlo switches disabled.
+.param mc_mm_switch=0 mc_pr_switch=0
+.param sky130_fd_pr__nfet_g5v0d10v5__dlc_rotweak=0
+.param sky130_fd_pr__pfet_g5v0d10v5__dlc_rotweak=0
+.include /headless/pdk/share/pdk/sky130B/libs.tech/ngspice/parameters/lod.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_g5v0d10v5__tt.corner.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_g5v0d10v5__mismatch.corner.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_g5v0d10v5__tt.corner.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_g5v0d10v5__mismatch.corner.spice
+.option scale=1e-6 reltol=1e-5 abstol=1e-13 vntol=1e-7 method=gear
+.temp 26.85
+.param sky130_fd_pr__nfet_01v8__dlc_rotweak=0
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_01v8__tt.corner.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_01v8__mismatch.corner.spice
+.param sky130_fd_pr__pfet_01v8__dlc_rotweak=0
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8__tt.corner.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8__mismatch.corner.spice
+
+
+
+.subckt lv18_cc50 INP INN OUT VDD VSS
+*.iopin INP
+*.iopin INN
+*.iopin OUT
+*.iopin VDD
+*.iopin VSS
+XM1 N1 INN TAIL VDD sky130_fd_pr__pfet_01v8 L=1 W=20 m=1 ad=6 as=6 pd=40.6 ps=40.6 nrd=0 nrs=0
+XM2 N2 INP TAIL VDD sky130_fd_pr__pfet_01v8 L=1 W=20 m=1 ad=6 as=6 pd=40.6 ps=40.6 nrd=0 nrs=0
+XM3 N1 N1 VSS VSS sky130_fd_pr__nfet_01v8 L=1 W=10 m=1 ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0
+XM4 N2 N1 VSS VSS sky130_fd_pr__nfet_01v8 L=1 W=10 m=1 ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0
+XM5 TAIL BIAS VDD VDD sky130_fd_pr__pfet_01v8 L=1 W=14 m=1 ad=4.2 as=4.2 pd=28.6 ps=28.6 nrd=0 nrs=0
+XM6 OUT N2 VSS VSS sky130_fd_pr__nfet_01v8 L=1 W=10 m=10 ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0
+XM7 OUT BIAS VDD VDD sky130_fd_pr__pfet_01v8 L=1 W=7 m=10 ad=2.1 as=2.1 pd=14.6 ps=14.6 nrd=0 nrs=0
+XM8 BIAS BIAS VDD VDD sky130_fd_pr__pfet_01v8 L=1 W=7 m=1 ad=2.1 as=2.1 pd=14.6 ps=14.6 nrd=0 nrs=0
+RBIAS BIAS VSS 220k
+CC N2 OUT 5e-14
+.ends
+
+
+VREF_margin18m REF_margin18m 0 .020
+VIN_margin18m IN_margin18m 0 PULSE(.002 0.038 2u 1n 1n 2u 4u)
+VDD_margin18m_5_lv18_cc50 VDD_margin18m_5_lv18_cc50 0 1.8
+Xmargin18m_5_lv18_cc50 IN_margin18m REF_margin18m OUT_margin18m_5_lv18_cc50 VDD_margin18m_5_lv18_cc50 0 lv18_cc50
+CL_margin18m_5_lv18_cc50 OUT_margin18m_5_lv18_cc50 0 5f
+VDD_margin18m_50_lv18_cc50 VDD_margin18m_50_lv18_cc50 0 1.8
+Xmargin18m_50_lv18_cc50 IN_margin18m REF_margin18m OUT_margin18m_50_lv18_cc50 VDD_margin18m_50_lv18_cc50 0 lv18_cc50
+CL_margin18m_50_lv18_cc50 OUT_margin18m_50_lv18_cc50 0 50f
+VREF_cell250m REF_cell250m 0 .020
+VIN_cell250m IN_cell250m 0 PULSE(.002 0.25 2u 1n 1n 2u 4u)
+VDD_cell250m_5_lv18_cc50 VDD_cell250m_5_lv18_cc50 0 1.8
+Xcell250m_5_lv18_cc50 IN_cell250m REF_cell250m OUT_cell250m_5_lv18_cc50 VDD_cell250m_5_lv18_cc50 0 lv18_cc50
+CL_cell250m_5_lv18_cc50 OUT_cell250m_5_lv18_cc50 0 5f
+VDD_cell250m_50_lv18_cc50 VDD_cell250m_50_lv18_cc50 0 1.8
+Xcell250m_50_lv18_cc50 IN_cell250m REF_cell250m OUT_cell250m_50_lv18_cc50 VDD_cell250m_50_lv18_cc50 0 lv18_cc50
+CL_cell250m_50_lv18_cc50 OUT_cell250m_50_lv18_cc50 0 50f
+.control
+save v(OUT_margin18m_5_lv18_cc50) i(VDD_margin18m_5_lv18_cc50) v(OUT_margin18m_50_lv18_cc50) i(VDD_margin18m_50_lv18_cc50) v(OUT_cell250m_5_lv18_cc50) i(VDD_cell250m_5_lv18_cc50) v(OUT_cell250m_50_lv18_cc50) i(VDD_cell250m_50_lv18_cc50)
+tran 5e-10 9e-06 0 5e-10
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+wrdata /foss/designs/build/readout_1v8_20261201/tt/comparison_step0.5.csv v(OUT_margin18m_5_lv18_cc50) i(VDD_margin18m_5_lv18_cc50) v(OUT_margin18m_50_lv18_cc50) i(VDD_margin18m_50_lv18_cc50) v(OUT_cell250m_5_lv18_cc50) i(VDD_cell250m_5_lv18_cc50) v(OUT_cell250m_50_lv18_cc50) i(VDD_cell250m_50_lv18_cc50)
+quit
+.endc
+.end

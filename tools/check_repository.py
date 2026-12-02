@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Check relocated immutable evidence and local Markdown navigation.
+"""Check supplied immutable evidence and local Markdown navigation.
 
-Uses only the Python standard library. Original evidence manifests keep their
-run-time paths; results/integrity.json is the current-layout checksum index.
+Uses only the Python standard library. Dataset manifests retain execution
+settings; results/integrity.json indexes the distributed evidence.
 """
 from hashlib import sha256
 import json
@@ -19,13 +19,13 @@ def main():
         path = ROOT/relative
         assert path.is_file(), f'Missing retained asset: {relative}'
         assert sha256(path.read_bytes()).hexdigest() == expected, f'Changed retained asset: {relative}'
-    snapshot = json.loads((ROOT/'docs/public_snapshot_manifest.json').read_text())
+    snapshot = json.loads((ROOT/'docs/reproduction_manifest.json').read_text())
     for relative, expected in snapshot['files'].items():
         path = ROOT/relative
-        assert path.is_file(), f'Missing snapshot file: {relative}'
-        assert sha256(path.read_bytes()).hexdigest() == expected, f'Changed snapshot file: {relative}'
+        assert path.is_file(), f'Missing reproduction file: {relative}'
+        assert sha256(path.read_bytes()).hexdigest() == expected, f'Changed reproduction file: {relative}'
     files = [ROOT/'README.md']
-    for folder in ('docs','hardware','models','verification','results','reports','studies','applications'):
+    for folder in ('docs','hardware','models','verification','results','studies','applications'):
         files.extend((ROOT/folder).rglob('*.md'))
     errors = []
     links = 0

@@ -1,7 +1,0 @@
-{
-  "verification/spice/readout_low_voltage/array_compare.py": "c703ee71719ba3934549a1fb70eb1ee47870abc203a2c431f363bfa133c34799",
-  "verification/spice/readout_low_voltage/README.md": "3c3358ee1ad2f4701c4516c93f179a655c8030be565cc3d8afce8c9731ee2093",
-  "verification/spice/readout_low_voltage/summarise.py": "3bd20fd014083e0a9cb391923fb5a26f7a9e484009e4f74d62c4a3fda25944e1",
-  "verification/spice/readout_low_voltage/compare.py": "e151497f22c6288ed1997904f8c2a19f242917b220b4ed1c327a0cc842bc51c7",
-  "verification/spice/readout_low_voltage/check_saved.py": "d323732518f0e353d81fe1541902d1c531555575810b80e164b7bdb151a19dce"
-}

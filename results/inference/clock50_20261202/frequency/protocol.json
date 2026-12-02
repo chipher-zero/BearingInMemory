@@ -498,13 +498,5 @@
     "studies/diana/ternary_six/noise_twin.py": "c53cfc49650ee6ab797130d4a0d2d13872f392a7e957bdbbd38be315b96a8d6a",
     "studies/diana/miniaturised/engine.py": "cfe64bae648b8e99fc34a1744e839c8c18fbee95b0a26701aa152e3b36852522",
     "studies/diana/lfsr_width/engine_8bit.py": "012ca74197a56bbb501cab248e7bbaddc617fca43e2abd12e8ccd2e2b592f15a"
-  },
-  "metadata_correction": {
-    "reason": "Replace inherited baseline date/production-scope literals with the actual isolated execution context.",
-    "executed_original": "protocol.executed.json",
-    "previous": {
-      "date": "2026-11-30",
-      "scope": "Exploratory fixed-weight logical acoustic model; no electrical co-simulation."
-    }
   }
 }

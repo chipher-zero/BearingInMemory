@@ -1,6 +1,6 @@
-# Adopted 50 MHz / 1.8 V native readout evidence
+# 50 MHz / 1.8 V native readout evidence
 
-Fresh 200 us live ngspice/Verilator feedback pilot and placed SKY130B HD ASIC
+A 200 us live ngspice/Verilator feedback pilot and placed SKY130B HD ASIC
 Liberty/VCD estimate. Readout: 1.8 V, 50 fF; routing: 3.3 V; held read bias:
 0.5 V. Six 20 ns strobes per ear, 12.5 us spacing, 100 ns reset, 16 reads.
 No clock gating, SRAM macro, comparator power gating or output latch is assumed.

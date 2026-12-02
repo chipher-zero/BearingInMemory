@@ -1,11 +1,9 @@
 # Device and system models
 
-[simscape/](simscape/README.md) contains the preserved source SLX models,
-selected localisation matrix, native construction scripts and topology audits.
-The models remain together so referenced subsystems resolve by name.
+[Simscape models](simscape/README.md) include the dynamic ReRAM cell, referenced
+array/routing subsystems, inference plant and physical connectivity matrix.
+Keep the SLX files together so referenced subsystems resolve by name.
 
-The repository reorganisation does not change SLX bytes, weights or equations.
-The current executable co-simulation workflow is in
-[verification/cosim/](../verification/cosim/README.md). Earlier construction
-checks can require the sibling CBRAM_Crossbar checkout and original local
-build checkpoints; their dependency is documented with those tools.
+[Dynamic integration](../verification/cosim/README.md) supplies the runnable
+plant/HDL harness; the [structure audit](../verification/cosim/check_model_structure.py)
+checks cell parameters, topology, matrix, filtering and read-reference wiring.

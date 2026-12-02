@@ -1,16 +1,8 @@
 {
-  "description": "Original numerical selection source, required inputs, historical reference outputs and verified execution evidence.",
+  "description": "Checksummed numerical selection inputs, source, task instructions and reference results.",
   "files": {
-    "README.md": "500f62ea664d3d87ea5d5d550b5db65539f999ccfe6e3316ccc91300fb06e90b",
-    "evidence/20261124/comparison.json": "bdded6ea82aa8269d2d4ffc6e5c7fd1c6907bd091c777cfeb6e16f57bb27fa6d",
-    "evidence/20261124/current_paper_replay_results.json": "4c31bd93eb52a0b4958e3310906f0969aae7dc6b4f1e8b9903e99fa40655803a",
-    "evidence/20261124/launcher_verification.json": "5e176519e2cc0cfcdf5136480509c1baca693cf5cc9c46f16da08ac79a689742",
-    "evidence/20261124/mirrored_linear_8x/summary.json": "dfc27ca63b91a0b06dc7db439a8092734ec3e1eb2947d9b5cf688e8fe424182b",
-    "evidence/20261124/recovered_configuration.json": "20317a52a07905d4c40d6637058e2eb43bbfb3b60fd8382ea673063befffdee1",
-    "evidence/20261124/run_record.json": "fd3eb72daf1faae0cad58379ce204c02a94e1c903048f6263c91dffee01f3f72",
-    "evidence/20261124/stage1.log": "0a4150ae653efb00909080a95d1592f31410163a261e8ce44c166d8d8e65c1fa",
-    "evidence/20261124/stage2.log": "d7b5650dde8c8af66e8c1b592b4ba60cbb391637daedc3a2242f308cd8b347c0",
-    "evidence/20261124/stochastic_noise/summary.json": "6d1c9341ba505402b5cd92ca3ce99ee9205bb52b8bc67958ce397387f3835f76",
+    "PROMPT.md": "9ee7a36a18d94a53f17db2d6af31b030c39342047e91f884742b53bb387ed3d0",
+    "README.md": "eb9da3e53014f049d6ae66f3f8ec74b5d38b9147cb03d2f0e10e34176e11cf0e",
     "inputs/experiments/diana/identical_neurones/model.py": "ed09f010fdef449c9f610ee6bd2a5e0b9dd8b3e68b33fe67bc811fcdd4793789",
     "inputs/experiments/diana/ternary_six/activity_sweep.py": "4b50c87d25e4372992268986de94d64bfd8ed68a5e43d291ecf6e49ddc7e2ca6",
     "inputs/experiments/diana/ternary_six/decoder.py": "97ac1b2d0efae6b247eef55a1dfa077e66f75e8a8d61deefb18203c33809266a",
@@ -34,6 +26,6 @@
     "reference/stochastic_noise/protocol.json": "7d297c61374ae73444eb98dd20a90479616bb28896db4e730438540ea61a0f60",
     "reference/stochastic_noise/selection.json": "f6c8c0928b79c552085f7105c2b960e1bc9f1779420670612af34a81e588b2f0",
     "reference/stochastic_noise/summary.json": "b7320441889e486604b623c75578df129ce1cfe3c3dc250e2f8f1547260182b9",
-    "reproduce.py": "bd362ed43863162f3076c6ec5bf3da2960b809c022aeb683f4f82fffc8e0ee2c"
+    "reproduce.py": "13b84808f44c8fc01e2a4934627832630d5c043a8cebb764af76621855556fcf"
   }
 }

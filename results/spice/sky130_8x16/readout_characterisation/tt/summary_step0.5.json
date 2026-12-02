@@ -1,0 +1,54 @@
+[
+  {
+    "corner": "tt",
+    "input": "margin18m",
+    "load_fF": 5,
+    "variant": "lv18_cc50",
+    "supply_V": 1.8,
+    "rise_valid_ns": 593.5013501807792,
+    "fall_valid_ns": 357.46091636702323,
+    "cycle4us_energy_pJ": 206.9754104215618,
+    "mean_power_uW": 51.74385260539045,
+    "output_min_V": 0.002206155757169,
+    "output_max_V": 1.800650652112
+  },
+  {
+    "corner": "tt",
+    "input": "margin18m",
+    "load_fF": 50,
+    "variant": "lv18_cc50",
+    "supply_V": 1.8,
+    "rise_valid_ns": 594.0618684397504,
+    "fall_valid_ns": 357.90466310258677,
+    "cycle4us_energy_pJ": 206.98188198732097,
+    "mean_power_uW": 51.74547049683025,
+    "output_min_V": 0.002206152661623,
+    "output_max_V": 1.800650648191
+  },
+  {
+    "corner": "tt",
+    "input": "cell250m",
+    "load_fF": 5,
+    "variant": "lv18_cc50",
+    "supply_V": 1.8,
+    "rise_valid_ns": 107.44669803774401,
+    "fall_valid_ns": 367.4429151053057,
+    "cycle4us_energy_pJ": 176.42357231361598,
+    "mean_power_uW": 44.105893078404,
+    "output_min_V": 0.002015253155404,
+    "output_max_V": 1.801180037522
+  },
+  {
+    "corner": "tt",
+    "input": "cell250m",
+    "load_fF": 50,
+    "variant": "lv18_cc50",
+    "supply_V": 1.8,
+    "rise_valid_ns": 108.2439645307537,
+    "fall_valid_ns": 367.8864523350802,
+    "cycle4us_energy_pJ": 176.43752879234495,
+    "mean_power_uW": 44.10938219808624,
+    "output_min_V": 0.002015259238943,
+    "output_max_V": 1.801160949636
+  }
+]

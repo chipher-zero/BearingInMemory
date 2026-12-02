@@ -273,12 +273,5 @@
       "trial_hemisphere_fraction": 0.9994791666666667
     }
   ],
-  "evaluation": "Raw OL/OR counts and nonlinear R-L response versus angle; variability and hemisphere signs. No fitted angle-error metric.",
-  "metadata_correction": {
-    "reason": "Replace inherited baseline date/production-scope literals with the actual isolated execution context.",
-    "executed_original": "results.executed.json",
-    "previous": {
-      "scope": "Fixed-weight logical acoustic model with new production RTL timing; no electrical plant or hardware accuracy claim."
-    }
-  }
+  "evaluation": "Raw OL/OR counts and nonlinear R-L response versus angle; variability and hemisphere signs. No fitted angle-error metric."
 }

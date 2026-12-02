@@ -1,12 +1,6 @@
 # Event-driven binary DIANA neurones
 
-This implementation follows EDF's **DIANA: stochastic leakage and noise,
-physical-order rerun, 28 October 2026**, pages 1, 2 and 5. The selected
-configuration is the stochastic alternative. A matched width check on
-29 October supports an **8-bit LFSR default**; the 16-bit mode remains available
-to reproduce the original study. See [the width comparison](../../../studies/diana/lfsr_width/README.md).
-The archived deterministic
-12/3/1, gain-1, 416-us configuration is a comparison, not the new RTL default.
+The bank contains two auditory, six internal and two output neurones.
 
 ## Selected parameters
 
@@ -27,8 +21,7 @@ The archived deterministic
 | Reported spike latency | 60 ns after event acceptance |
 | Raw spike duration | 20 ns |
 
-All ten neurones share gain and leakage parameters. Thresholds differ by role;
-the earlier identical-neurone experiment is not this selected configuration.
+All ten neurones share gain and leakage parameters; thresholds differ by role.
 Distinct LFSR seeds do not imply statistically independent random streams.
 The default nonzero LFSR traverses 255 states, repeating every 79.56 ms.
 Its exact full-period leak fraction is 223/255 = 87.45098%, compared with
@@ -77,16 +70,16 @@ allowed nominal interval 0.125..0.875: thresholds 32..224 with eight bits or
 16-bit recurrence uses old bits 15,13,12,10 XOR into bit 0. `LEAK_PROB` defaults
 to 7/8 of the width's code range; explicitly supplied seeds must match its
 width and be nonzero. Membrane and LFSR outputs are debug state at the
-current edge, not historical state delayed with `event_done`.
+current edge, not state delayed with `event_done`.
 
 The membrane and its output are **six bits**, while the default LFSR is eight.
 For the selected parameters the stored membrane stays in -16..+6 and the
-event intermediate stays in -18..+8. Thus the original int16 reference never
+event intermediate stays in -18..+8. Thus the integer reference never
 reaches saturation, and narrowing storage preserves its behaviour. Across ten
-neurones this specifies 60 membrane state bits instead of 160; final mapped
+neurones this specifies 60 membrane state bits ; final mapped
 cell/LUT savings depend on the implementation tools.
 
-The configurable core now restricts thresholds, gains and leak steps to 1..31,
+The configurable core restricts thresholds, gains and leak steps to 1..31,
 and the floor to -32..0. A seven-bit combinational intermediate safely handles
 the full supported parameter range (including a floor-minus-gain excursion
 below -32) before narrowing. This guard bit is not additional membrane state.
@@ -126,7 +119,7 @@ Seeds remain attached to logical IDs, using the software expression
 `((BASE_SEED + 7919*j - 1) mod (2**LFSR_BITS-1)) + 1`. `BASE_SEED=44257` is a reproducible
 default, not a seed selected by the study; its calibration/test schedules use
 multiple seeds and leak phases. Configure those and select `LFSR_BITS=16`
-when replaying an original trial. With the default base seed, node zero starts
+for the sixteen-bit reference tests. With the default base seed, node zero starts
 at 142 (hex 8E) in eight-bit mode and 44257 (hex ACE1) in sixteen-bit mode.
 
 ## Controller and front-end contract
@@ -179,26 +172,8 @@ parameters/mapping. Temporary vectors/netlists remain outside the repositories.
   period, selected physical destination mapping and distinct logical seeds.
 - GHDL synthesis of the core, timer and complete bank for both widths, checking
   six-bit membrane and 8/16-bit LFSR signals in the synthesized core.
-- Matched acoustic comparison: mean absolute bearing error 14.297315 degrees
-  with 16 bits and 14.295105 degrees with eight. Largest condition-level
-  increase: 0.053648 degree; all captured events serviced. These are reused
-  synthetic trial schedules, not a fresh independent validation set.
-
 These are functional and synthesis checks. They do not establish acoustic
 system equivalence, physical sensor behaviour, FPGA timing closure or ASIC
 sign-off. Replaying the full acoustic model additionally requires the matching
 controller, event timing and queue semantics. Integer-nanosecond software
 arrivals must be quantized/captured explicitly in the hardware clock domain.
-
-Authoritative software inputs in this EDF checkout:
-
-- `studies/diana/ternary_six/stochastic_noise/symmetric_order/selected_setup.json`
-- `studies/diana/ternary_six/stochastic_noise/symmetric_order/output/pdf/diana_stochastic_leak_noise_study.pdf`
-- `studies/diana/identical_neurones/model.py`: state operations and timing defaults
-- `studies/diana/ternary_six/model.py`: event-before-leak engine order
-- `studies/diana/ternary_six/optimise_activity.py`: selected role vector/call path
-
-EDF contains no previous neurone HDL source files to relocate. Its old generated
-Vivado/XSim outputs were already archived under `build/legacy/hdl/DIANA/` during
-the 28 October reorganisation and remain there. They are recovery artifacts,
-not a reproducible source build. Other repositories are outside this change.

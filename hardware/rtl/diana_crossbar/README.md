@@ -11,7 +11,7 @@ output latch, comparator power gating, MCU, write or erase executor is added.
 - `diana_crossbar_inference.vhd`: the top-level connection between that reader,
   the event controller and the ten-neurone bank.
 - `../diana_inference/diana_inference_controller.vhd`: the existing event queue
-  and arbiter, extended with an optional read handshake.
+  and arbiter, with the read handshake.
 - `tb/check_read_path.py`: reproducible simulation and synthesis checks.
 - `../../analog/sky130_8x16/verify_rtl_read.py`: replay of actual VHDL-generated
   controls through the existing native transistor-level array hierarchy.
@@ -22,16 +22,10 @@ replacement for those analogue circuits.
 
 ## Who tells the neurones to consume?
 
-The inference controller already did this with `column_valid`; that signal
-and the neurone acceptance mechanism are retained. Previously the controller
-counted 600 clocks, qualified one sample and released the logical row five
-clocks later. That countdown did not execute the physical read operation.
-
-The new top sets `EXTERNAL_READ_TIMING=true`. The same controller now requests
-a read, waits for the sequencer's valid window, issues `column_valid` once,
-and waits for operation completion. Queue capture, oldest-first ordering,
-round-robin resolution of same-clock ties, repeated spikes and feedback mapping
-retain their existing implementations.
+The inference controller requests a read, waits for the sequencer's valid window,
+issues `column_valid` once and waits for completion. `EXTERNAL_READ_TIMING=true`
+is selected by the production top. Capture, oldest-first ordering, round-robin
+tie resolution and feedback remain active throughout service.
 
 ```mermaid
 flowchart LR
@@ -104,13 +98,9 @@ row: back-to-back row acceptances are 6.04 us apart (about 165,563 reads/s).
 Reset recovery and initial bias setup each take 2 us once at startup. These
 are cycle counts; recalculate for a different clock or physical interface.
 
-The previous PDF's 50 us read pulses/20 us setup were tested operating
-conditions, not measured minimums. Its comparator wake-up measurements also
-do not establish mux/selector settling. The new profile is checked with the
-actual retained 1 us driver filters, 100 ns command slews, ReRAM states,
-routing and continuous op-amp comparators. It is a schematic-level operating
-profile, not a minimum-delay or process-yield claim. Programming/erase
-specifications are unchanged.
+The profile is checked with 1 us driver filters, 100 ns command slews,
+dynamic ReRAM states and continuous comparators. It is a schematic-level
+operating profile, not a minimum-delay or process-yield claim.
 
 Keeping the bias fixed avoids repeated charge/discharge transitions. Total
 energy still depends on the real DAC/buffer's static current and event rate;
@@ -175,21 +165,12 @@ the break and reports completion, but accepts no more operations until reset.
 The bias remains at the read level with all rows off. No invalid
 read is reported as a delivered event.
 
-## Compatibility and verification limits
+## Verification
 
-The existing two inference entities retain fixed timing by default:
-`EXTERNAL_READ_TIMING=false`. Existing users can reproduce the old software
-reference. Use `diana_crossbar_inference` for the new physical read handshake;
-do not wire the legacy logical row enable directly to the analogue driver.
-
-The adopted 50 MHz schedule has fresh full broadband and frequency sweeps,
-three short RTL/Python traces and three 250 ms RTL/Python audits. Counts,
-queue occupancy, read timing and energy are measured for that configuration;
-older results retain their historical timing. Accepted current evidence is in
-`results/inference/clock50_20261202/` and
-`results/spice/sky130_8x16/readout_50mhz_20261202/`.
-Open-loop SPICE replay validates electrical decisions for the recorded control
-trace; it is not a closed-loop analogue/neurone co-simulation or tapeout signoff.
+The production top uses the physical read handshake. The separate fixed-timing
+controller mode supports digital unit tests. Use the top-level crossbar entity
+for electrical integration. Results are in `results/inference/clock50_20261202/`
+and `results/spice/sky130_8x16/readout_50mhz_20261202/`.
 
 Run from the EDF root:
 
@@ -200,82 +181,8 @@ hardware/analog/sky130_8x16/run_eda.sh python3 verify_rtl_read.py --fixture chec
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 hardware/rtl/diana_inference/tb/check_controller.py
 ```
 
-Digital tests cover normal/opposite/repeated rows, request and readiness
-backpressure, missing acknowledgement, invalid/nonbinary sense, service pause,
-overflow, reset in setup/read/break, and earliest/latest legal consume edges.
-They check exact row-active/setup/break lengths, route stability, one-time
-integration using the actual neurone RTL and safe completion. A complete top
-check exercises auditory input -> source spike -> read -> live E/I -> OL spike.
-The exported control trace reads all eight rows twice. GHDL also synthesizes
-the reader and complete top, including the queue RAM.
-
-Evidence is retained under `build/verification/read_path/`: VCD, CSV controls,
-synthesis output and SPICE decks/logs/traces/results. Digital response fixtures are
-explicitly test-only. The SPICE programmed-state fixture reconstructs per-row
-filament values measured after actual programming in the previous report;
-it does not claim to replay the programming operations or a saved full analogue
-operating point. The separate checkerboard fixture tests opposite decisions
-on consecutive rows. Behavioural ReRAM and ideal driver limitations remain.
-
-The earlier pulsed-bias trial remains separately under `build/crossbar_read/`.
-It is not the selected inference sequence. The final controls keep the read
-bias/reference fixed and use the existing row muxes and NMOS selectors for
-isolation, as requested during review.
-
-## Measured checkpoint, 2 November 2026
-
-All five held-bias SPICE replays passed, each checking 16 reads of 16 columns:
-
-| Fixture | SKY130 corner / temperature | Correct decisions | Minimum input margin |
-| --- | --- | ---: | ---: |
-| Previously programmed row states | TT / 26.85 C | 256 / 256 | 17.962 mV |
-| Opposite checkerboard rows | TT / 26.85 C | 256 / 256 | 17.976 mV |
-| Previously programmed row states | SS / -40 C | 256 / 256 | 17.966 mV |
-| Opposite checkerboard rows | FF / 125 C | 256 / 256 | 17.957 mV |
-| Selected localisation initial states | TT / 26.85 C | 256 / 256 | 17.965 mV |
-
-All use 3.3 V supply, 20 ns maximum SPICE step, 100 ns command slews and the
-unchanged 1 us filters. Raw op-amp levels must be <=0.33 V or >=2.97 V with
-the correct decision across a +/-5 ns consumption aperture and through the
-remaining selected-row interval. The check also verifies digital decisions,
-E/I mapping and signed BL-minus-reference margins. Maximum observed filament
-change was 6.676e-7 nm at saved precision; this short-run model result does not
-establish physical read-disturb endurance.
-
-Nominal latest all-column raw validity was 0.767 us after row selection in
-the programmed-state fixture, compared with the chosen 3 us consuming edge.
-These saved-sample measurements do not establish minimum full-array timing or
-statistical yield. The three process corners above are selected screens,
-not a complete PVT/mismatch sweep.
-
-Digital checks and synthesis passed, including the shared phase counter and
-unchanged control-trace hash. The previous fixed-timing inference regressions
-also passed (189 / 259 / 304 serviced reads in the three reference traces).
-See `build/verification/read_path/verification_summary.json` and
-`evidence_manifest.json` for measured results and file hashes. The inspected
-waveform is `read_timing.png`; `read_path.vcd` contains the directed RTL trace.
-
-The fifth fixture directly initializes the selected 38-LRS/90-HRS matrix;
-it does not pulse-program it. Compact portable results and the control CSV
-are versioned under `../../../results/spice/sky130_8x16/`.
-
-The window comparisons use a counter starting at zero, so `>=N-1` makes valid
-available before the Nth consuming edge. Both sequencer and controller observe
-the acknowledgement on that same edge. The controller's transition from
-`WAIT_READ` to `WAIT_COMPLETE` prevents another delivery; no extra E/I register
-or delayed valid pipeline is inserted.
-
-## Functional acoustic checks with this timing
-
-`tb/check_logical_inference.py` runs the actual production read top with a
-delayed test-only matrix fixture. Three complete acoustic traces service
-190 / 259 / 304 reads and match the Python next-event engine exactly at every
-dispatch, consume and spike. Membranes, LFSRs, feedback, row timing and drain
-are checked too. Python uses 3020 ns from dispatch to consume and another
-3020 ns to the next queued dispatch; row acceptance is one clock after dispatch.
-
-The [co-simulation workspace](../../../verification/cosim/README.md) documents the
-actual electrical plant harness and the full fixed-weight logical acoustic
-response sweep. That sweep reports raw nonlinear OL/OR and R-L curves with
-variability, without a fitted angle-error metric. Its electrical abstraction
-and the separate SPICE timing evidence remain explicitly labelled.
+Digital tests cover normal/opposite/repeated rows, backpressure, missing
+acknowledgement, invalid/nonbinary sense, pause, overflow and reset during each
+read phase. They check setup/active/break lengths, stable routes, exactly one
+integration and safe completion. The [native fixtures](../../../results/spice/sky130_8x16/readout_50mhz_20261202/README.md)
+report voltage margins, readiness and all 1,280 decisions for the same schedule.

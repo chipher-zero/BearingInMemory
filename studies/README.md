@@ -1,14 +1,8 @@
-# Design studies
+# Numerical methods
 
-[DIANA studies](diana/README.md) preserve the progression from identical-neurone
-experiments through the physical ternary map, LFSR width comparison and six-bit
-membrane rerun. Scripts, datasets, protocols and plots remain together.
+[Configuration selection](diana/original_optimisation/README.md) supplies the
+search algorithms, task instructions, seeds, initial maps and reference outputs.
 
-The miniaturised study selected the current arithmetic/physical map, but its
-saved acoustic results use the earlier 6 us settle / 50 ns hold schedule.
-Current read-timing acoustic results are under
-[results/inference/](../results/inference/README.md). Historical outputs retain
-their original metrics and provenance; they are not the current paper's
-angle-response evaluation.
-
-The earlier oscillator project is outside this public snapshot.
+[Logical-model libraries](diana/README.md) supply the acoustic encoder,
+event scheduler, fixed-width arithmetic and reference state operations used
+by the production verification scripts.

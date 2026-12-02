@@ -54,7 +54,7 @@ def main():
             for name in ['membranes','lfsrs']:assert int(r[name],16)==int(match[name],16)
             if int(r['valid']):
                 for name in ['exc','inh']:assert int(r[name])==int(match[name])
-    assert (OUT/'reference.csv').read_bytes()==(OUT/'reference.before.csv').read_bytes()
+    assert (OUT/'reference.csv').read_bytes()==(ROOT/'results/spice/sky130_8x16/readout_50mhz_20261202/reference.csv').read_bytes()
     t,x,p=load_analogue('active');ti,xi,pi=load_analogue('idle')
     ap=asic_power('active');ip=asic_power('idle')
     starts=[];previous=0

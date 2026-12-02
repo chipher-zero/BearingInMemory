@@ -23,7 +23,7 @@ def main():
   if src.suffix=='.py' and src.name!='setup.py':shutil.copy2(src,out/src.name)
  for name in ['hd_placed.v','hd_placed.odb']:
   with gzip.open(EVIDENCE/(name+'.gz'),'rb') as f:(out/name).write_bytes(f.read())
- for name in ['reference.csv','reference.before.csv','place_hd.log','place_hd.tcl','power_placed_active.tcl','power_placed_idle.tcl']:
+ for name in ['reference.csv','place_hd.log','place_hd.tcl','power_placed_active.tcl','power_placed_idle.tcl']:
   text=(EVIDENCE/name).read_text().replace('/foss/designs/build/native50',str(out))
   (out/name).write_text(text)
  subprocess.run(['python3',str(out/'prepare.py')],check=True)

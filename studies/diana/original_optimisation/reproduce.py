@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Repeat the preserved two-stage DIANA search in a new build directory.
 
-Historical source bytes and input protocols are verified before copying. The
+Selection source bytes and input protocols are verified before copying. The
 optimisers write beside their own source, so they must never run in inputs/.
 Each invocation reserves a fresh output directory and preserves failures.
 """
@@ -54,7 +54,7 @@ def prepare(output, workers):
         'workers': workers, 'python': sys.version,
         'bundle_manifest_sha256': digest(HERE/'manifest.json'),
         'input_sha256': {k: v for k, v in manifest['files'].items() if k.startswith('inputs/')},
-        'scope': 'Historical warm-started numerical reproduction; no accepted evidence is edited.',
+        'scope': 'Warm-started numerical selection; no accepted evidence is edited.',
     }
     save(output/'run_record.json', record)
     return record
@@ -89,10 +89,10 @@ def compare(output):
         'destinations': ['OL','N1','N2','N3','N6','N5','N4','OR'],
         'weights': weights, 'binary_columns': binary, 'parameters': parameters,
         'active_connections': sum(map(sum, binary)), 'matches_figure2': match,
-        'arithmetic': 'Historical 16-bit selection. Later 8-bit leakage threshold is leak_prob/256.',
+        'arithmetic': 'Selection uses 16-bit arithmetic; the 8-bit implementation threshold is leak_prob/256.',
     })
     exact = match and all(all(checks.values()) for checks in results.values())
-    save(output/'comparison.json', {'historical_stages': results,
+    save(output/'comparison.json', {'selection_stages': results,
                                    'physical_matrix_matches': match, 'all_checks_passed': exact})
     return exact
 
@@ -145,7 +145,7 @@ def main():
         save(output/'run_record.json', record)
         if not exact:
             raise RuntimeError('Reproduction differs; inspect comparison.json. No accepted result was replaced.')
-        print('PASS: both historical stages and the 38-connection physical matrix reproduce exactly.', flush=True)
+        print('PASS: both selection stages and the 38-connection physical matrix reproduce exactly.', flush=True)
     except BaseException as error:
         record.update(status='stopped or failed; evidence preserved', error=str(error))
         save(output/'run_record.json', record)

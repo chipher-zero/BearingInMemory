@@ -1,9 +1,0 @@
-{
-  "passed": true,
-  "frequency_hz": 220,
-  "conditions": 4,
-  "trials": 1,
-  "angles": 19,
-  "evaluations": 76,
-  "counts_and_traffic_match_retained_50mhz": true
-}

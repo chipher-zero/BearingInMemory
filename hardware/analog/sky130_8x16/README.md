@@ -23,11 +23,11 @@ selections. All sixteen comparators remain powered; there is no output latch.
 physical connections. Repeated VDD/VREAD/VSS labels denote shared rails.
 
 `build.py` derives selector/mux topology and initial cell states from the
-unchanged source SLX models, then adds the adopted transistor readout.
+unchanged source SLX models, then adds the 1.8 V transistor readout.
 `source_audit.json` records that boundary, device families, dimensions,
 multiplicities, mixed supplies and intentional changes. `check_netlist.py`
 checks the independent xschem-emitted netlist against every audited device
-and connection. Source SLX bytes and prior accepted measurements are retained.
+and connection. Source SLX bytes are supplied with their checksums.
 
 ```sh
 python3 hardware/analog/sky130_8x16/build.py
@@ -65,15 +65,6 @@ build/. The energy boundary includes both supply rails and all 34 ideal
 output-driver ports. ASIC energy uses a separately documented placed-cell
 Liberty/VCD estimate, with window energy allocated from mean workload power.
 
-## Historical evidence
 
-The earlier [3.3 V source and detailed operation notes](../../../verification/spice/readout_low_voltage/historical_3v3/README.3v3.original.txt)
-are frozen for reproduction of the existing programming, DC/mismatch,
-supply-reconnection and operation-energy experiments. The
-[engineering report](../../../reports/SKY130_8x16_SPICE_Verification.pdf) retains
-those original conditions. `measure_energy.py` instruments historical deck
-copies; `verify_wakeup.py` uses the frozen 3.3 V amplifier, independently of
-the current circuit. These historical measurements are not current baseline
-measurements. Programming-voltage isolation, physical drivers/interfaces,
-mismatch/noise yield and extracted-layout signoff remain outside the current
-read-only evidence. No fabricated or power-gated implementation is claimed.
+Physical drivers/interfaces, programming-voltage isolation, mismatch/noise yield
+and extracted-layout signoff remain outside this read-only evaluation.

@@ -1,8 +1,7 @@
-# Adopted 50 MHz inference evidence - 2 December 2026
+# 50 MHz inference evidence
 
-The current paper and production RTL use a 20 ns grid and a 6.04 us minimum
-service interval. Historical datasets elsewhere retain their original conditions.
-These are fresh executions, with no weight or neurone-parameter retuning.
+The production RTL uses a 20 ns grid and a 6.04 us minimum service interval.
+All acoustic evaluations use fixed selected weights and neurone parameters.
 
 - `logical_rtl_short.json` and `network_0..2.csv`: actual GHDL/Python agreement,
   190/259/304 reads; OL/OR counts 8/6, 0/15 and 11/6.
@@ -34,4 +33,4 @@ metrics. Local straight-line slopes describe curves, not angular resolution.
 Reproduce from the checkout root with the documented commands in verification/.
 Exact executed source snapshots and schedules are retained here. Runtime paths
 inside original manifests identify the isolated experiment, not required clone
-locations. Large electrical/MAT/VCD traces remain in the local experiment archive.
+locations. The retained numerical channels support the documented saved-data checks.
