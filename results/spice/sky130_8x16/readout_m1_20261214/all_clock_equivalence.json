@@ -1,0 +1,8 @@
+{
+  "reference_sha256": "85b247602ef6a96dfae5cbfa3494f5fb82606d7646d33fc03939b895c5e4a87a",
+  "replay_vcd_sha256": "eebbd26256f32ff31856fa661c0128dfb971261ad2334158d120648565e2b19e",
+  "passed": true,
+  "clock_edges_compared": 10000,
+  "individual_signal_checks": 150032,
+  "scope": "Mapped 50 MHz active full-pin replay versus independent GHDL at every clock: pre-consume decisions, post-edge outputs, queue, membranes and LFSRs."
+}

@@ -1,0 +1,138 @@
+{
+  "fixture": "rtl_read_localisation_tt_26p85_step20",
+  "m": 1,
+  "load_fF": 50,
+  "passed": true,
+  "decisions": 256,
+  "rows": [
+    {
+      "row": 0,
+      "passed": true,
+      "ready_ns": 622.0939704719992,
+      "high_min_V": 1.7999999084615168,
+      "low_max_V": 0.002249149118210569
+    },
+    {
+      "row": 1,
+      "passed": true,
+      "ready_ns": 622.9900459499992,
+      "high_min_V": 1.7999999390716506,
+      "low_max_V": 0.0022476995756990897
+    },
+    {
+      "row": 2,
+      "passed": true,
+      "ready_ns": 622.9737398599997,
+      "high_min_V": 1.7999999391427848,
+      "low_max_V": 0.002247696140602842
+    },
+    {
+      "row": 3,
+      "passed": true,
+      "ready_ns": 623.0042771400001,
+      "high_min_V": 1.7999999393815744,
+      "low_max_V": 0.002247725663633963
+    },
+    {
+      "row": 4,
+      "passed": true,
+      "ready_ns": 622.8175546599964,
+      "high_min_V": 1.7999999393811763,
+      "low_max_V": 0.002247725661441386
+    },
+    {
+      "row": 5,
+      "passed": true,
+      "ready_ns": 622.9944070499981,
+      "high_min_V": 1.7999999391427974,
+      "low_max_V": 0.002247696132991624
+    },
+    {
+      "row": 6,
+      "passed": true,
+      "ready_ns": 622.9755660899967,
+      "high_min_V": 1.7999999391426114,
+      "low_max_V": 0.002247696132457711
+    },
+    {
+      "row": 7,
+      "passed": true,
+      "ready_ns": 622.9752666699959,
+      "high_min_V": 1.799999939142688,
+      "low_max_V": 0.002247696132448986
+    },
+    {
+      "row": 0,
+      "passed": true,
+      "ready_ns": 622.9752691299965,
+      "high_min_V": 1.7999999391426873,
+      "low_max_V": 0.0022476961324488813
+    },
+    {
+      "row": 1,
+      "passed": true,
+      "ready_ns": 622.9752654300007,
+      "high_min_V": 1.7999999391426884,
+      "low_max_V": 0.002247696132449043
+    },
+    {
+      "row": 2,
+      "passed": true,
+      "ready_ns": 622.9752782799919,
+      "high_min_V": 1.799999939142685,
+      "low_max_V": 0.0022476961324488956
+    },
+    {
+      "row": 3,
+      "passed": true,
+      "ready_ns": 623.0042743699855,
+      "high_min_V": 1.7999999393815747,
+      "low_max_V": 0.0022477256636145608
+    },
+    {
+      "row": 4,
+      "passed": true,
+      "ready_ns": 622.8175545999824,
+      "high_min_V": 1.7999999393811763,
+      "low_max_V": 0.0022477256614416427
+    },
+    {
+      "row": 5,
+      "passed": true,
+      "ready_ns": 622.9944070499981,
+      "high_min_V": 1.7999999391427974,
+      "low_max_V": 0.0022476961329912963
+    },
+    {
+      "row": 6,
+      "passed": true,
+      "ready_ns": 622.9755661100003,
+      "high_min_V": 1.7999999391426114,
+      "low_max_V": 0.0022476961324576898
+    },
+    {
+      "row": 7,
+      "passed": true,
+      "ready_ns": 622.9752666799909,
+      "high_min_V": 1.799999939142688,
+      "low_max_V": 0.002247696132449112
+    }
+  ],
+  "worst_ready_ns": 623.0042771400001,
+  "comparator_bank_plus_receivers_mW": 0.33476654654155213,
+  "max_filament_drift_nm": 0.0,
+  "fixture_sha256": "53fb5d7136389c1bd5e5229064d461fc31eb2993e2a832bfc46e59d27822d957",
+  "mode": "array",
+  "corner": "tt",
+  "temperature_C": 26.85,
+  "step_ns": 10.0,
+  "sources": {
+    "verification/spice/readout_sizing/run.py": "3af794e248600bd0135702b7008dae1c53b90cef4acd516327c829f1af817e86",
+    "hardware/analog/sky130_8x16/opamp1v8.spice": "d637d586b338dd6bfffcf80bb7453d5ce150e043c92c0fa4012674acadf6bb43",
+    "hardware/analog/sky130_8x16/netlist/tb_read.spice": "b9f749bb3372bde1a1105e1c7f9e7d3023618454d68819617e5ca4624d034672",
+    "hardware/analog/sky130_8x16/behavioural_models.spice": "2cd0341aadddd2e29de07fb0e5b32b8247d1ed8dad899df4aa15f4e2043aa41e",
+    "hardware/analog/sky130_8x16/pdk_models.spice": "a0b32e29e80efc5003fe4d601bf80dd331431874284b4ab03f2302cd2459b9cd"
+  },
+  "receiver_library_sha256": "6dec6626decd1ee15afacafab9925b1a336ab344b7b5e1bec9d7483f2a6badc3",
+  "scope": "Exploratory schematic-level native SPICE. M6/M7 multiplicities only; unchanged 50 fF compensation and bias. One SKY130 HD inv_1 receiver plus extra stated capacitance; receiver output 5 fF. No extracted routing, mismatch/noise yield or production update."
+}

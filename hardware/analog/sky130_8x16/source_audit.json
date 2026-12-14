@@ -3354,7 +3354,7 @@
           ],
           "w": 10,
           "l": 1,
-          "m": 10,
+          "m": 1,
           "family": "01v8"
         },
         {
@@ -3368,7 +3368,7 @@
           ],
           "w": 7,
           "l": 1,
-          "m": 10,
+          "m": 1,
           "family": "01v8"
         },
         {
@@ -4829,16 +4829,18 @@
     "FORWARD input and seventeen additional PDK muxes provide TE/BE polarity reversal",
     "unselected rows clamped to VSS; unselected columns driven to TEBUS for deterministic inhibit",
     "boolean outputs represented by explicit behavioral 0/1 V bridge; E/I copies are ideal test-interface buffers",
+    "M6/M7 output multiplicity reduced from 10 to 1 after separate loaded sizing validation; no other comparator dimensions or bias components changed",
     "global TE polarity mux and eight row muxes use DRIVE=16 to supply sixteen columns",
     "reference divider 240kohm/10kohm yields 20mV at 0.5V read drive; changed after preliminary mismatch failures with the original 4.95mV reference"
   ],
-  "verification_revision": "readout1v8_cc50_drive16_ref20mV",
+  "verification_revision": "readout1v8_cc50_m1_drive16_ref20mV",
   "readout": {
     "supply_V": 1.8,
     "rail": "VREAD",
     "nfet": "sky130_fd_pr__nfet_01v8",
     "pfet": "sky130_fd_pr__pfet_01v8",
     "compensation_fF": 50,
+    "output_multiplicity": 1,
     "bias_resistor_ohm": 220000,
     "routing_supply_V": 3.3
   }

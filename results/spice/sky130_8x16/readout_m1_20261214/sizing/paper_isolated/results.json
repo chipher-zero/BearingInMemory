@@ -1,0 +1,16 @@
+{
+  "rise_ns": 183.03308602171765,
+  "fall_ns": 156.9587019599555,
+  "mean_power_uW": 19.496096082292166,
+  "passed": true,
+  "m": 1,
+  "step_ns": 0.5,
+  "mode": "isolated",
+  "scope": "Same historical characterisation stimulus and accounting boundary; current m=1 comparator. No physical output receiver on this boundary; separate loaded validation is retained.",
+  "sources": {
+    "verification/spice/readout_sizing/characterise.py": "0b0e6b3929f65a840899a421d5d089e86a3186983959f94e526453707f9d6cf3",
+    "verification/spice/readout_sizing/run.py": "3af794e248600bd0135702b7008dae1c53b90cef4acd516327c829f1af817e86",
+    "hardware/analog/sky130_8x16/opamp1v8.spice": "d637d586b338dd6bfffcf80bb7453d5ce150e043c92c0fa4012674acadf6bb43",
+    "hardware/analog/sky130_8x16/netlist/tb_read.spice": "b9f749bb3372bde1a1105e1c7f9e7d3023618454d68819617e5ca4624d034672"
+  }
+}

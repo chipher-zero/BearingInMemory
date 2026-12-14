@@ -1,7 +1,7 @@
 from pathlib import Path
 import subprocess,concurrent.futures,shutil
 root=Path('/foss/designs');out=Path(__file__).resolve().parent/'read_fixtures';out.mkdir(exist_ok=True)
-shutil.copyfile(root/'results/spice/sky130_8x16/readout_50mhz_20261202/read_fixtures/array_trace.csv',out/'array_trace.csv')
+shutil.copyfile(root/'results/spice/sky130_8x16/readout_m1_20261214/read_fixtures/array_trace.csv',out/'array_trace.csv')
 cases=[('localisation','tt',26.85),('programmed','tt',26.85),('checker','tt',26.85),('programmed','ss',-40),('checker','ff',125)]
 def run(case):
  f,c,t=case

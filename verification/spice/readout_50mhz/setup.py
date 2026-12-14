@@ -4,10 +4,10 @@ from pathlib import Path
 import argparse,gzip,hashlib,json,shutil,subprocess
 ROOT=Path(__file__).resolve().parents[3]
 HERE=Path(__file__).resolve().parent
-EVIDENCE=ROOT/'results/spice/sky130_8x16/readout_50mhz_20261202'
+EVIDENCE=ROOT/'results/spice/sky130_8x16/readout_m1_20261214'
 def main():
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument('--name',default='readout_50mhz_reproduction',help='New direct child of build/')
+ p.add_argument('--name',default='readout_m1_reproduction',help='New direct child of build/')
  p.add_argument('--energy',action='store_true',help='Run live feedback, full-pin ASIC replay and energy analysis')
  p.add_argument('--fixtures',action='store_true',help='Run the five read fixtures')
  a=p.parse_args();assert a.name and Path(a.name).name==a.name and a.name not in ['.','..']
@@ -23,8 +23,8 @@ def main():
   if src.suffix=='.py' and src.name!='setup.py':shutil.copy2(src,out/src.name)
  for name in ['hd_placed.v','hd_placed.odb']:
   with gzip.open(EVIDENCE/(name+'.gz'),'rb') as f:(out/name).write_bytes(f.read())
- for name in ['reference.csv','place_hd.log','place_hd.tcl','power_placed_active.tcl','power_placed_idle.tcl']:
-  text=(EVIDENCE/name).read_text().replace('/foss/designs/build/native50',str(out))
+ for name in ['reference.csv','reference.before.csv','place_hd.log','place_hd.tcl','power_placed_active.tcl','power_placed_idle.tcl']:
+  text=(EVIDENCE/name).read_text().replace('/foss/designs/build/readout_m1_20261214',str(out))
   (out/name).write_text(text)
  subprocess.run(['python3',str(out/'prepare.py')],check=True)
  if a.energy:subprocess.run(['python3',str(out/'run.py')],check=True)

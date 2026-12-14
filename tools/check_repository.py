@@ -25,7 +25,7 @@ def main():
         assert path.is_file(), f'Missing reproduction file: {relative}'
         assert sha256(path.read_bytes()).hexdigest() == expected, f'Changed reproduction file: {relative}'
     files = [ROOT/'README.md']
-    for folder in ('docs','hardware','models','verification','results','studies','applications'):
+    for folder in ('docs','hardware','models','verification','results','reports','studies','applications'):
         files.extend((ROOT/folder).rglob('*.md'))
     errors = []
     links = 0

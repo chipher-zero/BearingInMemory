@@ -54,7 +54,7 @@ def main():
             for name in ['membranes','lfsrs']:assert int(r[name],16)==int(match[name],16)
             if int(r['valid']):
                 for name in ['exc','inh']:assert int(r[name])==int(match[name])
-    assert (OUT/'reference.csv').read_bytes()==(ROOT/'results/spice/sky130_8x16/readout_50mhz_20261202/reference.csv').read_bytes()
+    assert (OUT/'reference.csv').read_bytes()==(OUT/'reference.before.csv').read_bytes()
     t,x,p=load_analogue('active');ti,xi,pi=load_analogue('idle')
     ap=asic_power('active');ip=asic_power('idle')
     starts=[];previous=0
@@ -114,7 +114,7 @@ def main():
     def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
     result=dict(scope='Exploratory pre-route simulation estimate; native transistor-array electrical work plus SKY130B HD 1.8 V ASIC Liberty/VCD power. Not a complete-chip power measurement.',
         workload='200 us synthetic closed-loop pilot: six 20 ns auditory strobes per ear, 12.5 us spacing, left starts 10 us and right 15 us; 100 ns reset; 50 MHz clock; 16 reads, six-bit membranes, 8-bit LFSRs, full 256 x 8 FIFO mapped to flops.',
-        routing_supply_V=3.3,readout_supply_V=1.8,readout_compensation_fF=50,logic_supply_V=1.8,analogue_temperature_K=300,logic_library_temperature_C=25,
+        routing_supply_V=3.3,readout_supply_V=1.8,readout_compensation_fF=50,readout_output_multiplicity=int(re.search(r'^XM6 .*?\bm=(\d+)',(OUT/'analogue.inc').read_text(),re.M|re.I)[1]),logic_supply_V=1.8,analogue_temperature_K=300,logic_library_temperature_C=25,
         boundaries='Analogue energy integrates VDD and VREAD rails and all 34 ideal buffer output ports. ASIC estimate includes mapped neurones, controller, sequencer, leakage timer, register FIFO, repair buffers and estimated placed-net capacitances. No clock-tree synthesis, pads, physical level shifters, real DAC/driver losses, regulator losses or routed extraction.',
         row_asic_allocation='ASIC power is measured as a VCD/Liberty workload mean and allocated by 4 us or 6.04 us window length; individual row ASIC supply current is not transistor-integrated.',
         baseline='Separate matching all-rows-off run: common 0.5 V bias retained, all columns enabled, all comparator amplifiers powered, digital clock running. Startup included in whole-pilot energy.',

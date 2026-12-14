@@ -1,3 +1,5 @@
+Current native circuit: [m=1, 50 MHz readout](readout_m1_20261214/README.md).
+
 # Native readout results
 
 - [Operational 50 MHz pilot](readout_50mhz_20261202/README.md): live

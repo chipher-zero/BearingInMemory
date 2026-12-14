@@ -1,0 +1,31 @@
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * isolated: actual xschem-emitted hierarchy
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 26.850000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+ref                                       0.02
+in                                       0.002
+xa.n1                                 0.582894
+xa.tail                                1.19337
+xa.n2                                  1.12734
+xa.bias                               0.699664
+out                                  0.0022484
+vin#branch                                   0
+vref#branch                                  0
+vdd#branch                        -1.23412e-05
+
+
+No. of Data Rows : 18051
+ngspice-46 done

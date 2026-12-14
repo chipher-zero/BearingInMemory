@@ -1,0 +1,124 @@
+* isolated: actual xschem-emitted hierarchy
+* Actual installed SKY130B TT, 300 K. Monte Carlo switches disabled.
+.param mc_mm_switch=0 mc_pr_switch=0
+.param sky130_fd_pr__nfet_g5v0d10v5__dlc_rotweak=0
+.param sky130_fd_pr__pfet_g5v0d10v5__dlc_rotweak=0
+.param sky130_fd_pr__nfet_01v8__dlc_rotweak=0
+.param sky130_fd_pr__pfet_01v8__dlc_rotweak=0
+.include /headless/pdk/share/pdk/sky130B/libs.tech/ngspice/parameters/lod.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_g5v0d10v5__ff.corner.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_g5v0d10v5__mismatch.corner.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_g5v0d10v5__ff.corner.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_g5v0d10v5__mismatch.corner.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_01v8__ff.corner.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__nfet_01v8__mismatch.corner.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8__ff.corner.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8__mismatch.corner.spice
+.option scale=1e-6 reltol=1e-5 abstol=1e-13 vntol=1e-7 method=gear
+.temp 26.85
+.param sky130_fd_pr__pfet_01v8_hvt__dlc_rotweak=0
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8_hvt__ff.corner.spice
+.include /headless/pdk/share/pdk/sky130B/libs.ref/sky130_fd_pr/spice/sky130_fd_pr__pfet_01v8_hvt__mismatch.corner.spice
+
+.subckt sky130_fd_sc_hd__inv_1 A VGND VNB VPB VPWR Y
+X0 VGND A Y VNB sky130_fd_pr__nfet_01v8 w=650000u l=150000u
+X1 VPWR A Y VPB sky130_fd_pr__pfet_01v8_hvt w=1e+06u l=150000u
+.ends
+.subckt amp1 INP INN OUT VDD VSS
+XM1 N1 INN TAIL VDD sky130_fd_pr__pfet_01v8 w=20 l=1 m=1 ad=6 as=6 pd=40.6 ps=40.6 nrd=0 nrs=0
+XM2 N2 INP TAIL VDD sky130_fd_pr__pfet_01v8 w=20 l=1 m=1 ad=6 as=6 pd=40.6 ps=40.6 nrd=0 nrs=0
+XM3 N1 N1 VSS VSS sky130_fd_pr__nfet_01v8 w=10 l=1 m=1 ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0
+XM4 N2 N1 VSS VSS sky130_fd_pr__nfet_01v8 w=10 l=1 m=1 ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0
+XM5 TAIL BIAS VDD VDD sky130_fd_pr__pfet_01v8 w=14 l=1 m=1 ad=4.2 as=4.2 pd=28.6 ps=28.6 nrd=0 nrs=0
+XM6 OUT N2 VSS VSS sky130_fd_pr__nfet_01v8 w=10 l=1 m=1 ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0
+XM7 OUT BIAS VDD VDD sky130_fd_pr__pfet_01v8 w=7 l=1 m=1 ad=2.1 as=2.1 pd=14.6 ps=14.6 nrd=0 nrs=0
+XM8 BIAS BIAS VDD VDD sky130_fd_pr__pfet_01v8 w=7 l=1 m=1 ad=2.1 as=2.1 pd=14.6 ps=14.6 nrd=0 nrs=0
+RBIAS BIAS VSS 220k
+CC N2 OUT 50f
+.ends amp1
+.subckt amp10 INP INN OUT VDD VSS
+XM1 N1 INN TAIL VDD sky130_fd_pr__pfet_01v8 w=20 l=1 m=1 ad=6 as=6 pd=40.6 ps=40.6 nrd=0 nrs=0
+XM2 N2 INP TAIL VDD sky130_fd_pr__pfet_01v8 w=20 l=1 m=1 ad=6 as=6 pd=40.6 ps=40.6 nrd=0 nrs=0
+XM3 N1 N1 VSS VSS sky130_fd_pr__nfet_01v8 w=10 l=1 m=1 ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0
+XM4 N2 N1 VSS VSS sky130_fd_pr__nfet_01v8 w=10 l=1 m=1 ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0
+XM5 TAIL BIAS VDD VDD sky130_fd_pr__pfet_01v8 w=14 l=1 m=1 ad=4.2 as=4.2 pd=28.6 ps=28.6 nrd=0 nrs=0
+XM6 OUT N2 VSS VSS sky130_fd_pr__nfet_01v8 w=10 l=1 m=10 ad=3 as=3 pd=20.6 ps=20.6 nrd=0 nrs=0
+XM7 OUT BIAS VDD VDD sky130_fd_pr__pfet_01v8 w=7 l=1 m=10 ad=2.1 as=2.1 pd=14.6 ps=14.6 nrd=0 nrs=0
+XM8 BIAS BIAS VDD VDD sky130_fd_pr__pfet_01v8 w=7 l=1 m=1 ad=2.1 as=2.1 pd=14.6 ps=14.6 nrd=0 nrs=0
+RBIAS BIAS VSS 220k
+CC N2 OUT 50f
+.ends amp10
+VR18m REF18m 0 .020
+VI18m IN18m 0 PULSE(0.002 0.038 2u 1n 1n 2u 4u)
+VD18m_c5_m1 VD18m_c5_m1 0 1.8
+XA18m_c5_m1 IN18m REF18m O18m_c5_m1 VD18m_c5_m1 0 amp1
+XRX18m_c5_m1 O18m_c5_m1 0 0 VD18m_c5_m1 VD18m_c5_m1 RX18m_c5_m1 sky130_fd_sc_hd__inv_1
+CL18m_c5_m1 O18m_c5_m1 0 5f
+CRX18m_c5_m1 RX18m_c5_m1 0 5f
+VD18m_c5_m10 VD18m_c5_m10 0 1.8
+XA18m_c5_m10 IN18m REF18m O18m_c5_m10 VD18m_c5_m10 0 amp10
+XRX18m_c5_m10 O18m_c5_m10 0 0 VD18m_c5_m10 VD18m_c5_m10 RX18m_c5_m10 sky130_fd_sc_hd__inv_1
+CL18m_c5_m10 O18m_c5_m10 0 5f
+CRX18m_c5_m10 RX18m_c5_m10 0 5f
+VD18m_c50_m1 VD18m_c50_m1 0 1.8
+XA18m_c50_m1 IN18m REF18m O18m_c50_m1 VD18m_c50_m1 0 amp1
+XRX18m_c50_m1 O18m_c50_m1 0 0 VD18m_c50_m1 VD18m_c50_m1 RX18m_c50_m1 sky130_fd_sc_hd__inv_1
+CL18m_c50_m1 O18m_c50_m1 0 50f
+CRX18m_c50_m1 RX18m_c50_m1 0 5f
+VD18m_c50_m10 VD18m_c50_m10 0 1.8
+XA18m_c50_m10 IN18m REF18m O18m_c50_m10 VD18m_c50_m10 0 amp10
+XRX18m_c50_m10 O18m_c50_m10 0 0 VD18m_c50_m10 VD18m_c50_m10 RX18m_c50_m10 sky130_fd_sc_hd__inv_1
+CL18m_c50_m10 O18m_c50_m10 0 50f
+CRX18m_c50_m10 RX18m_c50_m10 0 5f
+VD18m_c200_m1 VD18m_c200_m1 0 1.8
+XA18m_c200_m1 IN18m REF18m O18m_c200_m1 VD18m_c200_m1 0 amp1
+XRX18m_c200_m1 O18m_c200_m1 0 0 VD18m_c200_m1 VD18m_c200_m1 RX18m_c200_m1 sky130_fd_sc_hd__inv_1
+CL18m_c200_m1 O18m_c200_m1 0 200f
+CRX18m_c200_m1 RX18m_c200_m1 0 5f
+VD18m_c200_m10 VD18m_c200_m10 0 1.8
+XA18m_c200_m10 IN18m REF18m O18m_c200_m10 VD18m_c200_m10 0 amp10
+XRX18m_c200_m10 O18m_c200_m10 0 0 VD18m_c200_m10 VD18m_c200_m10 RX18m_c200_m10 sky130_fd_sc_hd__inv_1
+CL18m_c200_m10 O18m_c200_m10 0 200f
+CRX18m_c200_m10 RX18m_c200_m10 0 5f
+VRcell REFcell 0 .020
+VIcell INcell 0 PULSE(0.002 0.25 2u 1n 1n 2u 4u)
+VDcell_c5_m1 VDcell_c5_m1 0 1.8
+XAcell_c5_m1 INcell REFcell Ocell_c5_m1 VDcell_c5_m1 0 amp1
+XRXcell_c5_m1 Ocell_c5_m1 0 0 VDcell_c5_m1 VDcell_c5_m1 RXcell_c5_m1 sky130_fd_sc_hd__inv_1
+CLcell_c5_m1 Ocell_c5_m1 0 5f
+CRXcell_c5_m1 RXcell_c5_m1 0 5f
+VDcell_c5_m10 VDcell_c5_m10 0 1.8
+XAcell_c5_m10 INcell REFcell Ocell_c5_m10 VDcell_c5_m10 0 amp10
+XRXcell_c5_m10 Ocell_c5_m10 0 0 VDcell_c5_m10 VDcell_c5_m10 RXcell_c5_m10 sky130_fd_sc_hd__inv_1
+CLcell_c5_m10 Ocell_c5_m10 0 5f
+CRXcell_c5_m10 RXcell_c5_m10 0 5f
+VDcell_c50_m1 VDcell_c50_m1 0 1.8
+XAcell_c50_m1 INcell REFcell Ocell_c50_m1 VDcell_c50_m1 0 amp1
+XRXcell_c50_m1 Ocell_c50_m1 0 0 VDcell_c50_m1 VDcell_c50_m1 RXcell_c50_m1 sky130_fd_sc_hd__inv_1
+CLcell_c50_m1 Ocell_c50_m1 0 50f
+CRXcell_c50_m1 RXcell_c50_m1 0 5f
+VDcell_c50_m10 VDcell_c50_m10 0 1.8
+XAcell_c50_m10 INcell REFcell Ocell_c50_m10 VDcell_c50_m10 0 amp10
+XRXcell_c50_m10 Ocell_c50_m10 0 0 VDcell_c50_m10 VDcell_c50_m10 RXcell_c50_m10 sky130_fd_sc_hd__inv_1
+CLcell_c50_m10 Ocell_c50_m10 0 50f
+CRXcell_c50_m10 RXcell_c50_m10 0 5f
+VDcell_c200_m1 VDcell_c200_m1 0 1.8
+XAcell_c200_m1 INcell REFcell Ocell_c200_m1 VDcell_c200_m1 0 amp1
+XRXcell_c200_m1 Ocell_c200_m1 0 0 VDcell_c200_m1 VDcell_c200_m1 RXcell_c200_m1 sky130_fd_sc_hd__inv_1
+CLcell_c200_m1 Ocell_c200_m1 0 200f
+CRXcell_c200_m1 RXcell_c200_m1 0 5f
+VDcell_c200_m10 VDcell_c200_m10 0 1.8
+XAcell_c200_m10 INcell REFcell Ocell_c200_m10 VDcell_c200_m10 0 amp10
+XRXcell_c200_m10 Ocell_c200_m10 0 0 VDcell_c200_m10 VDcell_c200_m10 RXcell_c200_m10 sky130_fd_sc_hd__inv_1
+CLcell_c200_m10 Ocell_c200_m10 0 200f
+CRXcell_c200_m10 RXcell_c200_m10 0 5f
+.control
+save v(O18m_c5_m1) i(VD18m_c5_m1) v(RX18m_c5_m1) v(O18m_c5_m10) i(VD18m_c5_m10) v(RX18m_c5_m10) v(O18m_c50_m1) i(VD18m_c50_m1) v(RX18m_c50_m1) v(O18m_c50_m10) i(VD18m_c50_m10) v(RX18m_c50_m10) v(O18m_c200_m1) i(VD18m_c200_m1) v(RX18m_c200_m1) v(O18m_c200_m10) i(VD18m_c200_m10) v(RX18m_c200_m10) v(Ocell_c5_m1) i(VDcell_c5_m1) v(RXcell_c5_m1) v(Ocell_c5_m10) i(VDcell_c5_m10) v(RXcell_c5_m10) v(Ocell_c50_m1) i(VDcell_c50_m1) v(RXcell_c50_m1) v(Ocell_c50_m10) i(VDcell_c50_m10) v(RXcell_c50_m10) v(Ocell_c200_m1) i(VDcell_c200_m1) v(RXcell_c200_m1) v(Ocell_c200_m10) i(VDcell_c200_m10) v(RXcell_c200_m10)
+tran 1e-09 9e-06 0 1e-09
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+wrdata /foss/designs/build/readout_sizing_20261214/isolated_ff_26p85/isolated.csv v(O18m_c5_m1) i(VD18m_c5_m1) v(RX18m_c5_m1) v(O18m_c5_m10) i(VD18m_c5_m10) v(RX18m_c5_m10) v(O18m_c50_m1) i(VD18m_c50_m1) v(RX18m_c50_m1) v(O18m_c50_m10) i(VD18m_c50_m10) v(RX18m_c50_m10) v(O18m_c200_m1) i(VD18m_c200_m1) v(RX18m_c200_m1) v(O18m_c200_m10) i(VD18m_c200_m10) v(RX18m_c200_m10) v(Ocell_c5_m1) i(VDcell_c5_m1) v(RXcell_c5_m1) v(Ocell_c5_m10) i(VDcell_c5_m10) v(RXcell_c5_m10) v(Ocell_c50_m1) i(VDcell_c50_m1) v(RXcell_c50_m1) v(Ocell_c50_m10) i(VDcell_c50_m10) v(RXcell_c50_m10) v(Ocell_c200_m1) i(VDcell_c200_m1) v(RXcell_c200_m1) v(Ocell_c200_m10) i(VDcell_c200_m10) v(RXcell_c200_m10)
+quit
+.endc
+.end

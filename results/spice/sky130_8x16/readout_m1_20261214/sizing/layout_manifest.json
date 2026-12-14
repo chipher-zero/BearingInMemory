@@ -1,0 +1,237 @@
+{
+  "status": "exploratory; not area evidence or signoff",
+  "technology": "installed SKY130B Magic PCells and layer map",
+  "schematic_sources": {
+    "opamp1v8.spice": "e945124f2de2da3b222280ceb368d0a8d9aa15cce9147e0f135a96b274649bc0",
+    "cell_1t1r.spice": "b3635c6b2f016f69c985ff12439c49ed7d9537d6b655ffad54fb7cad9769fc5c",
+    "array_8x16.spice": "0f703b6c1920826782aee773c3a3536af73d590af5274ac460a6dbe2e5c26e2f",
+    "mux2.spice": "c2985d52103a03b643404089356db8e6b497d019d3a72fe257a05e91a29cf741",
+    "column_readout.spice": "79506a532ec2cee62d1677a6c1a501180c889d056ae29528420e835ad1ad48b7",
+    "SKY130_8x16.spice": "2b7e35e3028a586cc43a4740674ecb47d11a71742c0d979082371b591262e699"
+  },
+  "reram_source": "https://github.com/google/skywater-pdk-libs-sky130_fd_pr_reram/blob/d6d2a3c6960aac0a0b12fc21221c31777bbf284d/cells/reram_cell/sky130_fd_pr_reram__reram_cell.gds",
+  "reram_sha256": "a73bbb527b45a555a7c1f5218fef423abae5e3b31aa5a74d5133676f6fdc6b67",
+  "comparator_mos_placements": [
+    {
+      "instance": "XM1",
+      "copy": 0,
+      "primitive": "p20_l1",
+      "x_um": 8,
+      "y_um": 0,
+      "nets": {
+        "D": "N1",
+        "G": "INN",
+        "S": "TAIL",
+        "B": "VDD"
+      }
+    },
+    {
+      "instance": "XM2",
+      "copy": 0,
+      "primitive": "p20_l1",
+      "x_um": 16,
+      "y_um": 0,
+      "nets": {
+        "D": "N2",
+        "G": "INP",
+        "S": "TAIL",
+        "B": "VDD"
+      }
+    },
+    {
+      "instance": "XM3",
+      "copy": 0,
+      "primitive": "n10_l1",
+      "x_um": 24,
+      "y_um": 0,
+      "nets": {
+        "D": "N1",
+        "G": "N1",
+        "S": "VSS",
+        "B": "VSS"
+      }
+    },
+    {
+      "instance": "XM4",
+      "copy": 0,
+      "primitive": "n10_l1",
+      "x_um": 32,
+      "y_um": 0,
+      "nets": {
+        "D": "N2",
+        "G": "N1",
+        "S": "VSS",
+        "B": "VSS"
+      }
+    },
+    {
+      "instance": "XM5",
+      "copy": 0,
+      "primitive": "p14_l1",
+      "x_um": 40,
+      "y_um": 0,
+      "nets": {
+        "D": "TAIL",
+        "G": "BIAS",
+        "S": "VDD",
+        "B": "VDD"
+      }
+    },
+    {
+      "instance": "XM8",
+      "copy": 0,
+      "primitive": "p7_l1",
+      "x_um": 48,
+      "y_um": 0,
+      "nets": {
+        "D": "BIAS",
+        "G": "BIAS",
+        "S": "VDD",
+        "B": "VDD"
+      }
+    },
+    {
+      "instance": "XM6",
+      "copy": 0,
+      "primitive": "n10_l1",
+      "x_um": 58,
+      "y_um": 0,
+      "nets": {
+        "D": "OUT",
+        "G": "N2",
+        "S": "VSS",
+        "B": "VSS"
+      }
+    },
+    {
+      "instance": "XM7",
+      "copy": 0,
+      "primitive": "p7_l1",
+      "x_um": 122,
+      "y_um": 0,
+      "nets": {
+        "D": "OUT",
+        "G": "BIAS",
+        "S": "VDD",
+        "B": "VDD"
+      }
+    }
+  ],
+  "comparator_mos_count": 8,
+  "array_selectors": 128,
+  "array_reram": 128,
+  "assembly_mos_count": 1312,
+  "muxes": {
+    "drive16": 9,
+    "drive1": 32
+  },
+  "physical_passive_candidates": {
+    "resistor_family": "res_xhigh_po_0p35",
+    "RBIAS_L_um": 38.31,
+    "RREF_L_um": 41.81,
+    "RLOAD_L_um": 1.56,
+    "capacitor_family": "cap_mim_m3_1",
+    "CC_WL_um": [
+      5,
+      5
+    ],
+    "bus_cap_WL_um": [
+      22.36,
+      22.36
+    ],
+    "note": "Physical candidates only; schematic ideal components unchanged; values not extracted"
+  },
+  "limitations": [
+    "Mux internal and top-level interconnect not routed",
+    "No physical bias/control drivers or logic bridges",
+    "No matching optimisation",
+    "No full-assembly LVS, PEX or signoff",
+    "No digital core or wake/sleep circuitry",
+    "Geometric envelopes are not final block or die area"
+  ],
+  "geometric_envelopes": {
+    "comparator_draft.gds": {
+      "bbox_um": "(-0.3,-18.3;250,32.3)",
+      "area_um2": 12665.179999999998
+    },
+    "crossbar_8x16_draft.gds": {
+      "bbox_um": "(-6.3,-10.3;79,123)",
+      "area_um2": 11370.49
+    },
+    "comparator_bank16_draft.gds": {
+      "bbox_um": "(-0.3,-18.3;1060,260.3)",
+      "area_um2": 295399.58
+    },
+    "analogue_assembly_scoping.gds": {
+      "bbox_um": "(-206.54,-10.3;1170,560.3)",
+      "area_um2": 785453.724
+    }
+  },
+  "validation": {
+    "magic_drc": {
+      "comparator": 0,
+      "array": 0
+    },
+    "netgen_lvs": {
+      "comparator": "unique match to physical-passive reference",
+      "array": "unique match to source-connected physical reference"
+    },
+    "device_counts": {
+      "comparator_draft.gds": {
+        "mos_count": 8,
+        "reram_count": 0,
+        "primitive_counts": {
+          "p20_l1": 2,
+          "n10_l1": 3,
+          "p14_l1": 1,
+          "p7_l1": 2,
+          "r220k": 1,
+          "c50f": 1
+        },
+        "sha256": "700f7c38ad2c28c277be65176d5cb52d75a700327e5d4175b451136d3c2c5a6a"
+      },
+      "crossbar_8x16_draft.gds": {
+        "mos_count": 128,
+        "reram_count": 128,
+        "primitive_counts": {
+          "n10_l05_hv": 128,
+          "RRAM_GEOMETRY_PUBLISHED": 128
+        },
+        "sha256": "171657c109a428edae7dd11025853e6f2c4e0db3d59ef6661a116e0f057e7753"
+      },
+      "comparator_bank16_draft.gds": {
+        "mos_count": 128,
+        "reram_count": 0,
+        "primitive_counts": {
+          "p20_l1": 32,
+          "n10_l1": 48,
+          "p14_l1": 16,
+          "p7_l1": 32,
+          "r220k": 16,
+          "c50f": 16
+        },
+        "sha256": "f6d90ae94521e33fa4bbf0cd6008a283c6b114dd202a561e0df1a6ff3d80139d"
+      },
+      "analogue_assembly_scoping.gds": {
+        "mos_count": 1312,
+        "reram_count": 128,
+        "primitive_counts": {
+          "n10_l05_hv": 656,
+          "RRAM_GEOMETRY_PUBLISHED": 128,
+          "p7_l05_hv": 528,
+          "r10k": 17,
+          "p20_l1": 32,
+          "n10_l1": 48,
+          "p14_l1": 16,
+          "p7_l1": 32,
+          "r220k": 16,
+          "c50f": 16,
+          "r240k": 1,
+          "c1p": 1
+        },
+        "sha256": "a403b1ff2d467d603fee8550a2a874105eadcdead4ee567f4ab7b49b777f797a"
+      }
+    },
+    "scope": "Only comparator and bare array DRC/LVS checked. Bank/assembly routing and verification incomplete; no PEX or signoff."
+  }
+}

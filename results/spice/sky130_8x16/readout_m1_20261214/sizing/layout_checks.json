@@ -1,0 +1,67 @@
+{
+  "magic_drc": {
+    "comparator": 0,
+    "array": 0
+  },
+  "netgen_lvs": {
+    "comparator": "unique match to physical-passive reference",
+    "array": "unique match to source-connected physical reference"
+  },
+  "device_counts": {
+    "comparator_draft.gds": {
+      "mos_count": 8,
+      "reram_count": 0,
+      "primitive_counts": {
+        "p20_l1": 2,
+        "n10_l1": 3,
+        "p14_l1": 1,
+        "p7_l1": 2,
+        "r220k": 1,
+        "c50f": 1
+      },
+      "sha256": "700f7c38ad2c28c277be65176d5cb52d75a700327e5d4175b451136d3c2c5a6a"
+    },
+    "crossbar_8x16_draft.gds": {
+      "mos_count": 128,
+      "reram_count": 128,
+      "primitive_counts": {
+        "n10_l05_hv": 128,
+        "RRAM_GEOMETRY_PUBLISHED": 128
+      },
+      "sha256": "171657c109a428edae7dd11025853e6f2c4e0db3d59ef6661a116e0f057e7753"
+    },
+    "comparator_bank16_draft.gds": {
+      "mos_count": 128,
+      "reram_count": 0,
+      "primitive_counts": {
+        "p20_l1": 32,
+        "n10_l1": 48,
+        "p14_l1": 16,
+        "p7_l1": 32,
+        "r220k": 16,
+        "c50f": 16
+      },
+      "sha256": "f6d90ae94521e33fa4bbf0cd6008a283c6b114dd202a561e0df1a6ff3d80139d"
+    },
+    "analogue_assembly_scoping.gds": {
+      "mos_count": 1312,
+      "reram_count": 128,
+      "primitive_counts": {
+        "n10_l05_hv": 656,
+        "RRAM_GEOMETRY_PUBLISHED": 128,
+        "p7_l05_hv": 528,
+        "r10k": 17,
+        "p20_l1": 32,
+        "n10_l1": 48,
+        "p14_l1": 16,
+        "p7_l1": 32,
+        "r220k": 16,
+        "c50f": 16,
+        "r240k": 1,
+        "c1p": 1
+      },
+      "sha256": "a403b1ff2d467d603fee8550a2a874105eadcdead4ee567f4ab7b49b777f797a"
+    }
+  },
+  "scope": "Only comparator and bare array DRC/LVS checked. Bank/assembly routing and verification incomplete; no PEX or signoff."
+}

@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
 """Recheck retained baseline voltages, energy windows and exact input hashes."""
 from pathlib import Path
-import csv,gzip,hashlib,json
+import argparse,csv,gzip,hashlib,json
 import numpy as np
 ROOT=Path(__file__).resolve().parents[3]
-D=ROOT/'results/spice/sky130_8x16/readout_50mhz_20261202'
+D=ROOT/'results/spice/sky130_8x16/readout_m1_20261214'
 def integrate(t,y,a,b):
  mask=(t>a)&(t<b)
  return float(np.trapezoid(np.r_[np.interp(a,t,y),y[mask],np.interp(b,t,y)],np.r_[a,t[mask],b]))
 def main():
- manifest=json.loads((D/'manifest.json').read_text())
+ global D
+ p=argparse.ArgumentParser(description=__doc__)
+ p.add_argument('--evidence-dir',type=Path,default=D)
+ p.add_argument('--check-current-sources',action='store_true',help='Also require current analogue source hashes to match the saved circuit.')
+ args=p.parse_args()
+ D=args.evidence_dir.resolve()
+ manifest=json.loads((D/'promotion_manifest.json').read_text())
  for rel,digest in manifest['retained_sha256'].items():
   assert hashlib.sha256((D/rel).read_bytes()).hexdigest()==digest,rel
  sm=json.loads((D/'source_manifest.json').read_text())
  for name,digest in sm['source_sha256'].items():
-  if name.startswith('hardware/rtl/') or name.startswith('models/'):
+  if args.check_current_sources or name.startswith('hardware/rtl/') or name.startswith('models/'):
    assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,f'Stale source/checkpoint: {name}'
  for name,digest in sm['checkpoint_sha256'].items():
   with gzip.open(D/(name+'.gz'),'rb') as f:assert hashlib.sha256(f.read()).hexdigest()==digest,name
@@ -38,7 +44,7 @@ def main():
  trace=list(csv.DictReader((D/'active/trace.csv').open()));matrix=json.loads((ROOT/'models/simscape/sky130_localisation_matrix.json').read_text())['binary_columns']
  analog={}
  for mode in ['active','idle']:
-  a=np.load(D/mode/'energy_channels.npz');t=a['time'];keys=json.loads(str(a['keys']));values=a['values'];x={k:values[:,i] for i,k in enumerate(keys)}
+  a=np.load(D/mode/'energy_channels.npz');t=a['time'];keys=json.loads(str(a['keys'])) if a['keys'].ndim==0 else a['keys'].tolist();values=a['values'];x={k:values[:,i] for i,k in enumerate(keys)}
   power=-3.3*x['i(VDD)']-1.8*x['i(VREAD)']
   for d in probes['drivers']:power-=x[d['voltage']]*x[d['current']]
   energy=integrate(t,power,0,200e-6)*1e9

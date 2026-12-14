@@ -59,12 +59,11 @@ specify inputs, bounds, seeds and reference comparisons.
 - [Native SPICE/ASIC](spice/readout_50mhz/README.md): IIC-OSIC-TOOLS, external SKY130B
   PDK, ngspice, GHDL/Yosys, Verilator and OpenROAD; 50 MHz feedback/energy pilot
   and five read fixtures.
-- [Readout characterisation](spice/readout_characterisation/README.md): nominal
-  eight-row scan and isolated comparator TT/SS/FF tests.
+- [Current m=1 sizing and characterisation](spice/readout_sizing/README.md):
+  nominal eight-row scan, isolated comparator and physical receiver-load checks.
 
 Saved electrical data can be checked with Python/NumPy alone:
 
 ```sh
-python3 verification/spice/readout_50mhz/check_saved.py
-python3 verification/spice/readout_characterisation/check_saved.py
+python3 verification/spice/readout_50mhz/check_saved.py --check-current-sources
 ```

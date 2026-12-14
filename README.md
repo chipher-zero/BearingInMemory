@@ -6,7 +6,7 @@ This repository supplies the VHDL, electrical models, numerical methods, raw
 results and plotting sources for a ten-neurone acoustic inference system with
 an 8 × 16 ReRAM crossbar. The reported implementation uses **50 MHz**, six-bit
 membranes, eight-bit LFSRs, a 256-entry event queue and continuously powered
-**1.8 V comparators** with 50 fF compensation. Routing operates at 3.3 V;
+**1.8 V comparators at m=1** with 50 fF compensation. Routing operates at 3.3 V;
 the common read bias stays at 0.5 V between reads.
 
 Start with the [reproduction guide](verification/README.md),
@@ -25,7 +25,6 @@ python3 -m pip install -r verification/cosim/requirements-logical.txt
 python3 verification/cosim/check_model_structure.py
 python3 hardware/analog/sky130_8x16/check_netlist.py
 python3 verification/spice/readout_50mhz/check_saved.py
-python3 verification/spice/readout_characterisation/check_saved.py
 ```
 
 GHDL is required for the [RTL checks](verification/README.md).
@@ -67,12 +66,12 @@ seeds and reference selections. No language-model service is needed to run it.
 
 ## Readout energy
 
-The [200 µs native-feedback pilot](results/spice/sky130_8x16/readout_50mhz_20261202/README.md)
+The [200 µs native-feedback pilot](results/spice/sky130_8x16/readout_m1_20261214/README.md)
 completes 16 reads and 256 decisions. Combined analogue and placed-cell ASIC
-power is **7.981 mW active** and **6.689 mW biased idle**; digital active power
-is **5.397 mW**. Mean combined energy is **33.01 nJ per 4 µs active row** and
-**55.89 nJ per 6.04 µs complete service slot**, with a **16.11 nJ** increment
-above matching idle. The full pilot consumes **1.596 µJ**.
+power is **7.235 mW active** and **5.855 mW biased idle**; digital active power
+is **5.397 mW**. Mean combined energy is **30.45 nJ per 4 µs active row** and
+**51.92 nJ per 6.04 µs complete service slot**, with a **17.21 nJ** increment
+above matching idle. The full pilot consumes **1.447 µJ**.
 
 Analogue integration includes both rails and all 34 ideal driver output ports.
 ASIC window energy is allocated from mean Liberty/VCD power. Physical drivers,
@@ -80,12 +79,27 @@ level shifters, regulators, pads, clock-tree synthesis and routed extraction are
 excluded. These figures describe the synthetic pilot, not energy per acoustic
 localisation or tapeout signoff.
 
-The separate [48 µs nominal scan](results/spice/sky130_8x16/readout_characterisation/README.md)
-consumes 46.98 nJ in the amplifier bank and 179.83 nJ across the analogue rails,
-with all 128 decisions correct and latest readiness of 647.89 ns. Its rail-only
-boundary differs from the operational pilot.
+The separate [48 µs nominal m=1 scan](results/spice/sky130_8x16/readout_m1_20261214/README.md)
+consumes 16.05 nJ in the amplifier bank and 148.90 nJ across the analogue rails,
+with all 128 decisions correct and latest readiness of 595.93 ns. Its rail-only
+boundary differs from the operational pilot. The [sizing workflow](verification/spice/readout_sizing/README.md)
+reproduces this scan and the isolated/receiver-load checks.
 
 Non-volatile connectivity requires no retention supply. It can support
 power-off intervals between independent sensing episodes when standby savings
 exceed wake and reinitialisation costs. Power-gated operation and wake energy
 are not measured here.
+
+## Current wired schematics and layout review
+
+[Readable schematic sheets](reports/schematics_m1_20261214/README.md) include
+the comparator, full analogue hierarchy, crossbar, column readout, 1T1R cell
+and routing multiplexer. The editable xschem .sch/.sym files and SPICE sources
+are in [the circuit directory](hardware/analog/sky130_8x16/README.md).
+All eight MOS devices in each of sixteen comparators use unit multiplicity.
+
+[Exploratory KLayout generators](hardware/analog/sky130_8x16/layout_review/README.md)
+rebuild the compact m=1 comparator, array, bank and assembly views. Scoped
+comparator/array DRC and LVS are distinct from a routed whole-system layout.
+Episode-level autonomous silence control remains future work before system
+routing; no power-gated or final-die-area result is claimed.

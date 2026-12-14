@@ -1,3 +1,5 @@
+Current native circuit: [m=1, 50 MHz readout](spice/sky130_8x16/readout_m1_20261214/README.md).
+
 # Result data
 
 - [Acoustic and RTL/Simscape results](inference/README.md)

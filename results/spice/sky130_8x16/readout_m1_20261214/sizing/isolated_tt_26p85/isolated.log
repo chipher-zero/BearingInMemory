@@ -1,0 +1,124 @@
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * isolated: actual xschem-emitted hierarchy
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 26.850000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+ref18m                                    0.02
+in18m                                    0.002
+vd18m_c5_m1                                1.8
+xa18m_c5_m1.n1                        0.582894
+xa18m_c5_m1.tail                       1.19337
+xa18m_c5_m1.n2                         1.12734
+xa18m_c5_m1.bias                      0.699664
+o18m_c5_m1                           0.0022484
+rx18m_c5_m1                                1.8
+vd18m_c5_m10                               1.8
+xa18m_c5_m10.n1                       0.582894
+xa18m_c5_m10.tail                      1.19337
+xa18m_c5_m10.n2                        1.12734
+xa18m_c5_m10.bias                     0.699664
+o18m_c5_m10                          0.0022484
+rx18m_c5_m10                               1.8
+vd18m_c50_m1                               1.8
+xa18m_c50_m1.n1                       0.582894
+xa18m_c50_m1.tail                      1.19337
+xa18m_c50_m1.n2                        1.12734
+xa18m_c50_m1.bias                     0.699664
+o18m_c50_m1                          0.0022484
+rx18m_c50_m1                               1.8
+vd18m_c50_m10                              1.8
+xa18m_c50_m10.n1                      0.582894
+xa18m_c50_m10.tail                     1.19337
+xa18m_c50_m10.n2                       1.12734
+xa18m_c50_m10.bias                    0.699664
+o18m_c50_m10                         0.0022484
+rx18m_c50_m10                              1.8
+vd18m_c200_m1                              1.8
+xa18m_c200_m1.n1                      0.582894
+xa18m_c200_m1.tail                     1.19337
+xa18m_c200_m1.n2                       1.12734
+xa18m_c200_m1.bias                    0.699664
+o18m_c200_m1                         0.0022484
+rx18m_c200_m1                              1.8
+vd18m_c200_m10                             1.8
+xa18m_c200_m10.n1                     0.582894
+xa18m_c200_m10.tail                    1.19337
+xa18m_c200_m10.n2                      1.12734
+xa18m_c200_m10.bias                   0.699664
+o18m_c200_m10                        0.0022484
+rx18m_c200_m10                             1.8
+refcell                                   0.02
+incell                                   0.002
+vdcell_c5_m1                               1.8
+xacell_c5_m1.n1                       0.582894
+xacell_c5_m1.tail                      1.19337
+xacell_c5_m1.n2                        1.12734
+xacell_c5_m1.bias                     0.699664
+ocell_c5_m1                          0.0022484
+rxcell_c5_m1                               1.8
+vdcell_c5_m10                              1.8
+xacell_c5_m10.n1                      0.582894
+xacell_c5_m10.tail                     1.19337
+xacell_c5_m10.n2                       1.12734
+xacell_c5_m10.bias                    0.699664
+ocell_c5_m10                         0.0022484
+rxcell_c5_m10                              1.8
+vdcell_c50_m1                              1.8
+xacell_c50_m1.n1                      0.582894
+xacell_c50_m1.tail                     1.19337
+xacell_c50_m1.n2                       1.12734
+xacell_c50_m1.bias                    0.699664
+ocell_c50_m1                         0.0022484
+rxcell_c50_m1                              1.8
+vdcell_c50_m10                             1.8
+xacell_c50_m10.n1                     0.582894
+xacell_c50_m10.tail                    1.19337
+xacell_c50_m10.n2                      1.12734
+xacell_c50_m10.bias                   0.699664
+ocell_c50_m10                        0.0022484
+rxcell_c50_m10                             1.8
+vdcell_c200_m1                             1.8
+xacell_c200_m1.n1                     0.582894
+xacell_c200_m1.tail                    1.19337
+xacell_c200_m1.n2                      1.12734
+xacell_c200_m1.bias                   0.699664
+ocell_c200_m1                        0.0022484
+rxcell_c200_m1                             1.8
+vdcell_c200_m10                            1.8
+xacell_c200_m10.n1                    0.582894
+xacell_c200_m10.tail                   1.19337
+xacell_c200_m10.n2                     1.12734
+xacell_c200_m10.bias                  0.699664
+ocell_c200_m10                       0.0022484
+rxcell_c200_m10                            1.8
+vdcell_c200_m10#branch             -4.1441e-05
+vdcell_c200_m1#branch             -1.23412e-05
+vdcell_c50_m10#branch              -4.1441e-05
+vdcell_c50_m1#branch              -1.23412e-05
+vdcell_c5_m10#branch               -4.1441e-05
+vdcell_c5_m1#branch               -1.23412e-05
+vicell#branch                                0
+vrcell#branch                                0
+vd18m_c200_m10#branch              -4.1441e-05
+vd18m_c200_m1#branch              -1.23412e-05
+vd18m_c50_m10#branch               -4.1441e-05
+vd18m_c50_m1#branch               -1.23412e-05
+vd18m_c5_m10#branch                -4.1441e-05
+vd18m_c5_m1#branch                -1.23412e-05
+vi18m#branch                                 0
+vr18m#branch                                 0
+
+
+No. of Data Rows : 9716
+ngspice-46 done

@@ -1,0 +1,8 @@
+Loaded sizing validation decks were generated from the m=10 baseline and explicitly
+substituted the stated m. before_adoption_sources.json records those original
+sources; run_validation_snapshot.py preserves that exact harness. The long-running
+array/scan processes may have finished after the authorized baseline update, so
+source hashes recorded at process completion can name the newer working sources.
+The saved full SPICE decks and pinned behavioural snapshots are the circuit truth;
+the promotion manifest hashes those decks explicitly. Subsequent regenerated
+fixtures/pilots use the adopted m=1 source from the start.

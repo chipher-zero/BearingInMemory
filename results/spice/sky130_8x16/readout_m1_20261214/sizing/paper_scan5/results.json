@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "row": 0,
+      "ready_ns": 595.9191540100004,
+      "passed": true
+    },
+    {
+      "row": 1,
+      "ready_ns": 596.1978014100007,
+      "passed": true
+    },
+    {
+      "row": 2,
+      "ready_ns": 596.2047900000001,
+      "passed": true
+    },
+    {
+      "row": 3,
+      "ready_ns": 595.77801095,
+      "passed": true
+    },
+    {
+      "row": 4,
+      "ready_ns": 595.8165875099999,
+      "passed": true
+    },
+    {
+      "row": 5,
+      "ready_ns": 595.9336337799979,
+      "passed": true
+    },
+    {
+      "row": 6,
+      "ready_ns": 596.2048114299947,
+      "passed": true
+    },
+    {
+      "row": 7,
+      "ready_ns": 596.2048113499941,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "worst_ready_ns": 596.2048114299947,
+  "amplifier_energy_nJ": 16.046862134350107,
+  "amplifier_mean_power_mW": 0.33430962779896056,
+  "analogue_rail_energy_nJ": 148.9003989832798,
+  "analogue_rail_mean_power_mW": 3.1020916454849963,
+  "decisions": 128,
+  "aperture_checks": 384,
+  "m": 1,
+  "step_ns": 5.0,
+  "mode": "scan",
+  "scope": "Same historical characterisation stimulus and accounting boundary; current m=1 comparator. No physical output receiver on this boundary; separate loaded validation is retained.",
+  "sources": {
+    "verification/spice/readout_sizing/characterise.py": "0b0e6b3929f65a840899a421d5d089e86a3186983959f94e526453707f9d6cf3",
+    "verification/spice/readout_sizing/run.py": "3af794e248600bd0135702b7008dae1c53b90cef4acd516327c829f1af817e86",
+    "hardware/analog/sky130_8x16/opamp1v8.spice": "d637d586b338dd6bfffcf80bb7453d5ce150e043c92c0fa4012674acadf6bb43",
+    "hardware/analog/sky130_8x16/netlist/tb_read.spice": "b9f749bb3372bde1a1105e1c7f9e7d3023618454d68819617e5ca4624d034672"
+  },
+  "sources_recorded_at_finish": {
+    "verification/spice/readout_sizing/characterise.py": "0b0e6b3929f65a840899a421d5d089e86a3186983959f94e526453707f9d6cf3",
+    "verification/spice/readout_sizing/run.py": "24083c35fc4d4722a00030f70278b2e8e55eded5e7ff680b7f0d1a3b3b8574dc",
+    "hardware/analog/sky130_8x16/opamp1v8.spice": "e945124f2de2da3b222280ceb368d0a8d9aa15cce9147e0f135a96b274649bc0",
+    "hardware/analog/sky130_8x16/netlist/tb_read.spice": "e97029da3414130d545a85bbe767952d6f088a8efadc1d5a1796abc53709064d"
+  },
+  "provenance_correction": "Source hashes restored to the known deck-creation versions; originals recorded at process finish are retained separately. The baseline was updated while this exploratory run was executing. Full deck and original runner snapshot are retained; numerical results are unchanged."
+}

@@ -1,0 +1,150 @@
+{
+  "cases": [
+    {
+      "m": 1,
+      "load_fF": 5,
+      "input": "18m",
+      "passed": true,
+      "rise_ns": 169.94697354594226,
+      "fall_ns": 146.0660293606036,
+      "low_max_V": 0.002241474437553,
+      "high_min_V": 1.799999847593,
+      "comparator_plus_receiver_uW": 20.664048903081014
+    },
+    {
+      "m": 10,
+      "load_fF": 5,
+      "input": "18m",
+      "passed": true,
+      "rise_ns": 566.2986655512453,
+      "fall_ns": 334.2959717764423,
+      "low_max_V": 0.002279957906058,
+      "high_min_V": 1.799999711322,
+      "comparator_plus_receiver_uW": 54.28671120323551
+    },
+    {
+      "m": 1,
+      "load_fF": 50,
+      "input": "18m",
+      "passed": true,
+      "rise_ns": 173.65781892847497,
+      "fall_ns": 147.45714481506025,
+      "low_max_V": 0.002241474437553,
+      "high_min_V": 1.799999847593,
+      "comparator_plus_receiver_uW": 20.671292342724424
+    },
+    {
+      "m": 10,
+      "load_fF": 50,
+      "input": "18m",
+      "passed": true,
+      "rise_ns": 566.8366981366939,
+      "fall_ns": 334.72341985718623,
+      "low_max_V": 0.002280003677258,
+      "high_min_V": 1.79999971001,
+      "comparator_plus_receiver_uW": 54.288572592981616
+    },
+    {
+      "m": 1,
+      "load_fF": 200,
+      "input": "18m",
+      "passed": true,
+      "rise_ns": 215.91369140881594,
+      "fall_ns": 151.16843162863893,
+      "low_max_V": 0.002241474437553,
+      "high_min_V": 1.799999847593,
+      "comparator_plus_receiver_uW": 20.80167131250273
+    },
+    {
+      "m": 10,
+      "load_fF": 200,
+      "input": "18m",
+      "passed": true,
+      "rise_ns": 568.7213582217371,
+      "fall_ns": 336.14457412610477,
+      "low_max_V": 0.002280152960212,
+      "high_min_V": 1.799999705459,
+      "comparator_plus_receiver_uW": 54.295685811625
+    },
+    {
+      "m": 1,
+      "load_fF": 5,
+      "input": "cell",
+      "passed": true,
+      "rise_ns": 56.95100064565189,
+      "fall_ns": 150.13162063221054,
+      "low_max_V": 0.002241474437553,
+      "high_min_V": 1.799999937387,
+      "comparator_plus_receiver_uW": 20.347554368749346
+    },
+    {
+      "m": 10,
+      "load_fF": 5,
+      "input": "cell",
+      "passed": true,
+      "rise_ns": 103.07727405894148,
+      "fall_ns": 343.69715088583706,
+      "low_max_V": 0.002288057379078,
+      "high_min_V": 1.799999937387,
+      "comparator_plus_receiver_uW": 46.48340504626188
+    },
+    {
+      "m": 1,
+      "load_fF": 50,
+      "input": "cell",
+      "passed": true,
+      "rise_ns": 79.29807540954481,
+      "fall_ns": 151.4943518142965,
+      "low_max_V": 0.002241474437553,
+      "high_min_V": 1.799999937387,
+      "comparator_plus_receiver_uW": 20.423395474262836
+    },
+    {
+      "m": 10,
+      "load_fF": 50,
+      "input": "cell",
+      "passed": true,
+      "rise_ns": 103.82095132343576,
+      "fall_ns": 344.12103106269944,
+      "low_max_V": 0.002288111316584,
+      "high_min_V": 1.799999937387,
+      "comparator_plus_receiver_uW": 46.48730144540408
+    },
+    {
+      "m": 1,
+      "load_fF": 200,
+      "input": "cell",
+      "passed": true,
+      "rise_ns": 153.24590385594908,
+      "fall_ns": 155.14175702259223,
+      "low_max_V": 0.002241474437553,
+      "high_min_V": 1.799999937387,
+      "comparator_plus_receiver_uW": 20.676721858221352
+    },
+    {
+      "m": 10,
+      "load_fF": 200,
+      "input": "cell",
+      "passed": true,
+      "rise_ns": 107.30226722979504,
+      "fall_ns": 345.5413870493674,
+      "low_max_V": 0.002288287251747,
+      "high_min_V": 1.799999937387,
+      "comparator_plus_receiver_uW": 46.51844354987251
+    }
+  ],
+  "passed": true,
+  "mode": "isolated",
+  "corner": "ff",
+  "temperature_C": 26.85,
+  "step_ns": 1,
+  "sources": {
+    "verification/spice/readout_sizing/run.py": "3af794e248600bd0135702b7008dae1c53b90cef4acd516327c829f1af817e86",
+    "hardware/analog/sky130_8x16/opamp1v8.spice": "d637d586b338dd6bfffcf80bb7453d5ce150e043c92c0fa4012674acadf6bb43",
+    "hardware/analog/sky130_8x16/netlist/tb_read.spice": "b9f749bb3372bde1a1105e1c7f9e7d3023618454d68819617e5ca4624d034672",
+    "hardware/analog/sky130_8x16/behavioural_models.spice": "2cd0341aadddd2e29de07fb0e5b32b8247d1ed8dad899df4aa15f4e2043aa41e",
+    "hardware/analog/sky130_8x16/pdk_models.spice": "a0b32e29e80efc5003fe4d601bf80dd331431874284b4ab03f2302cd2459b9cd"
+  },
+  "receiver_library_sha256": "6dec6626decd1ee15afacafab9925b1a336ab344b7b5e1bec9d7483f2a6badc3",
+  "scope": "Exploratory schematic-level native SPICE. M6/M7 multiplicities only; unchanged 50 fF compensation and bias. One SKY130 HD inv_1 receiver plus extra stated capacitance; receiver output 5 fF. No extracted routing, mismatch/noise yield or production update."
+}

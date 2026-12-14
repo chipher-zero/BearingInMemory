@@ -176,8 +176,8 @@ def units_from_source():
         mos('XM3',['N1','N1','VSS','VSS'],'n',10,1,family='01v8'),
         mos('XM4',['N2','N1','VSS','VSS'],'n',10,1,family='01v8'),
         mos('XM5',['TAIL','BIAS','VDD','VDD'],'p',14,1,family='01v8'),
-        mos('XM6',['OUT','N2','VSS','VSS'],'n',10,1,10,family='01v8'),
-        mos('XM7',['OUT','BIAS','VDD','VDD'],'p',7,1,10,family='01v8'),
+        mos('XM6',['OUT','N2','VSS','VSS'],'n',10,1,1,family='01v8'),
+        mos('XM7',['OUT','BIAS','VDD','VDD'],'p',7,1,1,family='01v8'),
         mos('XM8',['BIAS','BIAS','VDD','VDD'],'p',7,1,family='01v8'),
         dev('r','RBIAS',['BIAS','VSS'],value='220k'),dev('c','CC',['N2','OUT'],value='50f')])
     unit('column_readout',['BL','REF','INHIBIT','BIAS','POL','CTRL','ENABLE','SENSE','BIT','VDD','VREAD','VSS'],[
@@ -392,9 +392,9 @@ set netlist_dir [file join [file dirname [file normalize [info script]]] netlist
 set simulator ngspice
 ''')
     audit=dict(source=str(SOURCE.relative_to(ROOT)),source_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),reram_source_sha256=hashlib.sha256(CELL_SOURCE.read_bytes()).hexdigest(),cells=cell_audit,units=UNITS,devices=dict(nmos='sky130_fd_pr__nfet_g5v0d10v5',pmos='sky130_fd_pr__pfet_g5v0d10v5'),intentional_changes=['one actual 8-device PMOS-input opamp per column instead of three behavioral instrumentation amplifiers','mid-supply threshold for 0/1.8 V opamp output; VREAD is the dedicated 1.8 V readout supply','separate ideal 3.3 V mux rails exposed as shared VDD/VSS pins','continuous ReRAM voltage evaluation omits Simulink numerical delay blocks','SLX 10kohm floor, filament/thermal equations and all initial states retained','XSPICE bounded integrator replaces capacitor/conditional-source approximation for the filament state','FORWARD input and seventeen additional PDK muxes provide TE/BE polarity reversal','unselected rows clamped to VSS; unselected columns driven to TEBUS for deterministic inhibit','boolean outputs represented by explicit behavioral 0/1 V bridge; E/I copies are ideal test-interface buffers'])
-    audit['verification_revision']='readout1v8_cc50_drive16_ref20mV'
-    audit['readout']=dict(supply_V=1.8,rail='VREAD',nfet='sky130_fd_pr__nfet_01v8',pfet='sky130_fd_pr__pfet_01v8',compensation_fF=50,bias_resistor_ohm=220000,routing_supply_V=3.3)
-    audit['intentional_changes']+=['global TE polarity mux and eight row muxes use DRIVE=16 to supply sixteen columns','reference divider 240kohm/10kohm yields 20mV at 0.5V read drive; changed after preliminary mismatch failures with the original 4.95mV reference']
+    audit['verification_revision']='readout1v8_cc50_m1_drive16_ref20mV'
+    audit['readout']=dict(supply_V=1.8,rail='VREAD',nfet='sky130_fd_pr__nfet_01v8',pfet='sky130_fd_pr__pfet_01v8',compensation_fF=50,output_multiplicity=1,bias_resistor_ohm=220000,routing_supply_V=3.3)
+    audit['intentional_changes']+=['M6/M7 output multiplicity reduced from 10 to 1 after separate loaded sizing validation; no other comparator dimensions or bias components changed','global TE polarity mux and eight row muxes use DRIVE=16 to supply sixteen columns','reference divider 240kohm/10kohm yields 20mV at 0.5V read drive; changed after preliminary mismatch failures with the original 4.95mV reference']
     (HERE/'source_audit.json').write_text(json.dumps(audit,indent=2)+'\n')
     print('Built 8x16 xschem hierarchy: 128 NMOS/ReRAM cells, 41 CMOS muxes, 16 transistor opamps.')
 
