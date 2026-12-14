@@ -56,12 +56,6 @@
     "hardware/analog/sky130_8x16/mux2.sch": "5ae8a9c6e6d7bfbb88c624b1ad4f2c7a5518f05011a9b1dd2b3665ccd02bf4a8",
     "hardware/analog/sky130_8x16/mux2.spice": "c2985d52103a03b643404089356db8e6b497d019d3a72fe257a05e91a29cf741",
     "hardware/analog/sky130_8x16/mux2.sym": "698bfefca62608e3cc29a7937a24b705d4d88ca70e02e79c13ddaac62e7094c6",
-    "hardware/analog/sky130_8x16/netlist/SKY130_8x16.spice": "a8dc3aa56068d68eeb1a66d7f492eb7c0cdefc3c9d16bfcba750c595d6916e38",
-    "hardware/analog/sky130_8x16/netlist/array_8x16.spice": "254b1b1ee706e53a301a174d428bc0c115a7ccb83eefba46de86ee8fd0f1fc20",
-    "hardware/analog/sky130_8x16/netlist/cell_1t1r.spice": "08eefa3b81a78f28d5e3e57ebd84231120826a4948d9b5cdf35a62e8d438939b",
-    "hardware/analog/sky130_8x16/netlist/column_readout.spice": "f43165552a7b98ee6ca3a29f35dff56a4b1fb924679dbd01e9f3cbccd9bd7359",
-    "hardware/analog/sky130_8x16/netlist/mux2.spice": "2ca8d6ed0c4ab0d5acd14c661f3c3c44a4390dcf0b826e58cdaf9886de6ac4b6",
-    "hardware/analog/sky130_8x16/netlist/opamp1v8.spice": "f6f878934afae275960669d5a421859595bd4836c0f24ccffbb34aef3426669a",
     "hardware/analog/sky130_8x16/netlist/tb_read.spice": "e97029da3414130d545a85bbe767952d6f088a8efadc1d5a1796abc53709064d",
     "hardware/analog/sky130_8x16/opamp1v8.sch": "56d2c4cf6ead261f2c8de7b71c6c5824c3ea078789d8f15aca553483048dcef2",
     "hardware/analog/sky130_8x16/opamp1v8.spice": "e945124f2de2da3b222280ceb368d0a8d9aa15cce9147e0f135a96b274649bc0",
@@ -677,6 +671,10 @@
       "date": "2026-12-14",
       "scope": "Validated m=1 current source, native evidence, default reproduction, wired schematic exports and compact-layout generators. Historical evidence preserved.",
       "source_workspace_parent_commit": "24f5478"
+    },
+    {
+      "date": "2026-12-14",
+      "scope": "Restrict reproduction hashes to tracked release files; generated per-sheet netlists and ignored schematic scratch files are not release inputs."
     }
   ]
 }
